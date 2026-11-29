@@ -105,12 +105,14 @@
     }
     return 'rgb(255,46,136)';
   };
+  // six tiers like Wazari (Bar, 29 Nov 2026): white, green, orange, blue, brown, black (the rarest)
   const TIERS = [
-    { id: 'com',  min: 1,  max: 29, name: 'נפוץ',      icon: '💧', col: '#3fe0ff' },
-    { id: 'mid',  min: 30, max: 54, name: 'לא שגרתי',  icon: '⚡', col: '#7cffb2' },
-    { id: 'rare', min: 55, max: 74, name: 'נדיר',      icon: '🔥', col: '#ffc857' },
-    { id: 'myth', min: 75, max: 89, name: 'מיתולוגי',  icon: '🌌', col: '#ff5a3c' },
-    { id: 'leg',  min: 90, max: 100, name: 'אגדי',      icon: '✨', col: '#ff4fd8' },
+    { id: 'com',  min: 1,  max: 14,  name: 'נפוץ',     icon: '⚪', col: '#f4f1ea' },
+    { id: 'fam',  min: 15, max: 34,  name: 'מוכר',     icon: '🟢', col: '#5fd068' },
+    { id: 'mid',  min: 35, max: 59,  name: 'לא שגרתי', icon: '🟠', col: '#f39a3d' },
+    { id: 'rare', min: 60, max: 74,  name: 'נדיר',     icon: '🔵', col: '#3d7bff' },
+    { id: 'myth', min: 75, max: 92,  name: 'מיתולוגי', icon: '🟤', col: '#9a5b2e' },
+    { id: 'leg',  min: 93, max: 100, name: 'אגדי',     icon: '⚫', col: '#111018' },
   ];
   const tierObj = (s) => (s == null ? null : TIERS.find((t) => s >= t.min && s <= t.max) || TIERS[TIERS.length - 1]);
   const tier = (s) => { const t = tierObj(s); return t ? `${t.name} ${t.icon}` : 'לא ברשימה'; };
@@ -122,14 +124,10 @@
     if (score == null || score <= 0) return '';
     const pct = Math.max(1, Math.min(100, score));
     const t = tierObj(pct);
-    return `<div class="rgraph" aria-label="מד נדירות: ${pct} מתוך 99, ${t.name}">
-      <div class="rgraph-head"><span>נפוץ</span><span>לא שגרתי</span><span>נדיר</span><span>מיתולוגי</span><span>אגדי</span></div>
+    return `<div class="rgraph" aria-label="מד נדירות: ${pct} מתוך 100, ${t.name}">
+      <div class="rgraph-head">${TIERS.map((x) => `<span>${x.name}</span>`).join('')}</div>
       <div class="rgraph-track">
-        <i class="rseg com" style="width:29%"></i>
-        <i class="rseg mid" style="width:25%"></i>
-        <i class="rseg rare" style="width:20%"></i>
-        <i class="rseg myth" style="width:15%"></i>
-        <i class="rseg leg" style="width:11%"></i>
+        ${TIERS.map((x) => `<i class="rseg ${x.id}" style="width:${x.max - x.min + 1}%"></i>`).join('')}
         <span class="rpin ${t.id}" style="inset-inline-start:${pct}%"><b>${pct}</b></span>
       </div>
     </div>`;
@@ -141,7 +139,7 @@
     const layer = document.createElement('div');
     layer.className = `cfx cfx-${t.id}`;
     layer.setAttribute('aria-hidden', 'true');
-    const counts = { com: 6, mid: 14, rare: 24, myth: 36, leg: 56 };
+    const counts = { com: 6, fam: 10, mid: 16, rare: 24, myth: 36, leg: 56 };
     const n = counts[t.id] || 10;
     let html = `<div class="cring r1"></div>`;
     if (score >= 30) html += `<div class="cring r2"></div>`;
@@ -692,7 +690,7 @@
     const emoji = (q) => {
       if (!isList(q)) return q.status === 'solved' ? '🟨' : '⬛';
       const b = q.best || 0;
-      return b >= 80 ? '🟣' : b >= 55 ? '🔵' : b >= 30 ? '🟢' : b > 0 ? '🟡' : '⬛';
+      const t = b > 0 ? tierObj(b) : null; return t ? t.icon : '✖️';
     };
     const line = S.questions.map(emoji).join('');
     const top = bestAnswerOfDay();
@@ -771,7 +769,7 @@
       <li>שגיאת כתיב קטנה, ו/י, גרשיים או מילה שלא הספקתם לסיים — נסלחים אוטומטית.</li>
       <li>משחקים פעם אחת ביום (ואפשר תמיד לתרגל ב<b>ימים קודמים</b>). בחצות שעון ישראל נפתח משחק חדש ופורטל חדש.</li></ol></div>
       <p>סולם הנדירות (לכל רמה אנימציה קוסמית משלה):</p>
-      <div class="scale"><span><b style="color:#ff4fd8">90–99</b> אגדי ✨ — סופרנובה! הברקה נישתית אמיתית</span><span><b style="color:#ff5a3c">75–89</b> מיתולוגי 🌌 — נדיר מאוד ומקורי</span><span><b style="color:#ffc857">55–74</b> נדיר 🔥 — חשיבה חכמה</span><span><b style="color:#7cffb2">30–54</b> לא שגרתי ⚡ — יפה מאוד</span><span><b style="color:#3fe0ff">1–29</b> נפוץ 💧 — מה שעולה ראשון</span></div>
+      <div class="scale"><span><b>93–100</b> אגדי ⚫ — כמעט אף אחד לא חשב על זה</span><span><b style="color:#c07a45">75–92</b> מיתולוגי 🟤 — נדיר מאוד ומקורי</span><span><b style="color:#3d7bff">60–74</b> נדיר 🔵 — חשיבה חכמה</span><span><b style="color:#f39a3d">35–59</b> לא שגרתי 🟠 — יפה מאוד</span><span><b style="color:#5fd068">15–34</b> מוכר 🟢 — תשובה טובה</span><span><b>1–14</b> נפוץ ⚪ — מה שעולה לכולם ראשון</span></div>
       <div class="foot"><button class="btn main" value="ok">יאללה, משחקים</button></div>`);
     store.set('tf.seenHelp', true);
   }
