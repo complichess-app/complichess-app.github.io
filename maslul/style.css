@@ -395,3 +395,53 @@ details > div { padding: 0 16px 16px; color: var(--ink2); font-size: .9375rem; l
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 @media (hover: hover) { .gcard { transition: transform .2s; } }
+
+/* ---------- start from zero ---------- */
+.start-hero { padding: 6px 4px 18px; }
+.start-hero .kick, .start-cta .kick { font-size: .8125rem; font-weight: 600; color: var(--acc); }
+.start-hero h1 { font-size: 2.125rem; line-height: 1.12; font-weight: 700; letter-spacing: -.025em; margin-top: 6px; }
+.start-hero h1 em { font-style: normal; color: var(--acc); }
+.start-hero p { color: var(--ink2); margin-top: 10px; max-width: 46ch; }
+@media (min-width: 700px) { .start-hero h1 { font-size: 2.75rem; } }
+
+.consult { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.consult-top { display: flex; align-items: center; gap: 12px; }
+.consult-top b { display: block; font-size: 1.0625rem; }
+.consult-top span:not(.av) { color: var(--ink2); font-size: .9375rem; }
+.consult-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.consult-acts .btn { padding: 0 12px; font-size: 1rem; }
+@media (max-width: 400px) { .consult-acts { grid-template-columns: 1fr; } }
+.consult.big { background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 13%, var(--bg2)), var(--bg2) 60%); }
+
+.start-cta { display: flex; align-items: center; gap: 14px; padding: 16px 18px; color: var(--ink); background: linear-gradient(150deg, color-mix(in srgb, var(--acc) 16%, var(--bg2)), var(--bg2) 70%); }
+.start-cta:hover { text-decoration: none; }
+.start-cta b { display: block; font-size: 1.1875rem; line-height: 1.3; margin: 2px 0 4px; letter-spacing: -.01em; }
+.start-cta .grow > span:last-child { color: var(--ink2); font-size: .9375rem; }
+.start-cta .go { width: 36px; height: 36px; border-radius: 50%; background: var(--acc); color: var(--acc-ink); display: grid; place-items: center; flex: none; }
+.start-cta .go .chev { color: inherit; width: 16px; height: 16px; }
+
+.fit-row { display: flex; align-items: center; gap: 12px; padding: 10px 16px; min-height: 54px; position: relative; }
+.fit-row + .fit-row::before { content: ""; position: absolute; top: 0; inset-inline: 16px 0; border-top: .5px solid var(--sep); }
+.seg.mini { flex: none; width: 128px; }
+.seg.mini button { min-height: 30px; font-size: .8125rem; }
+.seg.mini button[data-v="1"][aria-pressed=true] { background: var(--acc); color: var(--acc-ink); }
+.ready { margin-top: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; background: var(--acc-soft); box-shadow: none; }
+.ready b { color: var(--acc); font-size: 1.0625rem; }
+.ready span { color: var(--ink2); font-size: .9375rem; margin-bottom: 6px; }
+
+.road { list-style: none; padding: 0; margin: 0; position: relative; }
+.road li { position: relative; }
+.road li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 30px; top: 46px; bottom: -6px; width: 2px; background: var(--acc-soft); }
+.road a { display: flex; align-items: center; gap: 14px; padding: 10px 12px; border-radius: 14px; color: var(--ink); }
+.road a:hover { background: var(--bg2); text-decoration: none; }
+.road .dot { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--bg2); color: var(--acc); font-weight: 700; box-shadow: inset 0 0 0 2px var(--acc), var(--shadow); position: relative; z-index: 1; }
+.road b { display: block; font-weight: 600; }
+.road .grow span { color: var(--ink2); font-size: .875rem; }
+
+.cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (min-width: 700px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
+.cat { border: 0; text-align: start; padding: 12px; display: flex; flex-direction: column; gap: 6px; color: var(--ink); min-height: 96px; }
+.cat:hover { filter: brightness(.98); }
+.cat b { font-size: .9375rem; }
+.cat span.n { color: var(--ink2); font-size: .75rem; min-height: 1em; }
+.fit-row .grow { flex: 1; min-width: 0; }

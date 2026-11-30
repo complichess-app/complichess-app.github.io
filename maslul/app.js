@@ -320,7 +320,8 @@
     { r: '', t: 'בית', i: 'home', tab: 1 },
     { r: 'forum', t: 'פורום', i: 'forum', tab: 1 },
     { r: 'chat', t: 'צ׳אט', i: 'chat', tab: 1 },
-    { r: 'join', t: 'הצטרפות', i: 'key', tab: 1 },
+    { r: 'start', t: 'מתחילים', i: 'spark', tab: 1 },
+    { r: 'join', t: 'קוד הצטרפות', i: 'key' },
     { r: 'tools', t: 'כלים', i: 'tools' },
     { r: 'guides', t: 'מדריכים', i: 'book' },
     { r: 'links', t: 'קישורים רשמיים', i: 'link' },
@@ -328,8 +329,9 @@
     { r: 'more', t: 'עוד', i: 'more', tab: 1, mobile: 1 },
   ];
   const MORE = ['more', 'tools', 'guides', 'links', 'rules', 'me'];
+  const TABOF = { join: 'start' };
   function drawNav(sec) {
-    const tabSec = MORE.includes(sec) ? 'more' : sec;
+    const tabSec = MORE.includes(sec) ? 'more' : TABOF[sec] || sec;
     const cur = (n) => (n.r === tabSec ? ' aria-current="page"' : '');
     $('#tabs').innerHTML = NAV.filter((n) => n.tab).map((n) => `<a href="#/${n.r}"${cur(n)}>${ico(n.i)}<span>${n.t}</span></a>`).join('');
     const sideCur = (n) => (n.r === sec ? ' aria-current="page"' : '');
@@ -357,7 +359,7 @@
     drawNav(sec === 't' || sec === 'new' ? 'forum' : sec);
     const main = $('#main');
     main.className = '';
-    const V = { '': home, forum, t: topic, chat, join, tools, guides, links, rules, more, me };
+    const V = { '': home, forum, t: topic, chat, start, join, tools, guides, links, rules, more, me };
     const fn = V[sec] || home;
     main.innerHTML = '';
     try { await fn(main, a, b); } catch (e) { console.error(e); main.innerHTML = large('אופס') + `<div class="card pad">${esc(errText(e))}</div>`; }
@@ -379,6 +381,7 @@
         <p>פורום שאלות ותשובות, צ׳אט למי שחושבים להצטרף, מדריכים וכלים לחישוב הרווח האמיתי.</p>
         <div class="acts"><a class="btn solid sm" href="#/forum">לפורום</a><a class="btn glass sm" href="#/chat">שאלה מהירה בצ׳אט</a></div>
       </section>
+      <div class="sec"><a class="card start-cta" href="#/start"><span class="grow"><span class="kick">חדשים כאן?</span><b>רוצה להתחיל להיות וולטר מאפס? תתייעץ עם שליח</b><span>תשובות אישיות, מסלול צעד אחרי צעד, ובונוס למתחילים.</span></span><span class="go">${ico('chev', 'chev')}</span></a></div>
       <div class="sec"><div class="group quick">
         <a href="#/join">${badge('key', 'b-green')}קוד הצטרפות</a>
         <a href="#/tools/calc">${badge('calc', 'b-indigo')}מחשבון רווח</a>
@@ -471,6 +474,7 @@
         <div class="chips" role="group" aria-label="קטגוריה"><button class="chip" data-c="" aria-pressed="${!st.cat}">הכול</button>${Object.entries(C.cats).map(([k, v]) => `<button class="chip" data-c="${k}" aria-pressed="${st.cat === k}">${esc(v.name)}</button>`).join('')}</div>
         <div class="seg" role="group" aria-label="מיון"><button type="button" data-s="last_at" aria-pressed="${st.sort === 'last_at'}">פעילים</button><button type="button" data-s="created_at" aria-pressed="${st.sort === 'created_at'}">חדשים</button><button type="button" data-s="helpful" aria-pressed="${st.sort === 'helpful'}">הכי עזרו</button></div>
       </div>
+      <div class="cat-grid" id="catGrid">${Object.entries(C.cats).map(([k, v]) => `<button type="button" class="card cat" data-cg="${k}">${badge(v.icon, v.color)}<b>${esc(v.name)}</b><span class="n" data-cnt="${k}"></span></button>`).join('')}</div>
       <p class="cap" id="catHint"></p>
       <div class="group" id="list"><div class="boot" style="min-height:160px"><span class="spin"></span></div></div>
       <div style="text-align:center;margin-top:14px"><button class="btn tint sm" id="moreBtn" hidden type="button">עוד דיונים</button></div>
@@ -493,6 +497,11 @@
     $$('[data-s]', main).forEach((b) => { b.onclick = () => { st.sort = b.dataset.s; store.set('forum', st); $$('[data-s]', main).forEach((x) => x.setAttribute('aria-pressed', x === b)); load(); }; });
     let qt; $('#q').oninput = (e) => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value; load(); }, 300); };
     $('#moreBtn').onclick = () => { limit += 30; load(); };
+    const grid = () => { $('#catGrid').hidden = !!st.cat; };
+    $$('[data-cg]', main).forEach((b) => { b.onclick = () => { $(`[data-c="${b.dataset.cg}"]`, main).click(); }; });
+    $$('[data-c]', main).forEach((b) => b.addEventListener('click', grid));
+    grid();
+    rpc('ms_stats').then((st2) => { for (const [k, n] of Object.entries(st2?.cats || {})) { const el = $(`[data-cnt="${k}"]`, main); if (el) el.textContent = `${fmt(n)} דיונים`; } }, () => {});
     $('#newBtn').onclick = () => newTopic(st.cat);
     await load();
   }
@@ -673,12 +682,74 @@
     }); };
   }
 
+  /* ------------------------------------------------------------ talk to a courier */
+  const waLink = (extra = '') => `https://wa.me/${C.mentor.wa}?text=${encodeURIComponent(C.mentor.hello + (extra ? '\n' + extra : ''))}`;
+  const consultCard = (big) => `
+    <div class="card consult${big ? ' big' : ''}">
+      <div class="consult-top">${avatar(C.mentor.name, 'courier', big ? 56 : 44)}<div><b>${big ? 'תתייעצו עם שליח' : 'רוצים להתחיל מאפס? תתייעצו עם שליח'}</b><span>${esc(C.mentor.name)} עובד כשליח בוולט ועונה אישית, בלי התחייבות.</span></div></div>
+      <div class="consult-acts">
+        <a class="btn" href="${waLink()}" target="_blank" rel="noopener">${ico('wa')}שאלה לבר בוואטסאפ</a>
+        <a class="btn tint" href="#/chat/join">${ico('chat')}שאלה לשליחים בצ׳אט</a>
+      </div>
+    </div>`;
+
+  async function start(main) {
+    setBar('מתחילים');
+    const yes = store.get('fit', {});
+    main.innerHTML = `
+      <section class="start-hero">
+        <span class="kick">מאפס ועד המשלוח הראשון</span>
+        <h1>רוצה להתחיל להיות וולטר מאפס?<br><em>תתייעץ עם שליח.</em></h1>
+        <p>שליח אמיתי עונה לכם על כל שאלה, ומסלול מראה לכם בדיוק מה לעשות, צעד אחרי צעד.</p>
+      </section>
+      ${consultCard(true)}
+
+      <div class="sec"><div class="sec-h"><h2>זה מתאים לי?</h2><span class="cap" style="padding:0" id="fitScore"></span></div>
+        <div class="group" id="fit">${C.fit.map((f, i) => `
+          <div class="fit-row"><span class="grow">${esc(f.q)}</span>
+            <div class="seg mini" role="group" aria-label="${esc(f.q)}"><button type="button" data-f="${i}" data-v="1" aria-pressed="${yes[i] === 1}">כן</button><button type="button" data-f="${i}" data-v="0" aria-pressed="${yes[i] === 0}">עוד לא</button></div>
+          </div>`).join('')}</div>
+        <div id="fitOut"></div>
+      </div>
+
+      <div class="sec"><div class="sec-h"><h2>המסלול שלכם</h2><a href="#/tools/check">צ׳קליסט מלא</a></div>
+        <ol class="road">${C.road.map((r, i) => `<li><a href="${r.href === 'apply' ? C.apply : r.href}"${r.href === 'apply' ? ' target="_blank" rel="noopener"' : ''}><span class="dot">${i + 1}</span><span class="grow"><b>${esc(r.t)}</b><span>${esc(r.s)}</span></span>${chev()}</a></li>`).join('')}</ol>
+      </div>
+
+      <div class="sec"><a class="card code-teaser" href="#/join"><span class="amt n">₪${fmt(C.ref.amount)}</span><span class="grow"><b>בונוס למתחילים, עם קוד ההפניה</b><span>${fmt(C.ref.deliveries)} משלוחים ב־${C.ref.days} הימים הראשונים. התנאים של וולט.</span></span>${chev()}</a></div>
+
+      <div class="sec"><div class="sec-h"><h2>מה מתחילים שואלים</h2><a href="#/forum" id="toStart">לפורום</a></div><div class="group" id="startTopics"><div class="boot" style="min-height:100px"><span class="spin"></span></div></div></div>
+
+      <div class="sec"><div class="sec-h"><h2>לקרוא לפני שמתחילים</h2></div>
+        <div class="cards">${['start', 'osek', 'money', 'words', 'safety'].map((sl) => C.guides.find((g) => g.slug === sl)).filter(Boolean).map((g) => `<a class="card gcard" href="#/guides/${g.slug}">${badge(g.icon, g.color)}<b>${esc(g.title)}</b><span>${esc(g.lede)}</span><span class="min">${g.min} דקות קריאה</span></a>`).join('')}</div></div>
+      ${disclaimer()}`;
+    const drawFit = () => {
+      const answered = C.fit.filter((_, i) => yes[i] != null).length;
+      const no = C.fit.map((f, i) => [f, i]).filter(([, i]) => yes[i] === 0);
+      const ok = C.fit.filter((_, i) => yes[i] === 1).length;
+      $('#fitScore').textContent = answered ? `${ok} מתוך ${C.fit.length}` : '';
+      $('#fitOut').innerHTML = !answered ? '<p class="foot-note">ענו בכן או עוד לא, ונראה לכם מה הצעד הבא.</p>'
+        : no.length ? `<p class="cap" style="padding:14px 16px 6px">הצעדים הבאים שלכם</p><div class="group">${no.map(([f]) => `<${f.guide ? `a href="#/guides/${f.guide}"` : 'div'} class="row ico">${badge('spark', 'b-orange')}<span class="grow"><span class="s" style="color:var(--ink);font-size:.9375rem">${esc(f.no)}</span></span>${f.guide ? chev() : ''}</${f.guide ? 'a' : 'div'}>`).join('')}</div>`
+        : answered === C.fit.length ? `<div class="card ready"><b>אתם מוכנים.</b><span>נשאר להעתיק את קוד ההפניה ולהירשם בטופס של וולט.</span><a class="btn sm" href="#/join">לקוד ההפניה</a></div>` : '';
+    };
+    $$('[data-f]', main).forEach((b) => { b.onclick = () => {
+      yes[b.dataset.f] = +b.dataset.v; store.set('fit', yes);
+      $$(`[data-f="${b.dataset.f}"]`, main).forEach((x) => x.setAttribute('aria-pressed', x === b)); drawFit();
+    }; });
+    drawFit();
+    $('#toStart').onclick = () => { const st = store.get('forum', { cat: '', sort: 'last_at' }); st.cat = 'start'; st.sort = 'helpful'; store.set('forum', st); };
+    const { data, error } = await sb.from('ms_topics').select('id,cat,title,body,author_name,author_role,last_at,replies,helpful,views,pinned').eq('cat', 'start').eq('pinned', false).order('helpful', { ascending: false }).limit(4);
+    const box = $('#startTopics'); if (!box) return;
+    box.innerHTML = !error && data.length ? data.map(topicRow).join('') : `<div class="empty">${ico('forum')}<b>${error ? 'הפורום נפתח בקרוב' : 'עוד אין שאלות של מתחילים'}</b><span>השאלה שלכם יכולה לעזור גם לבאים אחריכם.</span><button class="btn sm" type="button" id="askStart">שאלה בפורום</button></div>`;
+    $('#askStart')?.addEventListener('click', () => newTopic('start'));
+  }
+
   /* ------------------------------------------------------------ join + referral */
   async function join(main) {
     const r = C.ref;
-    setBar('הצטרפות');
+    setBar('קוד הצטרפות', { back: { href: '#/start', t: 'מתחילים' } });
     const shareText = `חושבים להתחיל לעבוד כשליחים בוולט? בהרשמה הזינו את קוד ההפניה שלי: ${r.code}\nבקמפיין הנוכחי, מי שמשלים ${r.deliveries} משלוחים ב־${r.days} הימים הראשונים מקבל בונוס של ${fmt(r.amount)} ₪. התנאים המלאים של וולט מופיעים באפליקציה.`;
-    main.innerHTML = `${large('הצטרפות', 'קוד הפניה, בונוס, והדרך מהטופס ועד המשלוח הראשון.')}
+    main.innerHTML = `${large('קוד הצטרפות', 'קוד הפניה, בונוס, והדרך מהטופס ועד המשלוח הראשון.')}
       <div class="card ref">
         <span class="lbl">קוד ההפניה של בר</span>
         <button class="code" id="codeBtn" type="button" aria-label="העתקת הקוד ${r.code.split('').join(' ')}">${r.code.match(/.{1,3}/g).map((x) => `<span>${x}</span>`).join('')}</button>
@@ -686,6 +757,7 @@
         <a class="link" href="https://wa.me/?text=${encodeURIComponent(shareText + '\nhttps://barusik.com/maslul/#/join')}" target="_blank" rel="noopener" style="font-size:.9375rem;display:inline-flex;gap:6px;align-items:center">${ico('wa')}שליחה בוואטסאפ</a>
       </div>
       <p class="foot-note">מזינים את הקוד בטופס ההרשמה, בשדה של קוד ההפניה, <b>בזמן ההרשמה</b>. אחרי שהבקשה נשלחה כבר אי אפשר להוסיף אותו.</p>
+      <div class="sec">${consultCard(false)}</div>
 
       <div class="sec"><div class="sec-h"><h2>הבונוס</h2></div>
         <div class="group bonus"><div><b class="n">₪${fmt(r.amount)}</b><span>בונוס</span></div><div><b class="n">${fmt(r.deliveries)}</b><span>משלוחים</span></div><div><b class="n">${r.days}</b><span>ימים מההצטרפות</span></div></div>
