@@ -357,6 +357,7 @@
     const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     const [sec = '', a, b] = parts;
     drawNav(sec === 't' || sec === 'new' ? 'forum' : sec);
+    document.body.classList.toggle('has-composer', sec === 'chat' || sec === 't');
     const main = $('#main');
     main.className = '';
     const V = { '': home, forum, t: topic, chat, start, join, tools, guides, links, rules, more, me };
@@ -364,6 +365,7 @@
     main.innerHTML = '';
     try { await fn(main, a, b); } catch (e) { console.error(e); main.innerHTML = large('אופס') + `<div class="card pad">${esc(errText(e))}</div>`; }
     main.classList.add('view-in');
+    const live = $('#routeLive'); if (live) live.textContent = document.title;
     onScroll();
   }
   addEventListener('hashchange', () => { if ($('#sheetRoot').children.length) { $('#sheetRoot').innerHTML = ''; document.body.style.overflow = ''; } scrollTo(0, 0); route(); setTimeout(() => $('#main').focus({ preventScroll: true }), 0); });
@@ -414,6 +416,7 @@
   // A quiet night map: streets, one route being drawn, a pickup and a drop-off.
   function hero(cv) {
     if (!cv) return;
+    const still = reduced || document.documentElement.classList.contains('a11y-still');
     const ctx = cv.getContext('2d'); let w, h, dpr, raf, t0 = performance.now();
     let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     const streets = [], blocks = [];
@@ -424,7 +427,7 @@
     const len = route.slice(1).reduce((s, p, i) => s + Math.hypot((p[0] - route[i][0]) * w, (p[1] - route[i][1]) * h), 0);
     const at = (d) => { let acc = 0; for (let i = 1; i < route.length; i++) { const a = route[i - 1], b = route[i]; const l = Math.hypot((b[0] - a[0]) * w, (b[1] - a[1]) * h); if (acc + l >= d) { const k = (d - acc) / l; return [(a[0] + (b[0] - a[0]) * k) * w, (a[1] + (b[1] - a[1]) * k) * h]; } acc += l; } const z = route[route.length - 1]; return [z[0] * w, z[1] * h]; };
     function frame(now) {
-      const L = len || 1, t = reduced ? 1 : ((now - t0) / 5200) % 1.25;
+      const L = len || 1, t = still ? 1 : ((now - t0) / 5200) % 1.25;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = '#0E1A12'; ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = 'rgba(255,255,255,.035)';
@@ -443,14 +446,14 @@
       const dot = (x, y, c, r) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
       const [sx, sy] = [route[0][0] * w, route[0][1] * h], [ex, ey] = [route.at(-1)[0] * w, route.at(-1)[1] * h];
       dot(sx, sy, '#fff', 6); dot(sx, sy, '#0E1A12', 3);
-      const pulse = reduced ? 0 : (now / 900) % 1;
+      const pulse = still ? 0 : (now / 900) % 1;
       ctx.strokeStyle = `rgba(255,159,10,${1 - pulse})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ex, ey, 7 + pulse * 14, 0, 7); ctx.stroke();
       dot(ex, ey, '#FF9F0A', 7);
       if (k < 1) { const [x, y] = at(d); dot(x, y, 'rgba(52,199,89,.35)', 11); dot(x, y, '#fff', 5.5); }
-      if (!reduced) raf = requestAnimationFrame(frame);
+      if (!still) raf = requestAnimationFrame(frame);
     }
     size(); addEventListener('resize', size); raf = requestAnimationFrame(frame);
-    const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting && !reduced) raf = requestAnimationFrame(frame); });
+    const io = new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting && !still) raf = requestAnimationFrame(frame); });
     io.observe(cv);
     onLeave(() => { cancelAnimationFrame(raf); removeEventListener('resize', size); io.disconnect(); });
   }
@@ -968,7 +971,6 @@
   }
   async function more(main) {
     setBar('עוד');
-    const big = document.documentElement.classList.contains('big');
     main.innerHTML = `${large('עוד')}
       <div class="group"><button class="row ico" id="meRow" type="button">${USER && PROFILE ? avatar(PROFILE.name, PROFILE.role) : badge('user', 'b-gray')}<span class="grow"><span class="t">${USER && PROFILE ? esc(PROFILE.name) : USER ? 'השלמת פרופיל' : 'כניסה לקהילה'}</span><span class="s">${USER && PROFILE ? (ROLE[PROFILE.role] || 'הפרופיל שלי') + (USER.is_anonymous ? ' · אורח' : '') : 'כדי לכתוב בפורום ובצ׳אט'}</span></span>${chev()}</button></div>
       <div class="sec"><div class="group">
@@ -978,7 +980,7 @@
         <a class="row ico" href="#/rules">${badge('rules', 'b-green')}<span class="grow"><span class="t">כללי הקהילה</span></span>${chev()}</a>
       </div></div>
       <div class="sec"><div class="group">
-        <button class="row ico" id="bigRow" type="button" aria-pressed="${big}">${badge('text', 'b-gray')}<span class="grow"><span class="t">טקסט גדול</span></span><span class="v">${big ? 'פועל' : 'כבוי'}</span></button>
+        <button class="row ico" id="a11yRow" type="button">${badge('eye', 'b-blue')}<span class="grow"><span class="t">נגישות</span><span class="s">טקסט גדול, ניגודיות, הדגשת קישורים ועוד</span></span>${chev()}</button>
         <a class="row ico" href="?install=1">${badge('download', 'b-green')}<span class="grow"><span class="t">התקנה כאפליקציה</span><span class="s">אייקון במסך הבית</span></span>${chev()}</a>
         ${ADMIN ? `<a class="row ico" href="/admin/maslul/">${badge('shield', 'b-red')}<span class="grow"><span class="t">ניהול מסלול</span></span>${chev()}</a>` : ''}
         <a class="row ico" href="/he/">${badge('home', 'b-brown')}<span class="grow"><span class="t">כל הפלטפורמות של ברוסיק</span></span>${chev()}</a>
@@ -986,13 +988,35 @@
       ${USER ? `<div class="sec"><div class="group"><button class="row" id="outRow" type="button" style="color:var(--red);justify-content:center">התנתקות</button></div></div>` : ''}
       ${disclaimer()}`;
     $('#meRow').onclick = () => (USER ? profileSheet() : authSheet(() => route()));
-    $('#bigRow').onclick = () => { const on = document.documentElement.classList.toggle('big'); store.set('big', on); route(); };
+    $('#a11yRow').onclick = a11ySheet;
     $('#outRow')?.addEventListener('click', () => actions(USER?.is_anonymous ? 'אורחים לא יכולים לחזור לאותו כינוי אחרי התנתקות.' : '', [{ t: 'התנתקות', bad: 1, go: signOut }]));
   }
   async function me(main) { location.replace('#/more'); }
 
   /* ------------------------------------------------------------ boot */
-  if (store.get('big', false)) document.documentElement.classList.add('big');
+  /* accessibility (Israeli standard 5568 / WCAG AA): every choice is kept on this device */
+  const A11Y = [
+    ['big', 'טקסט גדול', 'text'], ['contrast', 'ניגודיות גבוהה', 'eye'], ['links', 'הדגשת קישורים', 'link'],
+    ['readable', 'גופן קריא', 'book'], ['still', 'עצירת אנימציות', 'pinned'], ['spacing', 'ריווח שורות', 'list'],
+  ];
+  const a11yApply = () => { const on = store.get('a11y', {}); if (store.get('big', false)) on.big = true; for (const [k] of A11Y) document.documentElement.classList.toggle(k === 'big' ? 'big' : 'a11y-' + k, !!on[k]); };
+  function a11ySheet() {
+    const on = store.get('a11y', {}); if (store.get('big', false)) on.big = true;
+    sheet({ title: 'נגישות', body: `
+      <div class="group">${A11Y.map(([k, t, i]) => `<button class="row ico" type="button" data-a11y="${k}" role="switch" aria-checked="${!!on[k]}">${badge(i, 'b-blue')}<span class="grow"><span class="t">${t}</span></span><span class="sw" aria-hidden="true"></span></button>`).join('')}</div>
+      <button class="btn plain block" type="button" id="a11yReset">איפוס</button>
+      <p class="foot-note" style="padding:0 4px">האתר נבנה לפי תקן ישראלי 5568 ו־WCAG 2.1 ברמה AA: ניווט מלא במקלדת, תמיכה בקוראי מסך, ניגודיות ומצב כהה. נתקלתם בבעיה? כתבו ל־<a href="mailto:barusik.official@gmail.com">barusik.official@gmail.com</a>. <a href="/he/accessibility/">הצהרת הנגישות</a></p>`,
+      onOpen(box) {
+        $$('[data-a11y]', box).forEach((b) => { b.onclick = () => { const v = store.get('a11y', {}); if (store.get('big', false)) { v.big = true; store.set('big', false); } v[b.dataset.a11y] = !v[b.dataset.a11y]; store.set('a11y', v); b.setAttribute('aria-checked', !!v[b.dataset.a11y]); a11yApply(); }; });
+        $('#a11yReset', box).onclick = () => { store.set('a11y', {}); store.set('big', false); a11yApply(); $$('[data-a11y]', box).forEach((b) => b.setAttribute('aria-checked', 'false')); };
+      },
+    });
+  }
+  a11yApply();
+  const fab = document.createElement('button');
+  fab.className = 'a11y-fab'; fab.type = 'button'; fab.setAttribute('aria-label', 'תפריט נגישות');
+  fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2" fill="currentColor"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5M12 15l-3.5 6M12 15l3.5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  fab.onclick = a11ySheet; document.body.appendChild(fab);
   (async () => {
     await Promise.all([loadMe().catch(() => {}), checkGoogle()]);
     READY = true;
