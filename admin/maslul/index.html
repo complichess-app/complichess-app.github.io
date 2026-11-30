@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Barusik admin · Maslul. © 2026 Bar Lvovski. All rights reserved. -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://iktmyrfbejtjsiehcrar.supabase.co https://cloudflareinsights.com http://localhost:*; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>מסלול · ניהול ברוסיק</title>
+<link rel="icon" href="/maslul/icon.svg">
+<link rel="stylesheet" href="/fonts/plex-hebrew.css">
+<style>
+:root{--bg:#000;--panel:#1C1C1E;--raise:#2C2C2E;--line:rgba(84,84,88,.6);--ink:#fff;--mute:rgba(235,235,245,.6);--acc:#30D158;--bad:#FF453A;--warn:#FF9F0A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"IBM Plex Sans Hebrew",system-ui,sans-serif}
+a{color:var(--acc)}h1,h2,p{margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:0 14px;min-height:34px;background:var(--acc);color:#04200d;font-weight:600}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}button.bad{background:var(--bad);color:#fff}
+button[disabled]{opacity:.45;pointer-events:none}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px 60px;display:flex;flex-direction:column;gap:16px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top h1{font-size:24px}.sp{flex:1}
+.panel{background:var(--panel);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.panel h2{font-size:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.08);color:var(--mute)}
+.pill.w{background:rgba(255,159,10,.18);color:var(--warn)}.pill.r{background:rgba(255,69,58,.18);color:var(--bad)}.pill.y{background:rgba(48,209,88,.16);color:var(--acc)}
+.mute{color:var(--mute)}.small{font-size:13px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.kv div{background:var(--raise);border-radius:12px;padding:10px}.kv b{display:block;font-size:22px}
+.item{background:var(--raise);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.body{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.25);border-radius:10px;padding:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}.tabs button[aria-selected=true]{background:var(--ink);color:#000}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-top:1px solid var(--line);text-align:start;font-size:14px}th{color:var(--mute);font-weight:500;border:0}
+input{font:inherit;color:var(--ink);background:var(--raise);border:0;border-radius:10px;padding:8px 10px;width:100%}
+.toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:92vw;background:#2C2C2E;border-radius:999px;padding:10px 18px;font-weight:600;z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="mute">טוען…</p></div>
+<script src="/lib/supabase.js"></script>
+<script>
+(() => {
+  'use strict';
+  if (window.top !== window.self) return;
+  let SB = 'https://iktmyrfbejtjsiehcrar.supabase.co', KEY = 'sb_publishable_vEUqQPQSE0EG7YRnwNeAbg_PzViDO1a';
+  const sb = window.supabase.createClient(SB, KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'complichess-auth' } });
+  const app = document.getElementById('app');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const d = (x) => (x ? new Date(x).toLocaleString('he-IL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
+  const toast = (t) => { document.querySelectorAll('.toast').forEach((x) => x.remove()); const e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); e.textContent = t; document.body.appendChild(e); setTimeout(() => e.remove(), 3000); };
+  const rpc = async (fn, args = {}) => { const r = await sb.rpc(fn, args); if (r.error) throw r.error; return r.data; };
+  const REASON = { privacy: 'פרטים אישיים', hate: 'גזענות או שנאה', abuse: 'פגיעה או הטרדה', spam: 'ספאם', danger: 'מסוכן או לא חוקי', false: 'מידע שגוי', other: 'אחר' };
+  const KIND = { t: 'דיון', r: 'תשובה', c: 'צ׳אט' };
+  const ROLE = { courier: 'שליח/ה', prospect: 'חושב/ת להצטרף', other: 'אחר' };
+  let O = null, TAB = 'reports', Q = '';
+
+  async function load() {
+    try { O = await rpc('ms_admin_overview'); } catch (e) {
+      app.innerHTML = /forbidden/.test(e.message) ? `<div class="panel"><h2>רק למנהל</h2><p>נכנסים קודם ל־<a href="/admin/">דף הניהול</a> עם הקוד הדו־שלבי, ואז חוזרים לכאן.</p></div>`
+        : `<div class="panel"><h2>מסלול עוד לא מותקן</h2><p>ב־Supabase → SQL Editor מריצים את <b dir="ltr">supabase/maslul.sql</b>.</p><p class="mute small">${esc(e.message)}</p></div>`;
+      return;
+    }
+    draw();
+  }
+  const link = (it) => (it.topic ? `<a href="/maslul/#/t/${it.topic}" target="_blank" rel="noopener">פתיחה</a>` : it.room ? `<a href="/maslul/#/chat/${esc(it.room)}" target="_blank" rel="noopener">לצ׳אט</a>` : '');
+  function draw() {
+    const s = O.stats || {};
+    const reps = O.reports || [], hid = O.hidden || [], mem = (O.members || []).filter((m) => !Q || (m.name + ' ' + (m.city || '')).includes(Q));
+    app.innerHTML = `
+      <div class="top"><h1>מסלול</h1><span class="sp"></span><a href="/maslul/" target="_blank" rel="noopener">לאתר</a><a href="/admin/">← לניהול הראשי</a></div>
+      <div class="kv"><div><b>${s.topics ?? 0}</b><span class="mute">דיונים</span></div><div><b>${s.replies ?? 0}</b><span class="mute">תשובות</span></div><div><b>${s.members ?? 0}</b><span class="mute">חברים</span></div><div><b>${s.couriers ?? 0}</b><span class="mute">שליחים</span></div><div><b>${s.today ?? 0}</b><span class="mute">הודעות צ׳אט היום</span></div></div>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-t="reports" aria-selected="${TAB === 'reports'}">דיווחים פתוחים ${reps.length ? `<span class="pill r">${reps.length}</span>` : ''}</button>
+        <button role="tab" data-t="hidden" aria-selected="${TAB === 'hidden'}">מוסתרים (${hid.length})</button>
+        <button role="tab" data-t="members" aria-selected="${TAB === 'members'}">חברים (${(O.members || []).length})</button>
+      </div>
+      <section class="panel">${TAB === 'reports' ? (reps.length ? reps.map((r) => `
+        <div class="item">
+          <div class="row"><span class="pill w">${REASON[r.reason] || r.reason}</span><span class="pill">${KIND[r.kind]}</span>${r.item?.hidden ? '<span class="pill r">מוסתר כרגע</span>' : ''}<span class="mute small">דווח ע״י ${esc(r.reporter || '—')} · ${d(r.created_at)}</span><span class="sp"></span>${r.item ? link(r.item) : ''}</div>
+          ${r.item ? `<div class="mute small">נכתב ע״י <b style="color:var(--ink)">${esc(r.item.name)}</b></div>${r.item.title ? `<b>${esc(r.item.title)}</b>` : ''}<div class="body">${esc(r.item.body)}</div>` : '<p class="mute">התוכן כבר לא קיים.</p>'}
+          ${r.note ? `<p class="small">הערה: ${esc(r.note)}</p>` : ''}
+          <div class="row">
+            <button class="bad" data-a="hide" data-k="${r.kind}" data-id="${r.item_id}">הסתרה</button>
+            <button class="ghost" data-a="keep" data-k="${r.kind}" data-id="${r.item_id}" data-hidden="${r.item?.hidden ? 1 : 0}" data-rep="${r.id}">להשאיר</button>
+            ${r.item?.author ? `<button class="ghost" data-a="ban" data-u="${r.item.author}" data-n="${esc(r.item.name)}">חסימת הכותב</button>` : ''}
+          </div>
+        </div>`).join('') : '<p class="mute">אין דיווחים פתוחים. שקט.</p>')
+      : TAB === 'hidden' ? (hid.length ? hid.map((h) => `
+        <div class="item"><div class="row"><span class="pill">${KIND[h.kind]}</span><span class="mute small">${esc(h.name)} · ${d(h.created_at)}</span><span class="sp"></span><button class="ghost" data-a="show" data-k="${h.kind}" data-id="${h.id}">החזרה</button></div><div class="body">${esc(h.body)}</div></div>`).join('') : '<p class="mute">אין תוכן מוסתר.</p>')
+      : `<input id="q" placeholder="חיפוש לפי כינוי או עיר" value="${esc(Q)}">
+        <table><thead><tr><th>כינוי</th><th>מי</th><th>עיר</th><th>פוסטים</th><th>הצטרף</th><th></th></tr></thead><tbody>${mem.map((m) => `
+          <tr><td>${esc(m.name)}${m.banned ? ' <span class="pill r">חסום</span>' : ''}</td><td>${ROLE[m.role] || ''}</td><td>${esc(m.city || '')}</td><td>${m.posts}</td><td class="small">${d(m.created_at)}</td>
+          <td>${m.banned ? `<button class="ghost" data-a="unban" data-u="${m.id}">ביטול חסימה</button>` : `<button class="ghost" data-a="ban" data-u="${m.id}" data-n="${esc(m.name)}">חסימה</button>`}</td></tr>`).join('')}</tbody></table>`}
+      </section>
+      <p class="mute small">שלושה דיווחים מאנשים שונים מסתירים תוכן אוטומטית עד שתחליט. חסימה מסתירה את כל מה שהחבר כתב. נעיצה ונעילה של דיון: מתוך הדיון עצמו באתר (⋯).</p>`;
+    app.querySelectorAll('[data-t]').forEach((b) => { b.onclick = () => { TAB = b.dataset.t; draw(); }; });
+    const q = app.querySelector('#q'); if (q) { q.oninput = () => { Q = q.value.trim(); const pos = q.selectionStart; draw(); const n = app.querySelector('#q'); n.focus(); n.setSelectionRange(pos, pos); }; }
+    app.querySelectorAll('[data-a]').forEach((b) => { b.onclick = () => act(b); });
+  }
+  async function act(b) {
+    const a = b.dataset.a; b.disabled = true;
+    try {
+      if (a === 'hide') { await rpc('ms_admin_hide', { p_kind: b.dataset.k, p_id: +b.dataset.id, p_hidden: true }); toast('הוסתר'); }
+      if (a === 'show') { await rpc('ms_admin_hide', { p_kind: b.dataset.k, p_id: +b.dataset.id, p_hidden: false }); toast('הוחזר'); }
+      if (a === 'keep') {
+        if (b.dataset.hidden === '1') await rpc('ms_admin_hide', { p_kind: b.dataset.k, p_id: +b.dataset.id, p_hidden: false });
+        else await rpc('ms_admin_keep', { p_report: +b.dataset.rep });
+        toast('נשאר באתר');
+      }
+      if (a === 'ban') { if (!confirm(`לחסום את ${b.dataset.n}? כל מה שכתב יוסתר.`)) { b.disabled = false; return; } await rpc('ms_admin_ban', { p_user: b.dataset.u, p_banned: true }); toast('נחסם'); }
+      if (a === 'unban') { await rpc('ms_admin_ban', { p_user: b.dataset.u, p_banned: false }); toast('החסימה בוטלה. התוכן הישן נשאר מוסתר, אפשר להחזיר בלשונית "מוסתרים".'); }
+      await load();
+    } catch (e) { toast(e.message || 'שגיאה'); b.disabled = false; }
+  }
+  load();
+})();
+</script>
+</body>
+</html>

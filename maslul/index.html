@@ -1,0 +1,60 @@
+<!doctype html>
+<!-- Maslul · © 2026 Bar Lvovski. All rights reserved. -->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://iktmyrfbejtjsiehcrar.supabase.co wss://iktmyrfbejtjsiehcrar.supabase.co https://cloudflareinsights.com http://localhost:*; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>מסלול · הקהילה של השליחים</title>
+<meta name="description" content="קהילה עצמאית לשליחי משלוחים ולמי שחושבים להתחיל: פורום שאלות ותשובות, צ'אט למצטרפים, מדריכים, מחשבון רווח ומעקב בונוס. לא אתר רשמי של וולט.">
+<link rel="canonical" href="https://barusik.com/maslul/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Barusik">
+<meta property="og:url" content="https://barusik.com/maslul/">
+<meta property="og:title" content="מסלול · הקהילה של השליחים">
+<meta property="og:description" content="שואלים, עונים ומשתפים ניסיון מהכביש. פורום, צ'אט למצטרפים, מדריכים וכלים.">
+<meta property="og:image" content="https://barusik.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F2F7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="מסלול">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="/fonts/plex-hebrew.css">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<div class="shell">
+  <nav class="side" aria-label="ניווט ראשי">
+    <a class="side-brand" href="#/" aria-label="מסלול, דף הבית">
+      <img src="icon.svg" alt="" width="30" height="30"><span>מסלול</span>
+    </a>
+    <div class="side-links" id="sideLinks"></div>
+    <p class="side-foot">קהילה עצמאית. לא שייכת לוולט.</p>
+  </nav>
+  <div class="stage">
+    <header class="bar" id="bar">
+      <div class="bar-in">
+        <span class="bar-lead" id="barLead"></span>
+        <span class="bar-title" id="barTitle" aria-hidden="true"></span>
+        <span class="bar-trail" id="barTrail"></span>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"><div class="boot" aria-label="טוען"><span class="spin"></span></div></main>
+  </div>
+</div>
+<nav class="tabs" id="tabs" aria-label="לשוניות"></nav>
+<div id="sheetRoot"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/lib/supabase.js"></script>
+<script src="content.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="/lib/app.js?v=5" data-app="ms" defer></script>
+</body>
+</html>

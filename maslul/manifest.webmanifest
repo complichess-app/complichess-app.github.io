@@ -1,0 +1,17 @@
+{
+  "name": "מסלול · הקהילה של השליחים",
+  "short_name": "מסלול",
+  "description": "קהילה עצמאית לשליחים ולמי שחושבים להתחיל: פורום, צ'אט, מדריכים וכלים.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "/maslul/",
+  "scope": "/maslul/",
+  "display": "standalone",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

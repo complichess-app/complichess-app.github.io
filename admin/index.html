@@ -182,7 +182,7 @@ function listen(){
   setInterval(async()=>{if(document.hidden)return;const was=SRV&&SRV.online;await loadSrv();if((SRV&&SRV.online)!==was)draw()},10000);
 }
 // ---------- data ----------
-const APPN=[['tr','Bar Lvovski Travel','/travel/'],['pk','פלטפורמיקה','/platformika/'],['cx','קומפליצס','/complichess/'],['cr','Barusik Crypto','/crypto/'],['lr','LearnLume','/#ch-lr'],['pn','מה פנינה חושבת','/penina/'],['po','ברוסיק פוקר','/poker/'],['tf','חוות חשיבה','/thinking-farm/']];
+const APPN=[['tr','Bar Lvovski Travel','/travel/'],['pk','פלטפורמיקה','/platformika/'],['cx','קומפליצס','/complichess/'],['cr','Barusik Crypto','/crypto/'],['lr','LearnLume','/#ch-lr'],['pn','מה פנינה חושבת','/penina/'],['po','ברוסיק פוקר','/poker/'],['tf','חוות חשיבה','/thinking-farm/'],['ms','מסלול','/maslul/']];
 async function loadApps(){try{const{data,error}=await sb.from('app_status').select('*');APPST=error?{err:error.message}:Object.fromEntries((data||[]).map(r=>[r.id,r]))}catch(e){APPST={err:String(e&&e.message||e)}}}
 function appsHTML(){
   if(!APPST||APPST.err)return`<section class="panel"><h2>אפליקציות <span class="pill n">לא מותקן</span></h2><p>הטבלה של הנעילה לשיפוצים עוד לא קיימת ב־Supabase.</p>
@@ -390,7 +390,7 @@ function linksHTML(){
     ['Cloudflare',[['DNS',CF+'/dns/records',''],['כותרות אבטחה וכללים',CF+'/rules',''],['ניתוב מייל',CF+'/email/routing/overview','']]],
     ['נסיעות',[['BeAgent לסוכן','https://travel.beagent.online/he','חיפוש והזמנה'],['לוח הבקרה של BeAgent','https://dashboard.beagent.online/','עמלות והגדרות'],['האתר ללקוחות שלך','/travel/','']]],
     ['סליקה ועסק',[['פתיחת חשבון ב־Allpay','https://www.allpay.co.il/en/signup',''],['מחירון Allpay','https://www.allpay.co.il/en/pricing',''],['Grow','https://grow.business/price-offer/',''],['Hyp','https://hyp.co.il/online-payments/',''],['מייל העסק','https://mail.google.com/mail/u/?authuser=barusik.official@gmail.com','']]],
-    ['האתרים שלך',[['barusik.com','/he/',''],['פנינה','/penina/',''],['פוקר','/poker/',''],['ניהול הפוקר','/admin/poker/','קלפים, סיכויים, צ׳יפים'],['חוות חשיבה','/thinking-farm/',''],['ניהול חוות חשיבה','/admin/thinking-farm/','דיווחים, משחקים, גיבויים'],['פלטפורמיקה','/platformika/',''],['קומפליצס','/complichess/',''],['קריפטו','/crypto/',''],['תנאי שימוש','/he/terms/','']]],
+    ['האתרים שלך',[['barusik.com','/he/',''],['פנינה','/penina/',''],['פוקר','/poker/',''],['ניהול הפוקר','/admin/poker/','קלפים, סיכויים, צ׳יפים'],['חוות חשיבה','/thinking-farm/',''],['ניהול חוות חשיבה','/admin/thinking-farm/','דיווחים, משחקים, גיבויים'],['מסלול','/maslul/','קהילת השליחים'],['ניהול מסלול','/admin/maslul/','דיווחים, חסימות, נעיצות'],['פלטפורמיקה','/platformika/',''],['קומפליצס','/complichess/',''],['קריפטו','/crypto/',''],['תנאי שימוש','/he/terms/','']]],
   ];
   return`<section class="links">${groups.map(([h,l])=>`<div class="panel"><h3>${esc(h)}</h3>${l.map(([t,u,sub])=>`<a href="${esc(u)}" ${u.startsWith('http')?'target="_blank" rel="noopener"':''}><span>${esc(t)}</span><small>${esc(sub)}</small></a>`).join('')}</div>`).join('')}</section>`;
 }
