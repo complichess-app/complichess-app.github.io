@@ -187,7 +187,13 @@ async function loadApps(){try{const{data,error}=await sb.from('app_status').sele
 function appsHTML(){
   if(!APPST||APPST.err)return`<section class="panel"><h2>אפליקציות <span class="pill n">לא מותקן</span></h2><p>הטבלה של הנעילה לשיפוצים עוד לא קיימת ב־Supabase.</p>
     <p class="mute small" style="margin-top:8px;line-height:1.7">ב־<a href="https://supabase.com/dashboard/project/${REF}/sql/new" target="_blank" rel="noopener">עורך ה־SQL</a> מריצים את <b dir="ltr">supabase/apps.sql</b> מהריפו, ואז רענון.</p><p class="err small">${esc(APPST&&APPST.err||'')}</p></section>`;
-  return`<section><h2>נעילה לשיפוצים</h2><div class="panel rows">${APPN.map(([id,name,url])=>{const r=APPST[id]||{};return`<div class="rowx">
+  return`<section><h2>זמין עכשיו / בקרוב</h2><div class="panel rows">${APPN.map(([id,name])=>{const r=APPST[id]||{};const ok=('soon' in r)||!APPST[id];return`<div class="rowx">
+    <b style="min-width:150px">${esc(name)}</b><span class="pill ${r.soon?'n':'y'}">${r.soon?'⏳ בקרוב':'✓ זמין עכשיו'}</span>
+    <span class="grow"></span>
+    <button class="${r.soon?'go':'ghost btn'}" data-a="appsoon" data-id="${id}" data-on="${r.soon?0:1}"${ok?'':' disabled title="צריך להריץ את supabase/run-2026-12-01-soon.sql"'}>${r.soon?'החזרה לזמין עכשיו':'העברה לבקרוב'}</button></div>`}).join('')}</div>
+    <p class="mute small" style="margin-top:8px;line-height:1.7">"בקרוב" מחליף באתר הראשי ובדף ההורדה את הכפתורים של הפלטפורמה בתג "בקרוב" (בכל השפות), תוך שניות אצל כולם. לחיצה על "החזרה לזמין עכשיו" מחזירה בדיוק את מה שהיה. האפליקציה עצמה נשארת פתוחה למי שיש לו קישור ישיר; כדי לסגור אותה יש את הנעילה לשיפוצים למטה.</p>
+    ${Object.values(APPST).some(r=>r&&!('soon' in r))?`<p class="err small" style="margin-top:6px">חסר עמודה ב־Supabase: מריצים פעם אחת את <b dir="ltr">supabase/run-2026-12-01-soon.sql</b> ב־<a href="https://supabase.com/dashboard/project/${REF}/sql/new" target="_blank" rel="noopener">עורך ה־SQL</a>.</p>`:''}</section>
+  <section><h2>נעילה לשיפוצים</h2><div class="panel rows">${APPN.map(([id,name,url])=>{const r=APPST[id]||{};return`<div class="rowx">
     <b style="min-width:150px">${esc(name)}</b><span class="pill ${r.locked?'w':'y'}">${r.locked?'🔧 בשיפוצים':'פתוחה ללקוחות'}</span>
     <input class="grow" data-am="${id}" maxlength="300" placeholder="הודעה ללקוחות (לא חובה)" value="${esc(r.message||'')}" aria-label="הודעה ללקוחות של ${esc(name)}">
     <button class="${r.locked?'go':'warnb'}" data-a="applock" data-id="${id}" data-on="${r.locked?0:1}">${r.locked?'פתיחה ללקוחות':'נעילה לשיפוצים'}</button>
@@ -230,6 +236,7 @@ function homeHTML(){
   if(c.pk)todo.push([c.pk,'דיווחים פתוחים בפלטפורמיקה','pk']);
   if(CG&&CG.missing)todo.push(['!','הקלאנים והפרסומות של קומפליצס עוד לא הותקנו ב־Supabase','cx']);else if(cgOpen())todo.push([cgOpen(),'דיווחים על הודעות בצ׳אט של קלאנים בקומפליצס','cx']);
   const lk=APPST&&!APPST.err?APPN.filter(([id])=>APPST[id]&&APPST[id].locked):[];if(lk.length)todo.push(['🔧',lk.map(x=>x[1]).join(', ')+(lk.length>1?' נעולות':' נעולה')+' לשיפוצים','apps']);
+  const sn=APPST&&!APPST.err?APPN.filter(([id])=>APPST[id]&&APPST[id].soon):[];if(sn.length)todo.push(['⏳',sn.map(x=>x[1]).join(', ')+' מוצג'+(sn.length>1?'ות':'ת')+' כ"בקרוב"','apps']);
   if(PAY&&PAY.err)todo.push(['!','טבלאות התשלום עוד לא הותקנו ב־Supabase','pay']);
   else if(p&&p.mode!=='live')todo.push(['₪',p.mode==='demo'?'התשלומים במצב הדגמה. כשהמסוף מוכן עוברים למצב חי':'התשלומים כבויים. לפתוח מסוף סליקה ולחבר אותו','pay']);
   return`${lampHTML()}
@@ -586,6 +593,8 @@ const ACT={
   olink:el=>copy(`https://barusik.com/pay/?o=${el.dataset.id}`),
   cpcopy:el=>copy(el.dataset.code),
   cptoggle:async el=>{el.disabled=true;if(await after(()=>sb.from('pay_coupons').update({active:el.dataset.on==='1'}).eq('code',el.dataset.code))){await loadPay();draw()}else el.disabled=false},
+  appsoon:async el=>{const on=el.dataset.on==='1';el.disabled=true;
+    if(await after(()=>sb.from('app_status').update({soon:on,updated_at:new Date().toISOString()}).eq('id',el.dataset.id),on?'עכשיו מוצג כ"בקרוב"':'חזר לזמין עכשיו')){await loadApps();draw()}else el.disabled=false},
   applock:async el=>{const on=el.dataset.on==='1';if(on&&!confirm('לנעול את האפליקציה? לקוחות יראו מסך "בשיפוצים" עד שתפתח אותה.'))return;el.disabled=true;
     const msg=(document.querySelector(`[data-am="${el.dataset.id}"]`)?.value||'').trim()||null;
     if(await after(()=>sb.from('app_status').update({locked:on,message:msg,updated_at:new Date().toISOString()}).eq('id',el.dataset.id),on?'ננעלה לשיפוצים':'פתוחה שוב ללקוחות')){await loadApps();draw()}else el.disabled=false},
