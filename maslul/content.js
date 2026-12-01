@@ -3,10 +3,13 @@ window.MS = {
   /* Bar's referral code. The bonus terms are Wolt's and can change: keep this in step with the Partner app. */
   ref: {
     code: 'CPNCPUKVM',
-    amount: 1000,
-    deliveries: 100,
-    days: 30,
-    checked: 'נובמבר 2026',
+    amount: 1500,
+    deliveries: 150,
+    days: 45,
+    from: '1 בדצמבר 2026',
+    area: 'תל אביב',
+    vehicles: 'כל סוגי כלי הרכב',
+    checked: 'דצמבר 2026',
   },
 
   apply: 'https://courier.wolt.com/en/apply',

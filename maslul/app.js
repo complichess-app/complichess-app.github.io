@@ -392,7 +392,7 @@
       </div></div>
       <div class="sec"><a class="card code-teaser" href="#/join">
         <span class="amt n">₪${fmt(r.amount)}</span>
-        <span class="grow"><b>מתחילים? יש בונוס הצטרפות</b><span>${fmt(r.deliveries)} משלוחים ב־${r.days} הימים הראשונים. התנאים של וולט.</span></span>${chev()}
+        <span class="grow"><b>מתחילים? ₪${fmt(r.amount)} בונוס הצטרפות</b><span>בנוסף לתשלום על כל משלוח. ${fmt(r.deliveries)} משלוחים ב־${r.days} הימים הראשונים, ${esc(r.vehicles)}.</span></span>${chev()}
       </a></div>
       <div class="sec"><div class="sec-h"><h2>עכשיו בפורום</h2><a href="#/forum">הכול</a></div><div class="group" id="hot"><div class="boot" style="min-height:120px"><span class="spin"></span></div></div></div>
       <div class="sec"><div class="sec-h"><h2>מדריכים</h2><a href="#/guides">הכול</a></div>
@@ -719,7 +719,7 @@
         <ol class="road">${C.road.map((r, i) => `<li><a href="${r.href === 'apply' ? C.apply : r.href}"${r.href === 'apply' ? ' target="_blank" rel="noopener"' : ''}><span class="dot">${i + 1}</span><span class="grow"><b>${esc(r.t)}</b><span>${esc(r.s)}</span></span>${chev()}</a></li>`).join('')}</ol>
       </div>
 
-      <div class="sec"><a class="card code-teaser" href="#/join"><span class="amt n">₪${fmt(C.ref.amount)}</span><span class="grow"><b>בונוס למתחילים, עם קוד ההפניה</b><span>${fmt(C.ref.deliveries)} משלוחים ב־${C.ref.days} הימים הראשונים. התנאים של וולט.</span></span>${chev()}</a></div>
+      <div class="sec"><a class="card code-teaser" href="#/join"><span class="amt n">₪${fmt(C.ref.amount)}</span><span class="grow"><b>בונוס למתחילים, עם קוד ההפניה</b><span>בנוסף לתשלום על כל משלוח: ${fmt(C.ref.deliveries)} משלוחים ב־${C.ref.days} הימים הראשונים.</span></span>${chev()}</a></div>
 
       <div class="sec"><div class="sec-h"><h2>מה מתחילים שואלים</h2><a href="#/forum" id="toStart">לפורום</a></div><div class="group" id="startTopics"><div class="boot" style="min-height:100px"><span class="spin"></span></div></div></div>
 
@@ -751,7 +751,7 @@
   async function join(main) {
     const r = C.ref;
     setBar('קוד הצטרפות', { back: { href: '#/start', t: 'מתחילים' } });
-    const shareText = `חושבים להתחיל לעבוד כשליחים בוולט? בהרשמה הזינו את קוד ההפניה שלי: ${r.code}\nבקמפיין הנוכחי, מי שמשלים ${r.deliveries} משלוחים ב־${r.days} הימים הראשונים מקבל בונוס של ${fmt(r.amount)} ₪. התנאים המלאים של וולט מופיעים באפליקציה.`;
+    const shareText = `חושבים להתחיל לעבוד כשליחים בוולט? בהרשמה הזינו את קוד ההפניה שלי: ${r.code}\nבקמפיין הנוכחי, מי שמשלים ${r.deliveries} משלוחים ב־${r.days} הימים הראשונים מקבל בונוס של ${fmt(r.amount)} ₪, בנוסף לתשלום על כל משלוח (${r.vehicles}). התנאים המלאים של וולט מופיעים באפליקציה.`;
     main.innerHTML = `${large('קוד הצטרפות', 'קוד הפניה, בונוס, והדרך מהטופס ועד המשלוח הראשון.')}
       <div class="card ref">
         <span class="lbl">קוד ההפניה של בר</span>
@@ -763,8 +763,9 @@
       <div class="sec">${consultCard(false)}</div>
 
       <div class="sec"><div class="sec-h"><h2>הבונוס</h2></div>
-        <div class="group bonus"><div><b class="n">₪${fmt(r.amount)}</b><span>בונוס</span></div><div><b class="n">${fmt(r.deliveries)}</b><span>משלוחים</span></div><div><b class="n">${r.days}</b><span>ימים מההצטרפות</span></div></div>
-        <p class="foot-note">כך בנוי הקמפיין שבר משתתף בו (נבדק ב${esc(r.checked)}). הבונוס של וולט, והיא קובעת את התנאים, את האזורים ואת התוקף, ויכולה לשנות אותם. מה שמופיע באפליקציית השותפים בזמן ההרשמה הוא הקובע. <a href="#/tools/bonus">מעקב אחרי ההתקדמות</a></p>
+        <div class="group bonus"><div><b class="n">₪${fmt(r.amount)}</b><span>בונוס בשבילכם</span></div><div><b class="n">${fmt(r.deliveries)}</b><span>משלוחים</span></div><div><b class="n">${r.days}</b><span>ימים להשלים</span></div></div>
+        <p class="foot-note"><b style="color:var(--ink)">הבונוס בא בנוסף לתשלום הרגיל על כל משלוח.</b> מתאים ל${esc(r.vehicles)}.</p>
+        <p class="foot-note">כך בנוי הקמפיין שבר משתתף בו (${esc(r.area)}, מ־${esc(r.from)}). הבונוס של וולט, והיא קובעת את התנאים, את האזורים ואת התוקף, ויכולה לשנות אותם. מה שמופיע באפליקציית השותפים בזמן ההרשמה הוא הקובע. <a href="#/tools/bonus">מעקב אחרי ההתקדמות</a></p>
       </div>
       <div class="sec"><div class="group"><div class="disclose">${ico('info')}<span><b style="color:var(--ink)">גילוי נאות:</b> בר הוא שליח בוולט, ואם תצטרפו עם הקוד שלו ותעמדו בתנאים, גם הוא יכול לקבל תגמול מוולט. אתם לא חייבים להשתמש בקוד, וזה לא משנה דבר בקהילה.</span></div></div></div>
 
