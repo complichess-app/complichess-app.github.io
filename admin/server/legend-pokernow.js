@@ -198,7 +198,43 @@
   }
   /* ---------- the game's log: how the opponents play, and chips that moved without a hand being played ---------- */
   const gameId = (location.pathname.match(/\/games\/([\w-]+)/) || [])[1];
-  const LOG = { seen: new Set(), lines: [], next: 0, told: new Set(), prior: JSON.parse(JSON.stringify(CFG.opp)) };
+  // the whole game's log is kept in this browser (per game), so a refresh forgets nothing; older hands are fetched back on load
+  CFG.fq ||= {};      // every turn after the flop: CFG.fq[who]['1o'|'1f'|'2o'…] = { b, k } when no bet yet / { x, c, r } facing a bet
+  const LKEY = 'barusik-legend-log-' + (gameId || '');
+  let kept = null;
+  try { kept = gameId ? JSON.parse(localStorage.getItem(LKEY)) : null; } catch { kept = null; }
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('barusik-legend-log-') && k !== LKEY) localStorage.removeItem(k); } catch {}
+  const clone = (o) => JSON.parse(JSON.stringify(o || {}));
+  const LOG = { seen: new Set(), lines: [], next: 0, told: new Set(), prior: kept && kept.prior ? kept.prior : clone(CFG.opp), fqPrior: kept && kept.fqPrior ? kept.fqPrior : clone(CFG.fq), fq: {}, hands: 0, noteFrom: kept ? kept.noteFrom : undefined };
+  if (kept && Array.isArray(kept.lines)) for (const x of kept.lines) { const k = x.created_at + x.msg; if (!LOG.seen.has(k)) { LOG.seen.add(k); LOG.lines.push({ msg: x.msg, created_at: x.created_at }); } }
+  let savedAt = 0;
+  function saveLog(force) {
+    if (!gameId || (!force && Date.now() - savedAt < 5000)) return;
+    savedAt = Date.now();
+    for (let keep = 14000; keep >= 1000; keep = Math.floor(keep / 2)) {
+      try { localStorage.setItem(LKEY, JSON.stringify({ prior: LOG.prior, fqPrior: LOG.fqPrior, noteFrom: LOG.noteFrom, lines: LOG.lines.slice(-keep).map((x) => ({ msg: x.msg, created_at: x.created_at })) })); return; } catch { /* too big for the browser: keep fewer */ }
+    }
+  }
+  // back through the game's log, page by page, to its first hand (slowly, and never during our turn: PokerNow answers 429 when rushed)
+  async function backfill() {
+    for (let page = 0; page < 80 && !S.dead; page++) {
+      await sleep(2600);
+      while ((S.busy || Date.now() < (LOG.block || 0) || LOG.pending) && !S.dead) await sleep(700);
+      const oldest = LOG.lines[0]; if (!oldest) continue;
+      if (LOG.lines.slice(0, 40).some((x) => /^-- starting hand #1 /.test(x.msg))) break;
+      LOG.last = Date.now();
+      let r;
+      try { r = await fetch(`/games/${gameId}/log?before_at=${encodeURIComponent(oldest.created_at)}&mm=false`, { credentials: 'include' }); } catch { continue; }
+      if (r.status === 429) { LOG.block = Date.now() + 45000; continue; }
+      if (!r.ok) break;
+      const t0 = Date.parse(oldest.created_at) || 0;
+      const older = ((await r.json()).logs || []).slice().reverse().filter((x) => { const k = x.created_at + x.msg; if (LOG.seen.has(k) || (t0 && (Date.parse(x.created_at) || 0) > t0)) return false; LOG.seen.add(k); return true; });
+      if (!older.length) break;   // nothing older (or PokerNow ignores the paging): what is kept is the whole story
+      LOG.lines.unshift(...older);
+      try { digest([]); calibrate(); } catch (_e) { /* a line it could not read */ }
+      saveLog(true);
+    }
+  }
   const nameIn = (m) => { const r = m.match(/"(.+?) @ [\w-]+"/); return r ? r[1] : null; };
   // every 8 seconds, and at our turn a fresh copy (asked after the turn began, never sooner than 1.5 s after the last one):
   // PokerNow answers 429 when asked faster, and then the bot waits 45 s and plays without the reading
@@ -220,9 +256,11 @@
       const fresh = ((await r.json()).logs || []).slice().reverse().filter((x) => { const k = x.created_at + x.msg; if (LOG.seen.has(k)) return false; LOG.seen.add(k); return true; });
       if (!fresh.length) return;
       LOG.lines.push(...fresh);
-      if (LOG.lines.length > 6000) LOG.lines.splice(0, LOG.lines.length - 6000);
+      if (LOG.lines.length > 20000) LOG.lines.splice(0, LOG.lines.length - 20000);
       digest(fresh);
       try { calibrate(); } catch (_e) { /* a line it could not read */ }
+      saveLog();
+      if (!LOG.filling) { LOG.filling = true; backfill(); }
     } catch (_e) { /* offline for a moment */ }
   }
   function digest(fresh) {
@@ -248,9 +286,10 @@
       else if ((r = m.match(/^Uncalled bet of (\d[\d,]*) returned to/))) h.won[who] = (h.won[who] || 0) + +r[1].replace(/,/g, '');
       if (h.st > 0) h.acts.push({ who, type: /" bets /.test(m) ? 'bet' : /" raises /.test(m) ? 'raise' : /" calls /.test(m) ? 'call' : /" folds/.test(m) ? 'fold' : /" checks/.test(m) ? 'check' : '', st: h.st });
     }
-    // chips that moved between two hands without being won or lost
+    // chips that moved between two hands without being won or lost (only hands after the bot was loaded, not old ones fetched back)
+    if (LOG.noteFrom === undefined && hands.length) LOG.noteFrom = hands[hands.length - 1].n - 1;
     for (let i = 1; i < hands.length; i++) {
-      const a = hands[i - 1], b = hands[i]; if (!a.done) continue;
+      const a = hands[i - 1], b = hands[i]; if (!a.done || b.n <= LOG.noteFrom) continue;
       for (const k of Object.keys(b.stacks)) {
         if (!(k in a.stacks)) continue;
         const want = a.stacks[k] - (a.put[k] || 0) + (a.won[k] || 0), got = b.stacks[k], key = b.n + k;
@@ -263,15 +302,27 @@
       }
     }
     // habits: each time an opponent faced a bet after the flop, did he fold?
-    const me = (seats().find((x) => x.me) || {}).name, sess = {};
+    const me = (seats().find((x) => x.me) || {}).name, sess = {}, fq = {};
     for (const x of hands) {
       let facing = { 1: false, 2: false, 3: false };
       for (const a of x.acts) {
+        if (a.who !== me && a.st >= 1 && a.st <= 3 && a.type) {
+          const F = (fq[a.who] ||= {}), k = a.st + (facing[a.st] ? 'f' : 'o'), c = (F[k] ||= {});
+          const t = facing[a.st] ? { fold: 'x', call: 'c', raise: 'r' }[a.type] : { bet: 'b', check: 'k' }[a.type];
+          if (t) c[t] = (c[t] || 0) + 1;
+        }
         if (a.type === 'bet' || a.type === 'raise') { facing[a.st] = true; continue; }
         if (!facing[a.st] || a.who === me || !['fold', 'call'].includes(a.type)) continue;
         const o = (sess[a.who] ||= { fold: 0, seen: 0 }); o.seen++; if (a.type === 'fold') o.fold++;
       }
     }
+    LOG.fq = fq; LOG.hands = hands.length;
+    for (const [n, F] of Object.entries(fq)) {
+      const P0 = LOG.fqPrior[n] || {}, out = clone(P0);
+      for (const [k, c] of Object.entries(F)) { const o = (out[k] ||= {}); for (const [t, v] of Object.entries(c)) o[t] = (o[t] || 0) + v; }
+      CFG.fq[n] = out;
+    }
+    memText();
     for (const [n, o] of Object.entries(sess)) {
       const p = LOG.prior[n] || { fold: 0, seen: 0 };
       CFG.opp[n] = { fold: p.fold + o.fold, seen: p.seen + o.seen };
@@ -311,7 +362,7 @@
       if (!h) continue;
       if (/^-- ending hand/.test(m)) {
         if (!CAL.done.has(h.key) && h.board.length === 5 && Object.keys(h.shows).length) {
-          CAL.done.add(h.key); CFG.calDone.push(h.key); if (CFG.calDone.length > 400) CFG.calDone.splice(0, CFG.calDone.length - 400);
+          CAL.done.add(h.key); CFG.calDone.push(h.key); if (CFG.calDone.length > 3000) CFG.calDone.splice(0, CFG.calDone.length - 3000);
           for (const [who, cards] of Object.entries(h.shows)) {
             const R = (CFG.read[who] ||= { S: [], B: [], M: [], R: [], C: [], K: [] });
             R.M ||= [];
@@ -394,7 +445,7 @@
       else if (/" checks/.test(m)) type = 'check';
       else continue;
       const potNow = before + sum(lvl), prevBet = Math.max(0, ...Object.values(lvl)), toCall = type === 'call' ? Math.max(0, amt - (lvl[who] || 0)) : 0;
-      if (n >= 3 && who === opp) acts.push({ n, type, frac: type === 'bet' ? amt / Math.max(1, potNow) : type === 'call' ? toCall / Math.max(1, potNow - toCall) : 0, minRaise: type === 'raise' && prevBet > 0 && amt <= prevBet * 2.25, dt });
+      if (n >= 3 && who === opp) acts.push({ n, type, facing: n >= 3 && prevBet > 0, frac: type === 'bet' ? amt / Math.max(1, potNow) : type === 'call' ? toCall / Math.max(1, potNow - toCall) : 0, minRaise: type === 'raise' && prevBet > 0 && amt <= prevBet * 2.25, dt });
       if (amt) lvl[who] = Math.max(lvl[who] || 0, amt);
     }
     const line = [];
@@ -405,6 +456,23 @@
       else if (bet) c.min = bet.frac <= 0.15 ? RD.C : bet.frac <= 0.35 ? RD.S : RD.B;   // a 1-big-blind poke into a big pot proves nothing
       else if (call) c.min = call.frac >= 0.7 ? Math.max(RD.C, 0.52) : RD.C;             // calling a pot-sized bet means a real hand, not any bottom pair
       if (a.some((x) => x.type === 'check') && !a.some((x) => x.type === 'bet' || x.type === 'raise')) c.max = RD.K;
+      // every turn he ever played in this spot: a move he makes often is a wide range, a rare one a narrow one.
+      // Showdowns only show called hands; these counts also see the bluffs that took the pot. Ranges narrow street by street,
+      // so a later street's share is taken from what his earlier streets already left him.
+      const F = CFG.fq[opp], first = a[0], st = k - 2;
+      if (F && first) {
+        const base = Math.max(0, ...line.map((x) => x.min || 0)) * 0.85;
+        const pick = (v) => base + (1 - base) * v;
+        const sp = F[st + (first.facing ? 'f' : 'o')] || {}, tot = Object.values(sp).reduce((u, v) => u + v, 0);
+        const w = Math.min(0.45, tot / (tot + 12));
+        if (tot >= 8) {
+          if (!first.facing && first.type === 'bet') c.min = (c.min ?? 0) * (1 - w) + pick(Math.max(0.03, Math.min(0.92, 1 - (sp.b || 0) / tot))) * w;
+          if (!first.facing && first.type === 'check' && c.max != null) c.max = c.max * (1 - w) + Math.max(0.3, Math.min(1, pick(Math.min(1, (sp.k || 0) / tot + 0.12)))) * w;
+          if (first.facing && first.type === 'call') c.min = (c.min ?? 0) * (1 - w) + pick(Math.max(0.03, Math.min(0.92, 1 - ((sp.c || 0) + (sp.r || 0)) / tot))) * w;
+          if (first.facing && first.type === 'raise') c.min = (c.min ?? 0) * (1 - w) + pick(Math.max(0.3, Math.min(0.97, 1 - (sp.r || 0) / tot))) * w;
+          if (c.min != null) c.min = Math.max(0.03, Math.min(0.95, c.min));
+        }
+      }
       if (c.min != null || c.max != null) line.push(c);
     }
     // Smart psychology: apply learned multi-street pattern memory & timing tells to the latest street
@@ -444,7 +512,8 @@
     if (b) { b.click(); S.shown = key; moved('show cards'); }
   }
   // how often the opponents fold when bet into after the flop (undefined until there are enough hands)
-  function foldRate(names) {
+  function foldRate(names, st) {
+    if (st && names.length === 1) { const c = (CFG.fq[names[0]] || {})[st + 'f'], tot = c ? (c.x || 0) + (c.c || 0) + (c.r || 0) : 0; if (tot >= 10) return (c.x || 0) / tot; }
     let f = 0, n = 0;
     for (const x of names) { const o = CFG.opp[x]; if (o) { f += o.fold; n += o.seen; } }
     return n >= 10 ? f / n : undefined;
@@ -491,7 +560,7 @@ body.blg-alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-in
   const row = (k, lo, hi, txt, lab, cls = '') => `<span class="bk2 ${cls}">${lab}</span><span class="bsp ${cls}" dir="ltr"><small>${lo}</small><input type="range" data-k="${k}" min="-1" max="1" step="0.125" value="${CFG[k] || 0}" aria-label="${lab}"><small>${hi}</small></span><b class="bv ${cls}" data-v="${k}">${txt(CFG[k] || 0)}</b>`;
   bar.innerHTML = `<button type="button" class="bsw" role="switch" data-on aria-label="הבוט האגדי"><i></i></button>
     <span class="bl" title="הבוט האגדי · אפשר לגרור">🤖</span>${row('speed', 'איטי', 'מהיר', speedTxt, 'מהירות')}
-    <span></span><span></span><div class="bpre"><button type="button" class="bsw sm smart" role="switch" data-smart aria-label="מצב חכם"><i></i></button><b style="color:#f1c66b">🧠 מצב חכם</b><button type="button" class="bsw sm" role="switch" data-pre aria-label="רייזים לפני הפלופ" style="margin-inline-start:6px"><i></i></button>לפני פלופ<button type="button" class="bsw sm" role="switch" data-show aria-label="להראות קלפים בסוף יד" style="margin-inline-start:6px"><i></i></button>קלפים</div>
+    <span></span><span></span><div class="bpre"><button type="button" class="bsw sm smart" role="switch" data-smart aria-label="מצב חכם"><i></i></button><b style="color:#f1c66b">🧠 מצב חכם</b><button type="button" class="bsw sm" role="switch" data-pre aria-label="רייזים לפני הפלופ" style="margin-inline-start:6px"><i></i></button>לפני פלופ<button type="button" class="bsw sm" role="switch" data-show aria-label="להראות קלפים בסוף יד" style="margin-inline-start:6px"><i></i></button>קלפים<small data-mem style="margin-inline-start:8px;color:#a9b4ad"></small></div>
     <span></span><span></span>${row('size', 'קטן', 'גדול', sizeTxt, 'גודל הימור', 'bopt')}
     <span></span><span></span>${row('bluff', 'פחות', 'יותר', bluffTxt, 'בלופים', 'bopt')}
     <div class="bnotes" aria-live="polite"></div>`;
@@ -508,6 +577,11 @@ body.blg-alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-in
     CFG.notes = CFG.notes.slice(-10); save(); drawNotes();
   }
   drawNotes();
+  function memText() {
+    const el = $('[data-mem]', bar); if (!el) return;
+    const t = LOG.hands ? `🧠 זוכר ${LOG.hands} ידיים` : '';
+    if (el.textContent !== t) el.textContent = t;
+  }
   const paint = () => {
     const a = $('[data-on]', bar), b = $('[data-pre]', bar), c = $('[data-show]', bar), sm = $('[data-smart]', bar);
     c.classList.toggle('on', !!CFG.show); c.setAttribute('aria-checked', String(!!CFG.show));
@@ -585,7 +659,7 @@ body.blg-alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-in
       // decide during the pause: the longer the pause, the more deals it runs (Omaha with 5 cards needs them); smart mode uses extra CPU and ignores size/bluff sliders
       const smart = !!CFG.smart;
       const budget = smart ? Math.max(700, Math.min(3500, wait * 0.78)) : Math.max(250, Math.min(2500, wait * 0.6));
-      const move = P.legend(sp.t, sp.seat, budget, smart ? 1 : Math.pow(X, CFG.size || 0), { ...tableStyle(sp.names), noPre: CFG.pre === false, bluff: smart ? 1 : Math.pow(X, CFG.bluff || 0) * oppBluff(sp.names), fold: foldRate(sp.names), smart, line });
+      const move = P.legend(sp.t, sp.seat, budget, smart ? 1 : Math.pow(X, CFG.size || 0), { ...tableStyle(sp.names), noPre: CFG.pre === false, bluff: smart ? 1 : Math.pow(X, CFG.bluff || 0) * oppBluff(sp.names), fold: foldRate(sp.names, sp.board.length >= 3 ? sp.board.length - 2 : 0), smart, line });
       while (Date.now() < until && CFG.on) {
         if (!lateAlready && extraTime()) { const took = Date.now() - S.at; if (took > 3000 && took < (CFG.turnMs || 15000)) { CFG.turnMs = took; save(); } break; }
         await sleep(200);
@@ -607,6 +681,7 @@ body.blg-alarm::after{content:"";position:fixed;inset:0;pointer-events:none;z-in
   mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   const walk = (el, d = 0) => (!el || d > 7 ? '' : `${' '.repeat(d)}${el.tagName.toLowerCase()}.${(typeof el.className === 'string' ? el.className : '').trim().replace(/\s+/g, '.')}${el.children.length ? '' : ' «' + (el.textContent || '').trim().slice(0, 24) + '»'}\n` + [...el.children].map((c) => walk(c, d + 1)).join(''));
   const dump = () => ['.you-player', '.table-cards', '.table-pot-size', '.game-decisions-ctn', '.action-buttons', '.raise-controller-form'].map((q) => q + '\n' + walk($(q))).join('\n');
-  window.__legend = { S, CFG, LOG, oppBluff, note, readFor, calibrate, dump, snapshot, seats, buttons, blinds, stop() { S.dead = true; clearInterval(iv); mo.disconnect(); bar.remove(); css.remove(); document.body.classList.remove('blg-alarm'); delete window.__legend; } };
+  addEventListener("pagehide", () => saveLog(true));
+  window.__legend = { S, CFG, LOG, saveLog, handLine, digest, foldRate, oppBluff, note, readFor, calibrate, dump, snapshot, seats, buttons, blinds, stop() { S.dead = true; clearInterval(iv); mo.disconnect(); bar.remove(); css.remove(); document.body.classList.remove('blg-alarm'); delete window.__legend; } };
   tick();
 })();
