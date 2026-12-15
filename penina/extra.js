@@ -13,31 +13,6 @@
 
   const css = document.createElement('style');
   css.textContent = `
-  .lead p{margin:0 0 14px}
-  .awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-  .award{background:var(--plum);border-radius:20px;padding:16px 16px 14px}
-  .award b{display:block;font-family:var(--fd);font-weight:400;font-size:18px;line-height:1.25;margin-bottom:6px}
-  .award .wn{color:var(--amber);font-weight:800}
-  .award p{margin:6px 0 0;font-size:15px;color:var(--pearl-2)}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .chips span{background:var(--plum-2);border-radius:999px;padding:3px 12px;font-size:14px}
-  .sigq{margin:10px 0 0;padding:0;color:var(--pearl-2);font-size:16px}
-  .sigq div{padding:2px 0}
-  .fact{margin-top:10px;color:var(--amber);font-size:15px}
-  .case{padding:20px 0;border-bottom:1px solid var(--line)}
-  .case h3{margin:0;font-size:20px}
-  .case .who2{color:var(--muted);font-size:14px;margin:2px 0 8px}
-  .case q{display:block;font-family:var(--fd);font-size:19px;margin:10px 0 4px;quotes:'״' '״'}
-  .case .pl{color:var(--pearl-2);font-style:italic;margin:0}
-  .case p{margin:0}
-  .morebtn{margin-top:14px;height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(247,239,245,.3);font-weight:800}
-  .jokes .j{padding:12px 0;border-bottom:1px solid var(--line)}
-  .jokes b{font-size:18px}
-  .jokes p{margin:4px 0 0;color:var(--pearl-2);font-size:16px}
-  .jokes q{color:var(--amber);font-size:15px}
-  .pairrow{padding:12px 0;border-bottom:1px solid var(--line)}
-  .era{padding:10px 14px;border-inline-start:3px solid var(--lip);margin:0 0 14px}
-  .era b{display:block}
   .gcard{background:var(--plum);border-radius:24px;padding:20px;margin:0 0 16px}
   .gcard h3{margin:0 0 4px;font-family:var(--fd);font-weight:400;font-size:24px}
   .gcard p{margin:0 0 12px;color:var(--pearl-2)}
@@ -121,21 +96,13 @@
 
   /* the fixed "more from Barusik Platforms" block: static text, no tokens */
   const PROMO = {
-    he: { h: 'עוד מבית BARUSIK PLATFORMS', s: 'מוזמנים לנסות', go: 'לפתוח', i: [['tr', '✈️', 'Bar Lvovski Travel', 'מלונות, טיסות וחבילות במחירי סוכן', '/travel/'], ['cx', '♟️', 'קומפליצס', 'שחמט עם דק כלים משוגע', '/complichess/'], ['pk', '💬', 'פלטפורמיקה', 'פוסטים, קליפים וצ׳אטים. 99% ליוצרים', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'מסחר ומטבעות משלכם, בהדגמה', '/crypto/'], ['lr', '📚', 'LearnLume', 'אפליקציית למידה למבחן מהחומר שלכם', '/learnlume/']] },
-    en: { h: 'More from BARUSIK PLATFORMS', s: 'Come and try', go: 'Open', i: [['tr', '✈️', 'Bar Lvovski Travel', 'Hotels, flights and packages at agent prices', '/travel/'], ['cx', '♟️', 'Complichess', 'Chess with a wild deck of pieces', '/complichess/'], ['pk', '💬', 'Platformika', 'Posts, clips and chats. 99% to creators', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'Trade or create your own coin, demo mode', '/crypto/'], ['lr', '📚', 'LearnLume', 'An exam-prep app built from your own course material', '/learnlume/']] },
-    ar: { h: 'المزيد من BARUSIK PLATFORMS', s: 'جرّبوا', go: 'افتح', i: [['tr', '✈️', 'Bar Lvovski Travel', 'فنادق ورحلات وباقات بأسعار الوكلاء', '/travel/'], ['cx', '♟️', 'كومبليتشس', 'شطرنج بتشكيلة قطع مجنونة', '/complichess/'], ['pk', '💬', 'بلاتفورميكا', 'منشورات ومقاطع ومحادثات. 99% للمبدعين', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'تداول أو أنشئ عملتك، وضع تجريبي', '/crypto/'], ['lr', '📚', 'LearnLume', 'تطبيق استعداد للامتحان من مادتك', '/learnlume/']] },
-    ru: { h: 'Ещё от BARUSIK PLATFORMS', s: 'Попробуйте', go: 'Открыть', i: [['tr', '✈️', 'Bar Lvovski Travel', 'Отели, перелёты и туры по агентским ценам', '/travel/'], ['cx', '♟️', 'Complichess', 'Шахматы с безумной колодой фигур', '/complichess/'], ['pk', '💬', 'Platformika', 'Посты, клипы и чаты. 99% авторам', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'Торгуйте или создайте свою монету, демо', '/crypto/'], ['lr', '📚', 'LearnLume', 'Приложение для экзамена из ваших материалов', '/learnlume/']] },
-    es: { h: 'Más de BARUSIK PLATFORMS', s: 'Anímate a probar', go: 'Abrir', i: [['tr', '✈️', 'Bar Lvovski Travel', 'Hoteles, vuelos y paquetes a precio de agente', '/travel/'], ['cx', '♟️', 'Complichess', 'Ajedrez con un mazo de piezas alocado', '/complichess/'], ['pk', '💬', 'Platformika', 'Publicaciones, clips y chats. 99% a los creadores', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'Opera o crea tu moneda, modo demo', '/crypto/'], ['lr', '📚', 'LearnLume', 'App de examen hecha con tu material', '/learnlume/']] },
-    fr: { h: 'Encore chez BARUSIK PLATFORMS', s: 'Venez essayer', go: 'Ouvrir', i: [['tr', '✈️', 'Bar Lvovski Travel', 'Hôtels, vols et forfaits à prix agent', '/travel/'], ['cx', '♟️', 'Complichess', 'Échecs avec un jeu de pièces déjanté', '/complichess/'], ['pk', '💬', 'Platformika', 'Posts, clips et chats. 99 % aux créateurs', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'Tradez ou créez votre monnaie, mode démo', '/crypto/'], ['lr', '📚', 'LearnLume', 'Appli d’examen faite avec vos cours', '/learnlume/']] },
+    he: { h: 'עוד מבית BARUSIK PLATFORMS', s: 'מוזמנים לנסות', go: 'לפתוח', i: [['tr', '✈️', 'Bar Lvovski Travel', 'מלונות, טיסות וחבילות במחירי סוכן', '/travel/'], ['cx', '♟️', 'קומפליצס', 'שחמט עם דק כלים משוגע', '/complichess/'], ['pk', '💬', 'פלטפורמיקה', 'פוסטים, קליפים וצ׳אטים. 99% ליוצרים', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'ארנקי ביטקוין ומונרו אמיתיים', '/crypto/'], ['lr', '📚', 'LearnLume', 'אפליקציית למידה למבחן מהחומר שלכם', '/learnlume/']] },
+    en: { h: 'More from BARUSIK PLATFORMS', s: 'Come and try', go: 'Open', i: [['tr', '✈️', 'Bar Lvovski Travel', 'Hotels, flights and packages at agent prices', '/travel/'], ['cx', '♟️', 'Complichess', 'Chess with a wild deck of pieces', '/complichess/'], ['pk', '💬', 'Platformika', 'Posts, clips and chats. 99% to creators', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'Real Bitcoin and Monero wallets', '/crypto/'], ['lr', '📚', 'LearnLume', 'An exam-prep app built from your own course material', '/learnlume/']] },
+    ar: { h: 'المزيد من BARUSIK PLATFORMS', s: 'جرّبوا', go: 'افتح', i: [['tr', '✈️', 'Bar Lvovski Travel', 'فنادق ورحلات وباقات بأسعار الوكلاء', '/travel/'], ['cx', '♟️', 'كومبليتشس', 'شطرنج بتشكيلة قطع مجنونة', '/complichess/'], ['pk', '💬', 'بلاتفورميكا', 'منشورات ومقاطع ومحادثات. 99% للمبدعين', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'محافظ بيتكوين ومونيرو حقيقية', '/crypto/'], ['lr', '📚', 'LearnLume', 'تطبيق استعداد للامتحان من مادتك', '/learnlume/']] },
+    ru: { h: 'Ещё от BARUSIK PLATFORMS', s: 'Попробуйте', go: 'Открыть', i: [['tr', '✈️', 'Bar Lvovski Travel', 'Отели, перелёты и туры по агентским ценам', '/travel/'], ['cx', '♟️', 'Complichess', 'Шахматы с безумной колодой фигур', '/complichess/'], ['pk', '💬', 'Platformika', 'Посты, клипы и чаты. 99% авторам', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'Настоящие кошельки биткоин и монеро', '/crypto/'], ['lr', '📚', 'LearnLume', 'Приложение для экзамена из ваших материалов', '/learnlume/']] },
+    es: { h: 'Más de BARUSIK PLATFORMS', s: 'Anímate a probar', go: 'Abrir', i: [['tr', '✈️', 'Bar Lvovski Travel', 'Hoteles, vuelos y paquetes a precio de agente', '/travel/'], ['cx', '♟️', 'Complichess', 'Ajedrez con un mazo de piezas alocado', '/complichess/'], ['pk', '💬', 'Platformika', 'Publicaciones, clips y chats. 99% a los creadores', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'Monederos reales de Bitcoin y Monero', '/crypto/'], ['lr', '📚', 'LearnLume', 'App de examen hecha con tu material', '/learnlume/']] },
+    fr: { h: 'Encore chez BARUSIK PLATFORMS', s: 'Venez essayer', go: 'Ouvrir', i: [['tr', '✈️', 'Bar Lvovski Travel', 'Hôtels, vols et forfaits à prix agent', '/travel/'], ['cx', '♟️', 'Complichess', 'Échecs avec un jeu de pièces déjanté', '/complichess/'], ['pk', '💬', 'Platformika', 'Posts, clips et chats. 99 % aux créateurs', '/platformika/'], ['cr', '🪙', 'Barusik Crypto', 'De vrais portefeuilles Bitcoin et Monero', '/crypto/'], ['lr', '📚', 'LearnLume', 'Appli d’examen faite avec vos cours', '/learnlume/']] },
   };
-  function promoHTML() {
-    const P = PROMO[L] || PROMO.en;
-    return `<div class="sec promo"><h2>${E(P.h)}</h2><p class="mute" style="margin:0 0 12px;color:var(--muted)">${E(P.s)}</p><div class="tiles">${P.i.map(([k, em, n, d, u]) => `<a class="tile" href="${u}" data-k="${k}"><span class="te">${em}</span><b>${E(n)}</b><span class="td">${E(d)}</span><span class="tg">${E(P.go)} ↗</span></a>`).join('')}</div></div>`;
-  }
-  const css2 = document.createElement('style');
-  css2.textContent = `.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.tile{display:flex;flex-direction:column;gap:6px;background:var(--plum);border-radius:20px;padding:16px;text-decoration:none;color:inherit;transition:transform .15s,background .15s}.tile:hover,.tile:focus-visible{transform:translateY(-3px);background:var(--plum-2)}.tile .te{font-size:30px;line-height:1}.tile b{font-family:var(--fd);font-weight:400;font-size:18px}.tile .td{color:var(--pearl-2);font-size:14px;flex:1}.tile .tg{color:var(--amber);font-weight:800;font-size:14px}`;
-  document.head.appendChild(css2);
-  const addPromo = () => { const el = $('#report'); el.querySelector('.promo')?.remove(); el.insertAdjacentHTML('beforeend', promoHTML()); };
   /* extra words for the long report: the side legend, stories, ideas, games */
   const X2 = {
     he: { nums: 'המספרים', numsItem: 'נושא', numsVal: 'כמות', nav: 'מקרא', navOpen: 'פתיחת המקרא', navClose: 'סגירת המקרא', open2: 'הפתיחה', sagas: 'הסאגות', ideas: 'הרעיונות של פנינה', cameos: 'הופעות אורח', all: 'כולם', moreCh: 'עוד {n} פרקים', best: 'שיא', newBest: 'שיא חדש!', level: 'שלב {n}', ready: 'מוכנים?', avoid: 'לא לגעת ב{n}', streak: 'רצף', next: 'הבא', cast: 'משתתפים', star: 'במרכז', toTop: 'למעלה', triviaRes: 'ידעתם {n} מתוך {t}' },
@@ -149,50 +116,6 @@
 
   const css3 = document.createElement('style');
   css3.textContent = `
-  .report .verdict .pearl{--s:120px}
-  .pnav-btn{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline-end:14px;z-index:60;width:48px;height:48px;border-radius:14px;background:var(--plum-2);box-shadow:0 8px 24px -8px rgba(0,0,0,.6);display:grid;place-content:center;gap:5px}
-  .pnav-btn i{display:block;width:22px;height:3px;border-radius:3px;background:var(--pearl);transition:transform .2s,opacity .2s}
-  .pnav-btn[aria-expanded="true"] i:nth-child(1){transform:translateY(8px) rotate(45deg)}
-  .pnav-btn[aria-expanded="true"] i:nth-child(2){opacity:0}
-  .pnav-btn[aria-expanded="true"] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
-  .pnav{position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:59;width:min(300px,84vw);background:var(--plum);border-inline-start:1px solid var(--line);padding:76px 14px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;transform:translateX(calc(var(--side,1)*105%));transition:transform .25s ease;box-shadow:-20px 0 40px -20px rgba(0,0,0,.6)}
-  .pnav.open{transform:none}
-  .pnav b{display:block;font-family:var(--fd);font-weight:400;font-size:22px;margin:0 8px 10px}
-  .pnav a{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;color:var(--pearl);text-decoration:none;font-weight:600}
-  .pnav a span{color:var(--muted);font-weight:400;font-size:14px}
-  .pnav a:hover,.pnav a:focus-visible{background:var(--plum-2)}
-  .pnav a.on{background:var(--lip);color:var(--lip-ink)}
-  .pnav a.on span{color:var(--lip-ink)}
-  .pnav-dim{position:fixed;inset:0;z-index:58;background:rgba(10,4,14,.5)}
-  @media (min-width:1280px){
-    .pnav{transform:none;width:240px;top:90px;bottom:auto;max-height:calc(100vh - 110px);border-radius:20px;inset-inline-end:20px;border:1px solid var(--line);padding:16px 10px;box-shadow:none;background:rgba(51,28,66,.85)}
-    .pnav-btn,.pnav-dim{display:none}
-  }
-  .sec{scroll-margin-top:16px}
-  .saga{background:var(--plum);border-radius:24px;padding:20px 20px 16px;margin:0 0 18px}
-  .saga h3{margin:0;font-family:var(--fd);font-weight:400;font-size:26px;line-height:1.15}
-  .saga .per{color:var(--amber);font-weight:600;font-size:15px;margin:4px 0 0}
-  .tl{list-style:none;margin:16px 0 0;padding:0;position:relative}
-  .tl:before{content:'';position:absolute;inset-inline-start:7px;top:6px;bottom:6px;width:2px;background:var(--plum-2)}
-  .tl li{position:relative;padding:0 0 14px;padding-inline-start:28px}
-  .tl li:before{content:'';position:absolute;inset-inline-start:2px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--lip)}
-  .tl li b{display:block;font-size:14px;color:var(--muted);font-weight:600}
-  .tl li p{margin:2px 0 0}
-  .saga .end{margin:4px 0 0;color:var(--pearl-2);font-style:italic}
-  .saga blockquote{border:0;padding:10px 0 4px}
-  .saga .morech{min-height:40px;font-size:15px;color:var(--amber);font-weight:700;text-decoration:underline;text-underline-offset:4px;margin:0 0 6px}
-  .fchips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
-  .fchips button{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600;background:transparent}
-  .fchips button[aria-pressed="true"]{background:var(--amber);color:var(--lip-ink);border-color:var(--amber)}
-  .case .st{display:inline-block;background:var(--plum-2);border-radius:999px;padding:1px 10px;font-size:13px;margin-inline-start:6px;color:var(--pearl-2)}
-  .pjump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
-  .pjump a{display:inline-flex;align-items:center;min-height:40px;background:var(--plum);border-radius:999px;padding:6px 14px;text-decoration:none;color:var(--pearl);font-weight:600;font-size:15px}
-  .idea{background:var(--plum);border-radius:20px;padding:16px 18px;margin:0 0 12px}
-  .idea b{display:block;font-size:19px}
-  .idea p{margin:6px 0 0;color:var(--pearl-2)}
-  .idea .for{color:var(--amber);font-size:14px;font-weight:600;margin-top:8px}
-  .cameo{padding:12px 0;border-bottom:1px solid var(--line)}
-  .cameo:last-child{border-bottom:0}
   .gbubble{position:absolute;top:44px;left:8px;right:8px;text-align:center;pointer-events:none;transition:opacity .4s}
   .gbubble span{display:inline-block;background:rgba(247,239,245,.94);color:#2a1536;border-radius:16px;padding:6px 12px;font-size:14px;font-weight:700;max-width:92%}
   .gbubble small{display:block;color:#7a5b88;font-weight:600}
@@ -208,173 +131,8 @@
   .qdots i.ok{background:var(--mint)}
   .qdots i.no{background:var(--lip)}
   .gover .bst{color:var(--amber);font-weight:800}
-  .ntiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 6px}
-  .ntile{background:var(--plum);border-radius:20px;padding:14px 16px}
-  .ntile b{display:block;font-size:30px;font-weight:800;line-height:1.1}
-  .ntile span{display:block;font-weight:600;margin-top:4px}
-  .ntile small{display:block;color:var(--pearl-2);font-size:14px;margin-top:4px}
-  .nchart{margin:26px 0 0}
-  .nchart h3{margin:0 0 10px;font-size:19px}
-  .nrow{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;min-height:30px;line-height:1.2}
-  .nrow .nt{display:flex;align-items:center;gap:8px}
-  .nrow .nb{height:14px;min-width:3px;background:var(--amber);border-start-end-radius:4px;border-end-end-radius:4px}
-  .nrow .nv{font-size:14px;color:var(--pearl-2);flex:none}
-  .ntip{margin:0 0 8px;min-height:1.5em;font-size:15px;color:var(--pearl-2)}
-  .ntip b{color:var(--pearl)}
-  .ncols{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line);touch-action:pan-y}
-  .ncols i{flex:1 1 0;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
-  .ncols i::before{content:'';display:block;width:100%;max-width:24px;height:var(--h);min-height:2px;background:var(--amber);opacity:.62;border-radius:4px 4px 0 0}
-  .ncols i.on::before{opacity:1}
-  .nax{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:4px 0 0}
-  .nnote{margin:8px 0 0;color:var(--pearl-2);font-size:15px}
-  .nsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   `;
   document.head.appendChild(css3);
-
-  /* the side legend: a three-stripe button that opens the list of sections (always visible on wide screens) */
-  let navCleanup = null;
-  function buildNav(el, items) {
-    if (navCleanup) navCleanup();
-    if (!items.length) return;
-    const btn = document.createElement('button'); btn.className = 'pnav-btn'; btn.type = 'button';
-    btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'pnav'); btn.setAttribute('aria-label', t('navOpen'));
-    btn.innerHTML = '<i></i><i></i><i></i>';
-    const nav = document.createElement('nav'); nav.className = 'pnav'; nav.id = 'pnav'; nav.setAttribute('aria-label', t('nav'));
-    nav.style.setProperty('--side', RTL[L] ? -1 : 1);
-    nav.innerHTML = `<b>${E(t('nav'))}</b>` + items.map(([id, label, n]) => `<a href="#${id}" data-id="${id}">${E(label)}${n ? `<span>${n}</span>` : ''}</a>`).join('');
-    let dim = null;
-    const wide = () => matchMedia('(min-width:1280px)').matches;
-    const close = () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', t('navOpen')); dim?.remove(); dim = null; };
-    const open = () => { nav.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-label', t('navClose')); dim = document.createElement('div'); dim.className = 'pnav-dim'; dim.onclick = close; document.body.appendChild(dim); nav.querySelector('a')?.focus(); };
-    btn.onclick = () => (nav.classList.contains('open') ? close() : open());
-    nav.addEventListener('click', (e) => {
-      const a = e.target.closest('a'); if (!a) return; e.preventDefault();
-      const s = document.getElementById(a.dataset.id); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      if (!wide()) close();
-    });
-    const key = (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { close(); btn.focus(); } };
-    addEventListener('keydown', key);
-    document.body.append(btn, nav);
-    const links = [...nav.querySelectorAll('a')];
-    const io = new IntersectionObserver((ents) => {
-      ents.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.dataset.id === en.target.id)); });
-    }, { rootMargin: '-35% 0px -60% 0px' });
-    items.forEach(([id]) => { const s = document.getElementById(id); if (s) io.observe(s); });
-    navCleanup = () => { io.disconnect(); removeEventListener('keydown', key); btn.remove(); nav.remove(); dim?.remove(); navCleanup = null; };
-  }
-
-  /* optional: the chat in numbers, when the report carries a "numbers" part */
-  const fmt = (v) => Number(v || 0).toLocaleString();
-  function numbersHtml(n) {
-    if (!n) return '';
-    const tiles = arr(n.tiles).map((x) => `<div class="ntile"><b dir="ltr" style="text-align:start">${E(x.n)}</b><span>${E(x.label)}</span>${x.note ? `<small>${E(x.note)}</small>` : ''}</div>`).join('');
-    const charts = arr(n.charts).filter((c) => c && arr(c.rows).length).map((c) => {
-      const rows = arr(c.rows), max = Math.max(1, ...rows.map((r) => +r.v || 0)), top = rows.findIndex((r) => +r.v === max);
-      const note = c.note ? `<p class="nnote">${E(c.note)}</p>` : '';
-      if (c.kind !== 'cols') return `<div class="nchart"><h3>${E(c.title)}</h3>${rows.map((r) => `<div class="nrow"><span>${E(r.l)}</span><div class="nt"><span class="nb" aria-hidden="true" style="width:${(r.v / max * 78).toFixed(1)}%"></span><span class="nv">${fmt(r.v)}</span></div></div>`).join('')}${note}</div>`;
-      const ax = [0, Math.floor((rows.length - 1) / 2), rows.length - 1];
-      return `<div class="nchart"><h3>${E(c.title)}</h3><p class="ntip" aria-hidden="true"></p><div class="ncols" aria-hidden="true">${rows.map((r, i) => `<i data-l="${E(r.l)}" data-v="${fmt(r.v)}" class="${i === top ? 'on' : ''}" style="--h:${(r.v / max * 100).toFixed(1)}%"></i>`).join('')}</div><div class="nax" aria-hidden="true">${ax.map((i) => `<span>${E(rows[i].l)}</span>`).join('')}</div>
-        <table class="nsr"><caption>${E(c.title)}</caption><tr><th>${E(t('numsItem'))}</th><th>${E(t('numsVal'))}</th></tr>${rows.map((r) => `<tr><td>${E(r.l)}</td><td>${fmt(r.v)}</td></tr>`).join('')}</table>${note}</div>`;
-    }).join('');
-    return (n.intro ? `<p class="sub">${E(n.intro)}</p>` : '') + (tiles ? `<div class="ntiles">${tiles}</div>` : '') + charts;
-  }
-  function bindNumbers(el) {
-    el.querySelectorAll('.ncols').forEach((box) => {
-      const tip = box.parentElement.querySelector('.ntip'), bars = [...box.children];
-      const pick = (b) => { if (!b) return; bars.forEach((x) => x.classList.toggle('on', x === b)); tip.innerHTML = `${E(b.dataset.l)}: <b>${E(b.dataset.v)}</b>`; };
-      pick(box.querySelector('.on'));
-      const at = (e) => { pick(bars.find((b) => { const q = b.getBoundingClientRect(); return e.clientX >= q.left - 1 && e.clientX <= q.right + 1; })); };
-      box.addEventListener('pointermove', at); box.addEventListener('pointerdown', at);
-    });
-  }
-
-  const v1 = renderReport;
-  window.renderReport = function (r) {
-    if (navCleanup) navCleanup();
-    if (!r || !(r.v >= 2)) { v1(r); linkBox($('#report')); addPromo(); return; }
-    const el = $('#report'); el.classList.remove('hide');
-    const navItems = [];
-    const sec = (id, title, inner, n) => { if (!inner) return ''; navItems.push([id, title, n]); return `<div class="sec" id="${id}"><h2>${E(title)}</h2>${inner}</div>`; };
-    const lead = txt(r.verdict).split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${E(p)}</p>`).join('');
-    const pid = (n) => 'p-' + (hue(txt(n)) + '-' + txt(n).length);
-    const people = arr(r.people);
-    const awards = arr(r.awards).map((a) => `<div class="award"><b>🏆 ${E(a.title)}</b><span class="wn">${E(a.who)}</span><p>${E(a.why)}</p></div>`).join('');
-    const peopleHtml = people.length ? `<div class="pjump">${people.map((p) => `<a href="#${pid(p.name)}">${E(p.name)}</a>`).join('')}</div>` + people.map((p) => `
-      <article class="card" id="${pid(p.name)}" style="scroll-margin-top:16px"><div class="top"><span class="dot" style="background:hsl(${hue(txt(p.name))} 70% 72%)">${E(initial(txt(p.name)))}</span><div><h3>${E(p.name)}</h3><span class="role">${E(p.role)}</span></div></div>
-        <p>${E(p.roast)}</p><p class="kind">${E(p.kind)}</p>
-        ${arr(p.habits).length ? `<div class="chips" aria-label="${E(t('habits'))}">${arr(p.habits).map((h) => `<span>${E(h)}</span>`).join('')}</div>` : ''}
-        ${arr(p.signature).length ? `<div class="sigq">${arr(p.signature).map((s) => `<div>״${E(s)}״</div>`).join('')}</div>` : ''}
-        ${p.fun_fact ? `<div class="fact">${E(t('fact'))}: ${E(p.fun_fact)}</div>` : ''}
-        <div class="flags"><span class="g">${E(t('green'))}: ${E(p.green)}</span><span class="r">${E(t('red'))}: ${E(p.red)}</span></div></article>`).join('') : '';
-    const SHOW_CH = 3;
-    const sagas = arr(r.sagas).filter((s) => s && s.title && arr(s.chapters).length).map((s, si) => {
-      const ch = arr(s.chapters);
-      return `<article class="saga"><h3>${E(s.title)}</h3>${s.period ? `<p class="per">${E(s.period)}</p>` : ''}
-        ${arr(s.cast).length ? `<div class="chips" aria-label="${E(t('cast'))}">${arr(s.cast).map((c) => `<span>${E(c)}</span>`).join('')}</div>` : ''}
-        <ol class="tl">${ch.map((c, i) => `<li class="${i >= SHOW_CH ? 'ch-x hide' : ''}"><b>${E(c.when)}</b><p>${E(c.text)}</p></li>`).join('')}</ol>
-        ${ch.length > SHOW_CH ? `<button class="morech" type="button" data-s="${si}">${E(t('moreCh', { n: ch.length - SHOW_CH }))}</button>` : ''}
-        ${s.quote && s.quote.text ? `<blockquote><q>${E(s.quote.text)}</q><cite>${E(s.quote.who)}</cite></blockquote>` : ''}
-        ${s.ending ? `<p class="end">${E(s.ending)}</p>` : ''}</article>`;
-    }).join('');
-    const cases = arr(r.cases);
-    const starOf = (c) => txt(c.star || '').trim();
-    const stars = [...new Set(cases.map(starOf).filter(Boolean))];
-    const caseHtml = (c, i) => `<article class="case" data-star="${E(starOf(c))}"><h3>${E(c.title)}${starOf(c) ? `<span class="st">${E(starOf(c))}</span>` : ''}</h3><div class="who2">${E(c.when)} · ${E(c.who)}</div><p>${E(c.story)}</p>${c.quote ? `<q>${E(c.quote)}</q>` : ''}<p class="pl">${E(c.punchline)}</p></article>`;
-    const casesBlock = cases.length ? (stars.length > 1 ? `<div class="fchips" role="group">${[['', t('all')], ...stars.map((s) => [s, s])].map(([v, l], i) => `<button type="button" data-f="${E(v)}" aria-pressed="${i ? 'false' : 'true'}">${E(l)}</button>`).join('')}</div>` : '') + `<div id="caseList">${cases.map(caseHtml).join('')}</div><button class="morebtn hide" id="moreCases" type="button"></button>` : '';
-    const jokes = arr(r.jokes).map((j) => `<div class="j"><b>${E(j.title)}</b> <span class="mute" style="color:var(--muted)">· ${E(j.who)}</span><p>${E(j.explain)}</p>${j.quote ? `<q>${E(j.quote)}</q>` : ''}</div>`).join('');
-    const pairs = arr(r.pairs).map((p) => `<div class="pairrow"><b>${E(p.a)} + ${E(p.b)}</b><p style="margin:4px 0 0;color:var(--pearl-2)">${E(p.note)}</p></div>`).join('');
-    const ideasArr = arr(r.ideas).length ? arr(r.ideas) : arr(r.tips).map((x) => ({ title: x.title, idea: x.tip, who: x.who }));
-    const ideas = ideasArr.map((x) => `<div class="idea"><b>💡 ${E(x.title)}</b><p>${E(x.idea || x.tip)}</p>${x.who ? `<div class="for">${E(x.who)}</div>` : ''}</div>`).join('');
-    const eras = arr(r.eras).map((e) => `<div class="era"><b>${E(e.label)}</b>${E(e.note)}</div>`).join('');
-    const dyn = arr(r.dynamics).length ? `<ul class="dyn">${arr(r.dynamics).map((x) => `<li>${E(x)}</li>`).join('')}</ul>` : '';
-    const moments = arr(r.moments).map((x) => `<blockquote><q>${E(x.quote)}</q><cite>${E(x.who)} · ${E(x.note)}</cite></blockquote>`).join('');
-    const cameos = arr(r.cameos).map((c) => `<div class="cameo"><b>${E(c.name)}</b><p style="margin:4px 0 0;color:var(--pearl-2)">${E(c.note)}</p></div>`).join('');
-    const games = arr(r.games).filter(validGame);
-    const pic = {}; arr(r.photos).forEach((x) => { if (x && x.name && /^data:image\/jpeg;base64,/.test(x.data || '')) { const im = new Image(); im.src = x.data; pic[txt(x.name).toLowerCase().trim()] = im; } });
-    const findPic = (n) => { n = txt(n).toLowerCase().trim(); if (!n) return null; for (const k in pic) if (k === n || (k.length > 2 && (n.includes(k) || k.includes(n)))) return pic[k]; return null; };
-    games.forEach((g) => { g._ph = g._ph || {}; [['hero', g.hero_name], ['bad', g.bad_name], ['good', g.good_name], ['decoy', g.decoy_name]].forEach(([k, n]) => { const im = findPic(n); if (im) g._ph[k] = im; }); });
-    const html = [
-      `<div class="sec" id="s-open" style="border-top:0;padding-top:0"><div class="verdict"><div class="pearl rolls" style="--dir:${RTL[L] ? -1 : 1}" aria-hidden="true"></div><div><h1>${E(r.headline)}</h1></div></div><div class="lead">${lead}</div></div>`,
-      sec('s-nums', t('nums'), numbersHtml(r.numbers)),
-      sec('s-awards', t('awards'), awards ? `<div class="awards">${awards}</div>` : '', arr(r.awards).length),
-      sec('s-people', t('people2'), peopleHtml, people.length),
-      sec('s-sagas', t('sagas'), sagas, arr(r.sagas).length),
-      sec('s-cases', t('cases'), casesBlock, cases.length),
-      sec('s-jokes', t('jokes'), jokes ? `<div class="jokes">${jokes}</div>` : '', arr(r.jokes).length),
-      sec('s-games', t('games'), games.length ? `<div id="games">${games.map((g, i) => `<div class="gcard"><h3>${E(g.title)}</h3><p>${E(g.intro)}</p>${photoPick(g, i)}<div class="gmount" data-g="${i}"><button class="gbtn" type="button">${E(t('play'))}</button></div></div>`).join('')}</div>` : '', games.length),
-      sec('s-ideas', t(arr(r.ideas).length ? 'ideas' : 'tips'), ideas, ideasArr.length),
-      sec('s-pairs', t('pairs'), pairs),
-      sec('s-eras', t('eras'), eras),
-      sec('s-dyn', t('dyn'), dyn),
-      sec('s-moments', t('moments'), moments),
-      sec('s-cameos', t('cameos'), cameos),
-      sec('s-advice', t('advice'), r.advice ? `<p class="advice">${E(r.advice)}</p>` : ''),
-    ].join('');
-    navItems.unshift(['s-open', t('open2')]);
-    el.innerHTML = html + `<div class="actions"><button class="go" id="shareBtn" style="padding:0 26px">${E(t('share'))}</button><button class="btn2" id="againBtn">${E(t('again'))}</button></div>`;
-    $('#shareBtn').onclick = share;
-    $('#againBtn').onclick = () => { if (navCleanup) navCleanup(); SHARED = false; CUR = null; REPORT = null; STATS = null; EXCERPT = null; forgetLocal(); el.classList.add('hide'); $('#start').classList.remove('hide'); $('#file').value = ''; scrollTo(0, 0); };
-    el.querySelectorAll('.morech').forEach((b) => b.onclick = () => { b.closest('.saga').querySelectorAll('.ch-x').forEach((x) => x.classList.remove('hide')); b.remove(); });
-    // cases: a filter by person, and a "more" button that respects the filter
-    const CAP = 12; let cap = CAP, who = '';
-    const list = el.querySelector('#caseList'), more = el.querySelector('#moreCases');
-    const paint = () => {
-      if (!list) return;
-      const all = [...list.children], vis = all.filter((c) => !who || c.dataset.star === who);
-      all.forEach((c) => c.classList.add('hide')); vis.slice(0, cap).forEach((c) => c.classList.remove('hide'));
-      if (more) { const left = vis.length - cap; more.classList.toggle('hide', left <= 0); more.textContent = t('more', { n: left }); }
-    };
-    if (more) more.onclick = () => { cap = Infinity; paint(); };
-    el.querySelectorAll('.fchips button').forEach((b) => b.onclick = () => { who = b.dataset.f; cap = CAP; el.querySelectorAll('.fchips button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); paint(); });
-    paint();
-    el.querySelectorAll('.gph input').forEach((inp) => inp.onchange = () => { const f = inp.files[0]; if (!f || !f.type.startsWith('image/')) return; const g = games[+inp.dataset.g], im = new Image(); im.onload = () => { (g._ph = g._ph || {})[inp.dataset.k] = im; inp.parentElement.style.outline = '2px solid var(--mint)'; }; im.src = URL.createObjectURL(f); });
-    el.querySelectorAll('.gmount').forEach((m) => { m.querySelector('button').onclick = () => launch(m, games[+m.dataset.g]); });
-    bindNumbers(el);
-    linkBox(el); addPromo();
-    buildNav(el, navItems);
-    scrollTo(0, 0);
-  };
-
 
   /* ---------- a private link to the finished report ---------- */
   let SHARED = false, CUR = null, LINK = '';
@@ -384,41 +142,28 @@
     const rows = q.data || [], h = REPORT && REPORT.headline, hit = h ? rows.find((r) => r.headline === h) : rows[0];
     return hit && hit.id;
   }
-  function linkBox(el) {
-    const main = el.querySelector('#shareBtn'), row = el.querySelector('.actions'); if (!main || !row || row.querySelector('[data-img]')) return;
-    const imgBtn = document.createElement('button'); imgBtn.className = 'btn2'; imgBtn.type = 'button'; imgBtn.dataset.img = '1'; imgBtn.textContent = '🖼️ ' + t('img'); imgBtn.onclick = share;
-    main.after(imgBtn);
-    const note = document.createElement('p'); note.style.cssText = 'margin:10px 0 0;font-size:14px;color:var(--muted);flex-basis:100%;word-break:break-all'; row.appendChild(note);
-    if (SHARED && LINK) {
-      // a report that lives behind its own link: anyone who has the link can pass it on
-      main.textContent = '🔗 ' + t('mySend');
-      main.onclick = async () => {
-        if (navigator.share) { try { await navigator.share({ url: LINK, title: t('title') }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-        try { await navigator.clipboard.writeText(LINK); } catch { /* shown below anyway */ }
-        note.innerHTML = E(t('lnkOk')) + '<br><span dir="ltr">' + E(LINK) + '</span>';
-      };
-      return;
-    }
-    if (SHARED) { main.textContent = t('img'); main.onclick = share; imgBtn.remove(); return; }
-    main.textContent = '🔗 ' + t('lnk');
-    main.onclick = async () => {
-      if (!USER) { share(); return; }
-      main.disabled = true; note.textContent = '';
-      try {
-        const id = await savedId(); if (!id) throw 0;
-        const r = await sb.rpc('pn_share_report', { p_id: id, p_on: true }); if (r.error || !r.data) throw 0;
-        const url = location.origin + '/penina/?r=' + r.data;
-        let shared = false;
-        if (navigator.share) { try { await navigator.share({ url, title: t('title'), text: t('title') }); shared = true; } catch { /* cancelled */ } }
-        if (!shared) { try { await navigator.clipboard.writeText(url); } catch { /* shown below anyway */ } }
-        note.innerHTML = E(t('lnkOk')) + '<br><span dir="ltr">' + E(url) + '</span> · <a href="#" id="lnkOff" style="color:var(--amber)">' + E(t('lnkOff')) + '</a>';
-        note.querySelector('#lnkOff').onclick = async (e) => { e.preventDefault(); await sb.rpc('pn_share_report', { p_id: id, p_on: false }); note.textContent = t('lnkGone'); };
-      } catch { note.textContent = t('busy'); }
-      main.disabled = false;
-    };
+  // the share button: a link when there is one to give, a picture for the story otherwise
+  async function passOn(url, btn) {
+    if (navigator.share) { try { await navigator.share({ url, title: t('title') }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); } catch { /* shown anyway */ }
+    window.PReport.note(t('lnkOk'), url);
+  }
+  async function send(btn) {
+    if (SHARED && LINK) return passOn(LINK, btn);
+    if (SHARED || !USER) return share();
+    btn.disabled = true;
+    try {
+      const id = await savedId(); if (!id) throw 0;
+      const r = await sb.rpc('pn_share_report', { p_id: id, p_on: true }); if (r.error || !r.data) throw 0;
+      const url = location.origin + '/penina/?r=' + r.data;
+      await passOn(url, btn);
+      window.PReport.note(t('lnkOk'), url, t('lnkOff'), async () => { await sb.rpc('pn_share_report', { p_id: id, p_on: false }); window.PReport.note(t('lnkGone')); });
+    } catch { window.PReport.note(t('busy')); }
+    btn.disabled = false;
   }
   window.PShare = {
     set(on, link) { SHARED = !!on; LINK = (on && link) || ''; },
+    send, link: () => LINK, shared: () => SHARED,
     async boot() {
       const adm = new URLSearchParams(location.search).get('a');
       if (adm && /^[0-9a-f-]{36}$/i.test(adm)) {
@@ -430,7 +175,7 @@
           bar.style.cssText = 'background:var(--plum);border-radius:16px;padding:12px 16px;margin:0 0 18px;font-size:14px;color:var(--pearl-2)';
           bar.innerHTML = '<b>Admin</b> · <span dir="ltr">' + E(d.email) + '</span> · ' + E(d.model) + (d.cost_usd != null ? ' · $' + Number(d.cost_usd).toFixed(2) : '') +
             (arr(d.answers).length ? '<details style="margin-top:8px"><summary style="cursor:pointer">Q&amp;A</summary>' + arr(d.answers).map((x) => '<p style="margin:8px 0 0"><b>' + E(x.q) + '</b><br>' + E(x.a) + '</p>').join('') + '</details>' : '');
-          $('#report').prepend(bar);
+          $('#report .rp-top').after(bar);
         } catch { /* not allowed */ }
         return;
       }
@@ -635,7 +380,7 @@
     function burst(px2, py2, col) { for (let i = 0; i < 14; i++) { const a = Math.random() * 7, v = 60 + Math.random() * 160; parts.push({ x: px2, y: py2, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, life: 0.6, col }); } }
     function draw(el) {
       x.clearRect(0, 0, W, H);
-      const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2a1536'); bg.addColorStop(1, '#1b0d24'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#2C2C2E'); bg.addColorStop(1, '#1C1C1E'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
       x.fillStyle = 'rgba(255,196,107,.9)'; x.fillRect(0, 0, W * Math.min(1, el / DURATION), 4);
       for (const it of items) {
         if (it.word) pill(x, it.word, it.x, it.y, it.good);
@@ -759,7 +504,7 @@
         m.querySelectorAll('.qopt').forEach((x2) => { x2.disabled = true; if (x2.textContent === txt(q.answer)) x2.classList.add('ok'); });
         if (!ok) b.classList.add('no');
         const note = m.querySelector('.qnote'); if (q.note) note.textContent = txt(q.note);
-        const nx = document.createElement('button'); nx.className = 'gbtn'; nx.type = 'button'; nx.style.marginTop = '10px'; nx.textContent = t('next') + (RTL[L] ? ' ←' : ' →');
+        const nx = document.createElement('button'); nx.className = 'gbtn'; nx.type = 'button'; nx.style.marginTop = '10px'; nx.textContent = t('next');
         nx.onclick = () => { i++; show(); };
         if (q.note) { note.after(nx); nx.focus(); } else setTimeout(() => { i++; show(); }, 1100);
       });
@@ -775,4 +520,5 @@
     const rounds = arr(g.rounds).filter((q) => q && q.q && q.answer && arr(q.options).length >= 2).slice(0, 12);
     board(m, g, rounds, (q) => ({ label: txt(g.title), body: `<p style="font-family:var(--fd);font-size:22px;line-height:1.3;margin:10px 0 0">${E(q.q)}</p>` }), 'triviaRes');
   }
+  window.PX = { launch: (m, g) => launch(m, g), stop: () => { if (stopCurrent) stopCurrent(); stopCurrent = null; }, validGame, best: getBest, PROMO };
 })();

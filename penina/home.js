@@ -196,10 +196,6 @@
   #shSec h2{font-family:var(--fd);font-weight:400;font-size:24px;margin:0 0 4px}
   #shSec .msg{margin:6px 0 0}
   #shSec .msg:empty{display:none}
-  .hm-back{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
-  .hm-back a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--pearl-2);font-weight:800;text-decoration:none}
-  .hm-back a:hover{color:var(--pearl)}
-  .hm-back .tag{border-radius:999px;padding:4px 12px;background:rgba(255,196,107,.14);color:var(--amber);font-size:14.5px;font-weight:600}
   #hmLoad{text-align:center;padding:90px 0;color:var(--pearl-2);font-size:18px}
   `;
   document.head.appendChild(css2);
@@ -297,21 +293,8 @@
   // a reload on a report starts on the home page, so the address should not keep "#report"
   if (history.state && history.state.pn === 'report') { try { history.replaceState(null, '', location.pathname + location.search); } catch { /* keep the address */ } }
 
-  // every time a report is drawn (opening it, or a change of language) it gets the way back
-  const rr2 = window.renderReport;
-  window.renderReport = function () {
-    const out = rr2.apply(this, arguments);
-    const el = $('#report');
-    if (OPEN && el && !el.querySelector('.hm-back')) {
-      const bar = document.createElement('div'); bar.className = 'hm-back';
-      bar.innerHTML = `<a href="/penina/"><span aria-hidden="true">${RTL[L] ? '→' : '←'}</span>${E(t('hmBack'))}</a>${OPEN.kind === 'shared' ? `<span class="tag">${E(t('hmTag'))}</span>` : ''}`;
-      bar.querySelector('a').onclick = (e) => { e.preventDefault(); leave(); };
-      el.prepend(bar);
-      // someone else's report: "another chat" must not wipe the chat saved on this device
-      const ag = el.querySelector('#againBtn'); if (ag && OPEN.kind === 'shared') { ag.textContent = t('hmBack'); ag.onclick = leave; }
-    }
-    return out;
-  };
+  // the back button of a report: to where it was opened from
+  const back = () => { if (OPEN) return leave(); if (USER) return PHome.mine(); goHome(); };
 
   async function openShared(token, deep, b) {
     const isFile = token.startsWith('x:');
@@ -341,7 +324,7 @@
     try { const q = await sb.from('pn_requests').select('report').eq('id', id).maybeSingle(); if (q.data && q.data.report) showReport(q.data.report, { kind: 'mine', id }); } catch { /* stays on the list */ }
     if (b) b.disabled = false;
   }
-  Object.assign(window.PHome, { showReport, openShared, openMine, home: goHome, saved: drawSaved });
+  Object.assign(window.PHome, { showReport, openShared, openMine, home: goHome, back, saved: drawSaved });
   drawAcct();
   drawSaved();
 })();

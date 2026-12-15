@@ -107,33 +107,9 @@ details.how[open] summary::before{content:'–'}
 .fld{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
 .fld input{font-size:17px;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--night);padding:0 14px;direction:ltr;text-align:start}
 
-/* report */
-.report .verdict{display:flex;gap:28px;align-items:center;padding:34px 0 10px}
-.report .verdict .pearl{--s:150px;display:grid;place-items:center}
-.score{font-family:var(--fd);font-size:54px;color:var(--lip-ink);line-height:1}
-.score small{font-size:20px;opacity:.6}
-.report .verdict>div{min-width:0;max-width:100%}
-.report h1{overflow-wrap:anywhere;font-family:var(--fd);font-weight:400;font-size:clamp(32px,5.6vw,54px);line-height:1.05;margin:0}
-.report .lead{font-size:20px;color:var(--pearl);margin:18px 0 0}
-.report .sline{color:var(--muted);margin:8px 0 0}
-.card{padding:24px 0;border-bottom:1px solid var(--line)}
-.card .top{display:flex;align-items:center;gap:14px}
-.card h3{margin:0;font-size:22px}
-.card .role{color:var(--amber);font-weight:600}
-.card p{margin:10px 0 0}
-.flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:15px}
-.flags span{border-radius:999px;padding:4px 12px}
-.flags .g{background:rgba(123,224,184,.14);color:var(--mint)}
-.flags .r{background:rgba(240,80,127,.16);color:#FF8FB0}
-.kind{color:var(--pearl-2);font-style:italic}
-.card:last-child,blockquote:last-child{border-bottom:0}
-blockquote{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+/* report: report.css */
+blockquote{margin:0;padding:16px 0}
 blockquote q{font-family:var(--fd);font-size:22px;quotes:'״' '״'}
-blockquote cite{display:block;color:var(--muted);font-style:normal;font-size:15px;margin-top:4px}
-ul.dyn{margin:0;padding-inline-start:20px}
-ul.dyn li{margin:8px 0}
-.advice{font-family:var(--fd);font-size:24px;line-height:1.35;margin:0}
-.actions{display:flex;flex-wrap:wrap;gap:12px;padding:30px 0 calc(60px + env(safe-area-inset-bottom))}
 .btn2{height:50px;padding:0 22px;border-radius:999px;border:1px solid rgba(247,239,245,.3);font-weight:800}
 
 .wait{display:flex;flex-direction:column;align-items:center;gap:20px;padding:60px 0;text-align:center}
@@ -149,11 +125,11 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:30px 20px cal
 @media (max-width:640px){
   .hero{flex-direction:column;align-items:flex-start;gap:20px;padding-top:20px}
   .hero .pearl{--s:120px}
-  .report .verdict{flex-direction:column;align-items:flex-start}
   .bar{width:70px}
 }
 @media (prefers-reduced-motion:reduce){.pearl.rolls,.wait .pearl{animation:none}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="report.css?v=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Penina">
 </head>
 <body>
@@ -416,25 +392,7 @@ async function runJob(job){
   }finally{clearInterval(tick);RUNNING=false;try{LOCK?.release()}catch{};LOCK=null}
 }
 
-/* ---------- the report ---------- */
-function renderReport(r){
-  const el=$('#report');el.classList.remove('hide');
-  el.innerHTML=`
-  <div class="verdict"><div class="pearl rolls" style="--dir:${RTL[L]?-1:1}" role="img" aria-label="${esc(t('score'))} ${Number(r.score)||0}/10"><span class="score n">${Number(r.score)||0}<small>/10</small></span></div>
-    <div><h1>${esc(r.headline)}</h1>${r.score_line?`<p class="sline">${esc(r.score_line)}</p>`:''}</div></div>
-  <p class="lead">${esc(r.verdict)}</p>
-  <div class="sec"><h2>${esc(t('people2'))}</h2>${A(r.people).map(p=>`
-    <article class="card"><div class="top"><span class="dot" style="background:hsl(${hue(p.name)} 70% 72%)">${esc(initial(p.name))}</span><div><h3>${esc(p.name)}</h3><span class="role">${esc(p.role)}</span></div></div>
-      <p>${esc(p.roast)}</p><p class="kind">${esc(p.kind)}</p>
-      <div class="flags"><span class="g">${esc(t('green'))}: ${esc(p.green)}</span><span class="r">${esc(t('red'))}: ${esc(p.red)}</span></div></article>`).join('')}</div>
-  ${A(r.dynamics).length?`<div class="sec"><h2>${esc(t('dyn'))}</h2><ul class="dyn">${A(r.dynamics).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-  ${A(r.moments).length?`<div class="sec"><h2>${esc(t('moments'))}</h2>${A(r.moments).map(x=>`<blockquote><q>${esc(x&&x.quote)}</q><cite>${esc(x&&x.who)} · ${esc(x&&x.note)}</cite></blockquote>`).join('')}</div>`:''}
-  <div class="sec"><h2>${esc(t('advice'))}</h2><p class="advice">${esc(r.advice)}</p></div>
-  <div class="actions"><button class="go" id="shareBtn" type="button" style="padding:0 26px">${esc(t('share'))}</button><button class="btn2" id="againBtn" type="button">${esc(t('again'))}</button></div>`;
-  $('#shareBtn').onclick=share;$('#againBtn').onclick=()=>{REPORT=null;STATS=null;EXCERPT=null;forgetLocal();el.classList.add('hide');$('#start').classList.remove('hide');$('#file').value='';scrollTo(0,0)};
-  scrollTo(0,0);
-}
-
+/* the report itself is drawn by report.js */
 /* a story-sized picture of the verdict, drawn here so nothing leaves the phone */
 async function share(){
   const r=REPORT,W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
@@ -453,12 +411,14 @@ async function share(){
 }
 
 </script>
-<script src="extra.js?v=10"></script>
-<script src="home.js?v=4"></script>
+<script src="extra.js?v=11"></script>
+<script src="play.js?v=1"></script>
+<script src="report.js?v=1"></script>
+<script src="home.js?v=5"></script>
 <script>
 // Opening Penina never opens a report by itself: the chat in progress and the last report wait on the home page
 try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.stats&&sv.excerpt&&!sv.report&&Date.now()-sv.at<14*864e5){STATS=sv.stats;EXCERPT=sv.excerpt}}catch{}
-const SHARED_VIEW=()=>/[?&](r|a)=/.test(location.search);
+const SHARED_VIEW=()=>/[?&](r|a|x)=/.test(location.search);
 if(SHARED_VIEW()){const m=document.createElement('meta');m.name='robots';m.content='noindex';document.head.appendChild(m)}
 paint();
 if(window.PShare)PShare.boot();
@@ -466,7 +426,7 @@ if(sb)sb.auth.onAuthStateChange((_e,s)=>{USER=s?.user||null;refreshAsk()});
 // a report that was half written when the page closed carries on by itself
 if(sb&&getJob())sb.auth.getSession().then(({data})=>{if(data.session&&getJob()&&!SHARED_VIEW()){USER=data.session.user;runJob(getJob())}});
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=1.1.2').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=1.2.0').catch(()=>{}));</script>
 <script src="/lib/app.js?v=1" data-app="pn" defer></script>
 </body>
 </html>
