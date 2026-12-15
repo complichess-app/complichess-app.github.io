@@ -138,12 +138,12 @@
   const addPromo = () => { const el = $('#report'); el.querySelector('.promo')?.remove(); el.insertAdjacentHTML('beforeend', promoHTML()); };
   /* extra words for the long report: the side legend, stories, ideas, games */
   const X2 = {
-    he: { nav: 'מקרא', navOpen: 'פתיחת המקרא', navClose: 'סגירת המקרא', open2: 'הפתיחה', sagas: 'הסאגות', ideas: 'הרעיונות של פנינה', cameos: 'הופעות אורח', all: 'כולם', moreCh: 'עוד {n} פרקים', best: 'שיא', newBest: 'שיא חדש!', level: 'שלב {n}', ready: 'מוכנים?', avoid: 'לא לגעת ב{n}', streak: 'רצף', next: 'הבא', cast: 'משתתפים', star: 'במרכז', toTop: 'למעלה', triviaRes: 'ידעתם {n} מתוך {t}' },
-    en: { nav: 'Contents', navOpen: 'Open contents', navClose: 'Close contents', open2: 'Opening', sagas: 'The sagas', ideas: 'Penina’s ideas', cameos: 'Guest appearances', all: 'Everyone', moreCh: '{n} more chapters', best: 'Best', newBest: 'New best!', level: 'Level {n}', ready: 'Ready?', avoid: 'Don’t tap {n}', streak: 'Streak', next: 'Next', cast: 'Cast', star: 'Starring', toTop: 'Top', triviaRes: 'You knew {n} of {t}' },
-    ar: { nav: 'الفهرس', navOpen: 'افتح الفهرس', navClose: 'أغلق الفهرس', open2: 'الافتتاحية', sagas: 'الملاحم', ideas: 'أفكار بنينا', cameos: 'ضيوف الشرف', all: 'الجميع', moreCh: '{n} فصول أخرى', best: 'الأفضل', newBest: 'رقم قياسي جديد!', level: 'المرحلة {n}', ready: 'جاهزون؟', avoid: 'لا تلمسوا {n}', streak: 'سلسلة', next: 'التالي', cast: 'الأبطال', star: 'في المركز', toTop: 'للأعلى', triviaRes: 'عرفتم {n} من {t}' },
-    ru: { nav: 'Содержание', navOpen: 'Открыть содержание', navClose: 'Закрыть содержание', open2: 'Начало', sagas: 'Саги', ideas: 'Идеи Пнины', cameos: 'Гости', all: 'Все', moreCh: 'Ещё {n} глав', best: 'Рекорд', newBest: 'Новый рекорд!', level: 'Уровень {n}', ready: 'Готовы?', avoid: 'Не трогайте: {n}', streak: 'Серия', next: 'Дальше', cast: 'Участники', star: 'В центре', toTop: 'Наверх', triviaRes: 'Вы знали {n} из {t}' },
-    es: { nav: 'Índice', navOpen: 'Abrir índice', navClose: 'Cerrar índice', open2: 'Apertura', sagas: 'Las sagas', ideas: 'Las ideas de Penina', cameos: 'Invitados', all: 'Todos', moreCh: '{n} capítulos más', best: 'Récord', newBest: '¡Nuevo récord!', level: 'Nivel {n}', ready: '¿Listos?', avoid: 'No toques a {n}', streak: 'Racha', next: 'Siguiente', cast: 'Reparto', star: 'Protagonista', toTop: 'Arriba', triviaRes: 'Sabías {n} de {t}' },
-    fr: { nav: 'Sommaire', navOpen: 'Ouvrir le sommaire', navClose: 'Fermer le sommaire', open2: 'Ouverture', sagas: 'Les sagas', ideas: 'Les idées de Penina', cameos: 'Invités', all: 'Tout le monde', moreCh: 'Encore {n} chapitres', best: 'Record', newBest: 'Nouveau record !', level: 'Niveau {n}', ready: 'Prêts ?', avoid: 'Ne touchez pas {n}', streak: 'Série', next: 'Suivant', cast: 'Distribution', star: 'Au centre', toTop: 'Haut', triviaRes: 'Vous saviez {n} sur {t}' },
+    he: { nums: 'המספרים', numsItem: 'נושא', numsVal: 'כמות', nav: 'מקרא', navOpen: 'פתיחת המקרא', navClose: 'סגירת המקרא', open2: 'הפתיחה', sagas: 'הסאגות', ideas: 'הרעיונות של פנינה', cameos: 'הופעות אורח', all: 'כולם', moreCh: 'עוד {n} פרקים', best: 'שיא', newBest: 'שיא חדש!', level: 'שלב {n}', ready: 'מוכנים?', avoid: 'לא לגעת ב{n}', streak: 'רצף', next: 'הבא', cast: 'משתתפים', star: 'במרכז', toTop: 'למעלה', triviaRes: 'ידעתם {n} מתוך {t}' },
+    en: { nums: 'The numbers', numsItem: 'Item', numsVal: 'Count', nav: 'Contents', navOpen: 'Open contents', navClose: 'Close contents', open2: 'Opening', sagas: 'The sagas', ideas: 'Penina’s ideas', cameos: 'Guest appearances', all: 'Everyone', moreCh: '{n} more chapters', best: 'Best', newBest: 'New best!', level: 'Level {n}', ready: 'Ready?', avoid: 'Don’t tap {n}', streak: 'Streak', next: 'Next', cast: 'Cast', star: 'Starring', toTop: 'Top', triviaRes: 'You knew {n} of {t}' },
+    ar: { nums: 'الأرقام', numsItem: 'البند', numsVal: 'العدد', nav: 'الفهرس', navOpen: 'افتح الفهرس', navClose: 'أغلق الفهرس', open2: 'الافتتاحية', sagas: 'الملاحم', ideas: 'أفكار بنينا', cameos: 'ضيوف الشرف', all: 'الجميع', moreCh: '{n} فصول أخرى', best: 'الأفضل', newBest: 'رقم قياسي جديد!', level: 'المرحلة {n}', ready: 'جاهزون؟', avoid: 'لا تلمسوا {n}', streak: 'سلسلة', next: 'التالي', cast: 'الأبطال', star: 'في المركز', toTop: 'للأعلى', triviaRes: 'عرفتم {n} من {t}' },
+    ru: { nums: 'Цифры', numsItem: 'Пункт', numsVal: 'Количество', nav: 'Содержание', navOpen: 'Открыть содержание', navClose: 'Закрыть содержание', open2: 'Начало', sagas: 'Саги', ideas: 'Идеи Пнины', cameos: 'Гости', all: 'Все', moreCh: 'Ещё {n} глав', best: 'Рекорд', newBest: 'Новый рекорд!', level: 'Уровень {n}', ready: 'Готовы?', avoid: 'Не трогайте: {n}', streak: 'Серия', next: 'Дальше', cast: 'Участники', star: 'В центре', toTop: 'Наверх', triviaRes: 'Вы знали {n} из {t}' },
+    es: { nums: 'Los números', numsItem: 'Elemento', numsVal: 'Cantidad', nav: 'Índice', navOpen: 'Abrir índice', navClose: 'Cerrar índice', open2: 'Apertura', sagas: 'Las sagas', ideas: 'Las ideas de Penina', cameos: 'Invitados', all: 'Todos', moreCh: '{n} capítulos más', best: 'Récord', newBest: '¡Nuevo récord!', level: 'Nivel {n}', ready: '¿Listos?', avoid: 'No toques a {n}', streak: 'Racha', next: 'Siguiente', cast: 'Reparto', star: 'Protagonista', toTop: 'Arriba', triviaRes: 'Sabías {n} de {t}' },
+    fr: { nums: 'Les chiffres', numsItem: 'Élément', numsVal: 'Nombre', nav: 'Sommaire', navOpen: 'Ouvrir le sommaire', navClose: 'Fermer le sommaire', open2: 'Ouverture', sagas: 'Les sagas', ideas: 'Les idées de Penina', cameos: 'Invités', all: 'Tout le monde', moreCh: 'Encore {n} chapitres', best: 'Record', newBest: 'Nouveau record !', level: 'Niveau {n}', ready: 'Prêts ?', avoid: 'Ne touchez pas {n}', streak: 'Série', next: 'Suivant', cast: 'Distribution', star: 'Au centre', toTop: 'Haut', triviaRes: 'Vous saviez {n} sur {t}' },
   };
   for (const l in X2) if (T[l]) Object.assign(T[l], X2[l]);
 
@@ -196,6 +196,7 @@
   .gbubble{position:absolute;top:44px;left:8px;right:8px;text-align:center;pointer-events:none;transition:opacity .4s}
   .gbubble span{display:inline-block;background:rgba(247,239,245,.94);color:#2a1536;border-radius:16px;padding:6px 12px;font-size:14px;font-weight:700;max-width:92%}
   .gbubble small{display:block;color:#7a5b88;font-weight:600}
+  .holes ~ .gbubble{top:calc(100% + 4px);z-index:2}
   .gbanner{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:var(--fd);font-size:44px;color:var(--amber);text-shadow:0 4px 18px rgba(0,0,0,.6)}
   .gbox.shake{animation:gshake .25s}
   @keyframes gshake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
@@ -207,6 +208,26 @@
   .qdots i.ok{background:var(--mint)}
   .qdots i.no{background:var(--lip)}
   .gover .bst{color:var(--amber);font-weight:800}
+  .ntiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 6px}
+  .ntile{background:var(--plum);border-radius:20px;padding:14px 16px}
+  .ntile b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+  .ntile span{display:block;font-weight:600;margin-top:4px}
+  .ntile small{display:block;color:var(--pearl-2);font-size:14px;margin-top:4px}
+  .nchart{margin:26px 0 0}
+  .nchart h3{margin:0 0 10px;font-size:19px}
+  .nrow{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;min-height:30px;line-height:1.2}
+  .nrow .nt{display:flex;align-items:center;gap:8px}
+  .nrow .nb{height:14px;min-width:3px;background:var(--amber);border-start-end-radius:4px;border-end-end-radius:4px}
+  .nrow .nv{font-size:14px;color:var(--pearl-2);flex:none}
+  .ntip{margin:0 0 8px;min-height:1.5em;font-size:15px;color:var(--pearl-2)}
+  .ntip b{color:var(--pearl)}
+  .ncols{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line);touch-action:pan-y}
+  .ncols i{flex:1 1 0;height:100%;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+  .ncols i::before{content:'';display:block;width:100%;max-width:24px;height:var(--h);min-height:2px;background:var(--amber);opacity:.62;border-radius:4px 4px 0 0}
+  .ncols i.on::before{opacity:1}
+  .nax{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:4px 0 0}
+  .nnote{margin:8px 0 0;color:var(--pearl-2);font-size:15px}
+  .nsr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   `;
   document.head.appendChild(css3);
 
@@ -240,6 +261,31 @@
     }, { rootMargin: '-35% 0px -60% 0px' });
     items.forEach(([id]) => { const s = document.getElementById(id); if (s) io.observe(s); });
     navCleanup = () => { io.disconnect(); removeEventListener('keydown', key); btn.remove(); nav.remove(); dim?.remove(); navCleanup = null; };
+  }
+
+  /* optional: the chat in numbers, when the report carries a "numbers" part */
+  const fmt = (v) => Number(v || 0).toLocaleString();
+  function numbersHtml(n) {
+    if (!n) return '';
+    const tiles = arr(n.tiles).map((x) => `<div class="ntile"><b dir="ltr" style="text-align:start">${E(x.n)}</b><span>${E(x.label)}</span>${x.note ? `<small>${E(x.note)}</small>` : ''}</div>`).join('');
+    const charts = arr(n.charts).filter((c) => c && arr(c.rows).length).map((c) => {
+      const rows = arr(c.rows), max = Math.max(1, ...rows.map((r) => +r.v || 0)), top = rows.findIndex((r) => +r.v === max);
+      const note = c.note ? `<p class="nnote">${E(c.note)}</p>` : '';
+      if (c.kind !== 'cols') return `<div class="nchart"><h3>${E(c.title)}</h3>${rows.map((r) => `<div class="nrow"><span>${E(r.l)}</span><div class="nt"><span class="nb" aria-hidden="true" style="width:${(r.v / max * 78).toFixed(1)}%"></span><span class="nv">${fmt(r.v)}</span></div></div>`).join('')}${note}</div>`;
+      const ax = [0, Math.floor((rows.length - 1) / 2), rows.length - 1];
+      return `<div class="nchart"><h3>${E(c.title)}</h3><p class="ntip" aria-hidden="true"></p><div class="ncols" aria-hidden="true">${rows.map((r, i) => `<i data-l="${E(r.l)}" data-v="${fmt(r.v)}" class="${i === top ? 'on' : ''}" style="--h:${(r.v / max * 100).toFixed(1)}%"></i>`).join('')}</div><div class="nax" aria-hidden="true">${ax.map((i) => `<span>${E(rows[i].l)}</span>`).join('')}</div>
+        <table class="nsr"><caption>${E(c.title)}</caption><tr><th>${E(t('numsItem'))}</th><th>${E(t('numsVal'))}</th></tr>${rows.map((r) => `<tr><td>${E(r.l)}</td><td>${fmt(r.v)}</td></tr>`).join('')}</table>${note}</div>`;
+    }).join('');
+    return (n.intro ? `<p class="sub">${E(n.intro)}</p>` : '') + (tiles ? `<div class="ntiles">${tiles}</div>` : '') + charts;
+  }
+  function bindNumbers(el) {
+    el.querySelectorAll('.ncols').forEach((box) => {
+      const tip = box.parentElement.querySelector('.ntip'), bars = [...box.children];
+      const pick = (b) => { if (!b) return; bars.forEach((x) => x.classList.toggle('on', x === b)); tip.innerHTML = `${E(b.dataset.l)}: <b>${E(b.dataset.v)}</b>`; };
+      pick(box.querySelector('.on'));
+      const at = (e) => { pick(bars.find((b) => { const q = b.getBoundingClientRect(); return e.clientX >= q.left - 1 && e.clientX <= q.right + 1; })); };
+      box.addEventListener('pointermove', at); box.addEventListener('pointerdown', at);
+    });
   }
 
   const v1 = renderReport;
@@ -289,6 +335,7 @@
     games.forEach((g) => { g._ph = g._ph || {}; [['hero', g.hero_name], ['bad', g.bad_name], ['good', g.good_name], ['decoy', g.decoy_name]].forEach(([k, n]) => { const im = findPic(n); if (im) g._ph[k] = im; }); });
     const html = [
       `<div class="sec" id="s-open" style="border-top:0;padding-top:0"><div class="verdict"><div class="pearl rolls" style="--dir:${RTL[L] ? -1 : 1}" aria-hidden="true"></div><div><h1>${E(r.headline)}</h1></div></div><div class="lead">${lead}</div></div>`,
+      sec('s-nums', t('nums'), numbersHtml(r.numbers)),
       sec('s-awards', t('awards'), awards ? `<div class="awards">${awards}</div>` : '', arr(r.awards).length),
       sec('s-people', t('people2'), peopleHtml, people.length),
       sec('s-sagas', t('sagas'), sagas, arr(r.sagas).length),
@@ -322,6 +369,7 @@
     paint();
     el.querySelectorAll('.gph input').forEach((inp) => inp.onchange = () => { const f = inp.files[0]; if (!f || !f.type.startsWith('image/')) return; const g = games[+inp.dataset.g], im = new Image(); im.onload = () => { (g._ph = g._ph || {})[inp.dataset.k] = im; inp.parentElement.style.outline = '2px solid var(--mint)'; }; im.src = URL.createObjectURL(f); });
     el.querySelectorAll('.gmount').forEach((m) => { m.querySelector('button').onclick = () => launch(m, games[+m.dataset.g]); });
+    bindNumbers(el);
     linkBox(el); addPromo();
     buildNav(el, navItems);
     scrollTo(0, 0);
@@ -329,7 +377,7 @@
 
 
   /* ---------- a private link to the finished report ---------- */
-  let SHARED = false, CUR = null;
+  let SHARED = false, CUR = null, LINK = '';
   async function savedId() {
     if (CUR) return CUR;
     const q = await sb.from('pn_requests').select('id,headline:report->>headline').eq('uid', USER.id).not('report', 'is', null).order('done_at', { ascending: false, nullsFirst: false }).limit(30);
@@ -341,6 +389,16 @@
     const imgBtn = document.createElement('button'); imgBtn.className = 'btn2'; imgBtn.type = 'button'; imgBtn.dataset.img = '1'; imgBtn.textContent = '🖼️ ' + t('img'); imgBtn.onclick = share;
     main.after(imgBtn);
     const note = document.createElement('p'); note.style.cssText = 'margin:10px 0 0;font-size:14px;color:var(--muted);flex-basis:100%;word-break:break-all'; row.appendChild(note);
+    if (SHARED && LINK) {
+      // a report that lives behind its own link: anyone who has the link can pass it on
+      main.textContent = '🔗 ' + t('mySend');
+      main.onclick = async () => {
+        if (navigator.share) { try { await navigator.share({ url: LINK, title: t('title') }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+        try { await navigator.clipboard.writeText(LINK); } catch { /* shown below anyway */ }
+        note.innerHTML = E(t('lnkOk')) + '<br><span dir="ltr">' + E(LINK) + '</span>';
+      };
+      return;
+    }
     if (SHARED) { main.textContent = t('img'); main.onclick = share; imgBtn.remove(); return; }
     main.textContent = '🔗 ' + t('lnk');
     main.onclick = async () => {
@@ -360,7 +418,7 @@
     };
   }
   window.PShare = {
-    set(on) { SHARED = !!on; },
+    set(on, link) { SHARED = !!on; LINK = (on && link) || ''; },
     async boot() {
       const adm = new URLSearchParams(location.search).get('a');
       if (adm && /^[0-9a-f-]{36}$/i.test(adm)) {
@@ -376,6 +434,9 @@
         } catch { /* not allowed */ }
         return;
       }
+      // a private report kept as an encrypted file: ?x=<name>#<key>, the key never leaves the browser
+      const file = new URLSearchParams(location.search).get('x');
+      if (file) { await PHome.openShared('x:' + file + ':' + location.hash.slice(1), true); return; }
       const tok = new URLSearchParams(location.search).get('r'); if (!tok || !/^[0-9a-f-]{36}$/i.test(tok)) return;
       // a link someone sent: it opens, and stays under "shared with me"; a dead one says so
       await PHome.openShared(tok, true);
@@ -598,7 +659,7 @@
         spawnAcc -= 1;
         const isGood = kind === 'catch' && Math.random() < 0.55;
         const it = { x: 26 + Math.random() * (W - 52), y: -30, v: 105 + el * 4 + (level - 1) * 22 + Math.random() * 70, good: isGood };
-        if (kind === 'catch' && (isGood ? goodW : badW).length) { const ws = isGood ? goodW : badW; it.word = ws[Math.floor(Math.random() * ws.length)]; }
+        if (kind === 'catch' && (isGood ? goodW : badW).length) { const ws = isGood ? goodW : badW; it.word = ws[Math.floor(Math.random() * ws.length)]; x.font = '700 17px Assistant, sans-serif'; const half = Math.min(W / 2, x.measureText(it.word).width / 2 + 15); it.x = Math.max(half, Math.min(W - half, it.x)); }
         items.push(it);
       }
       if (power && el > nextPower) { items.push({ x: 26 + Math.random() * (W - 52), y: -30, v: 120, power: true }); nextPower = el + 9 + Math.random() * 5; }

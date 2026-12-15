@@ -47,7 +47,7 @@
   document.head.appendChild(css);
 
   const E = esc;
-  const shared = () => /[?&](r|a)=/.test(location.search);
+  const shared = () => /[?&](r|a|x)=/.test(location.search);
   let GOOGLE = false, NAME = '', mode = 'in', VIEW = null, FIRST = true;
   fetch(`${SB_URL}/auth/v1/settings`, { headers: { apikey: SB_KEY } }).then((r) => (r.ok ? r.json() : null)).then((j) => { GOOGLE = !!(j && j.external && j.external.google); if (!USER) drawLogin(); }).catch(() => {});
 
@@ -205,7 +205,19 @@
   document.head.appendChild(css2);
 
   // the links someone sent you and you opened, kept on this device only
-  const SKEY = 'penina.shared', TOK = /^[0-9a-f-]{36}$/i;
+  const SKEY = 'penina.shared', TOK = /^([0-9a-f-]{36}|x:[a-z0-9-]{3,60}:[\w-]{22,64})$/i;
+  // a token that starts with x: is an encrypted report file (name and key) that sits next to the page
+  const linkOf = (token) => { const p = token.split(':'); return p[0] === 'x' ? `${location.origin}/penina/?x=${p[1]}#${p[2]}` : ''; };
+  async function openFile(token) {
+    const [, name, key] = token.split(':');
+    const res = await fetch(`r/${name}.json`); if (res.status === 404) return null; if (!res.ok) throw new Error('offline');
+    const j = await res.json(), b64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    try {
+      const k = await crypto.subtle.importKey('raw', b64(key), 'AES-GCM', false, ['decrypt']);
+      const raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.iv) }, k, b64(j.data));
+      return JSON.parse(new TextDecoder().decode(raw));
+    } catch { return null; }
+  }
   const sharedList = () => { try { const a = JSON.parse(localStorage.getItem(SKEY) || '[]'); return Array.isArray(a) ? a.filter((x) => x && TOK.test(x.token || '')) : []; } catch { return []; } };
   const sharedSave = (a) => { try { localStorage.setItem(SKEY, JSON.stringify(a.slice(0, 40))); } catch { /* private mode: the list just isn't kept */ } };
   const sharedAdd = (token, r) => sharedSave([{ token, headline: String((r && r.headline) || '').slice(0, 160), at: Date.now() }, ...sharedList().filter((x) => x.token !== token)]);
@@ -214,7 +226,7 @@
   const names = (st) => { const p = Array.isArray(st && st.people) ? st.people : []; return p.slice(0, 3).map((x) => x.name).join(', ') + (p.length > 3 ? ' ⁦+' + (p.length - 3) + '⁩' : ''); };
   const dot = (s) => `<span class="dot" style="background:hsl(${hue(s)} 70% 72%)">${E(initial(s))}</span>`;
   const btn = (cls, attr, txt) => `<button class="${cls}" type="button" ${attr} style="height:46px;padding:0 20px;font-size:16px">${E(txt)}</button>`;
-  const cleanUrl = () => { try { const u = new URL(location.href); u.searchParams.delete('r'); u.searchParams.delete('a'); history.replaceState(history.state, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams : '')); } catch { /* keep the address */ } };
+  const cleanUrl = () => { try { const u = new URL(location.href); u.searchParams.delete('r'); u.searchParams.delete('a'); u.searchParams.delete('x'); history.replaceState(history.state, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams : '')); } catch { /* keep the address */ } };
 
   function sharedSec(msg) {
     const sh = sharedList(); if (!sh.length && !msg) return '';
@@ -253,7 +265,7 @@
   const shown = () => !$('#report').classList.contains('hide');
   function showReport(report, cur, how) {
     OPEN = cur;
-    if (window.PShare && PShare.set) PShare.set(cur.kind === 'shared' || cur.kind === 'admin');
+    if (window.PShare && PShare.set) PShare.set(cur.kind === 'shared' || cur.kind === 'admin', cur.token ? linkOf(cur.token) : '');
     PList.cur(cur.kind === 'mine' ? cur.id : null);
     REPORT = report;
     $('#start').classList.add('hide'); $('#local').classList.add('hide'); $('#wait').classList.add('hide'); $('#loginTop').classList.add('hide');
@@ -302,13 +314,15 @@
   };
 
   async function openShared(token, deep, b) {
-    if (!sb || !TOK.test(token)) return false;
+    const isFile = token.startsWith('x:');
+    if (!TOK.test(token)) { if (deep && isFile) { cleanUrl(); goHome(); setTimeout(() => (USER ? addShared : drawSaved)(t('hmGone')), 800); } return false; }
+    if (!sb && !isFile) return false;
     if (b) b.disabled = true;
     let load = null, ok = false, said = '';
     // straight from a link: nothing else shows while the report is on its way
     if (deep) { $('#start').classList.add('hide'); $('#local').classList.add('hide'); load = document.createElement('p'); load.id = 'hmLoad'; load.setAttribute('role', 'status'); load.textContent = t('hmLoading'); $('main.wrap').prepend(load); }
     try {
-      const r = await sb.rpc('pn_shared_report', { p_token: token });
+      const r = isFile ? { data: await openFile(token) } : await sb.rpc('pn_shared_report', { p_token: token });
       if (!r.error && r.data) { load?.remove(); sharedAdd(token, r.data); showReport(r.data, { kind: 'shared', token }, deep ? 'deep' : ''); ok = true; }
       // nothing behind the token: the owner turned the link off, so it leaves the list
       else if (!r.error || r.error.code === '22P02') { sharedDrop(token); said = t('hmGone'); }
