@@ -34,11 +34,14 @@
   };
   const icon = (k) => { const [c, p] = ICO[k] || ICO.quiz; return `<svg class="ico" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="${c}"/>${p}</svg>`; };
 
-  let pics = {}, tab = 'sum', shownFor = null, scrollFx = null;
+  let pics = {}, crowned = new Set(), tab = 'sum', shownFor = null, scrollFx = null;
   const pic = (n) => { n = S(n).toLowerCase().trim(); if (!n) return null; if (pics[n]) return pics[n]; for (const k in pics) if (k.length > 2 && (n.includes(k) || k.includes(n))) return pics[k]; return null; };
   /* two letters, like in the phone's contacts */
   const mono = (n) => { const w = S(n).split(/[,(]/)[0].trim().split(/\s+/).filter((q) => /\p{L}/u.test(q)); return w.length ? [...w[0]].find((c) => /\p{L}/u.test(c)) + (w[1] ? '\u200a' + [...w[1]].find((c) => /\p{L}/u.test(c)) : '') : initial(S(n)); };
-  const face = (n, xl) => { const im = pic(n); return im ? `<img class="rp-av ${xl || ''}" src="${im.src}" alt="">` : `<span class="rp-av ${xl || ''}" aria-hidden="true">${E(mono(n))}</span>`; };
+  /* a person marked with `crown: true` wears one, over the photo or the letters */
+  const CROWN = '<svg class="rp-crown" viewBox="0 0 48 36" aria-hidden="true"><path d="M7 30 3.5 10.5a1.6 1.6 0 0 1 2.6-1.5l8.6 7.4L22.500 4a1.7 1.7 0 0 1 3 0l7.800 12.400 8.600-7.400a1.600 1.600 0 0 1 2.600 1.500L41 30Z" fill="#FFCC00"/><rect x="7" y="28.500" width="34" height="5.500" rx="2" fill="#F5A800"/><circle cx="24" cy="22" r="3" fill="#E5294F"/><circle cx="14" cy="24" r="2" fill="#fff"/><circle cx="34" cy="24" r="2" fill="#fff"/></svg>';
+  const bare = (n, xl) => { const im = pic(n); return im ? `<img class="rp-av ${xl || ''}" src="${im.src}" alt="">` : `<span class="rp-av ${xl || ''}" aria-hidden="true">${E(mono(n))}</span>`; };
+  const face = (n, xl) => (crowned.has(S(n)) ? `<span class="rp-king ${xl || ''}">${bare(n, xl)}${CROWN}</span>` : bare(n, xl));
   const paras = (s) => S(s).split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${E(p)}</p>`).join('');
   const row = (k, i, title, sub, av) => `<button class="rp-row ${av ? 'av' : ''}" type="button" data-o="${k}" data-i="${i}">${av ? face(av) : ''}<span class="tx"><b>${E(title)}</b>${sub ? `<span>${E(sub)}</span>` : ''}</span>${I.ch}</button>`;
   const group = (h, inner, n) => (inner ? `<h2>${E(h)}${n ? `<small class="n">${n}</small>` : ''}</h2>${inner}` : '');
@@ -119,6 +122,7 @@
     const sample = S(r.headline) + S(r.verdict); el.dir = (sample.match(/[\u0590-\u06FF]/g) || []).length > sample.length / 4 ? 'rtl' : 'ltr';
     el.querySelectorAll('dialog[open]').forEach((d) => d.close());
     if (shownFor !== r) { tab = 'sum'; shownFor = r; }
+    crowned = new Set(arr(r.people).filter((p) => p && p.crown).map((p) => S(p.name)));
     pics = {}; arr(r.photos).forEach((x) => { if (x.name && /^data:image\/(jpeg|png|webp);base64,/.test(x.data || '')) { const im = new Image(); im.src = x.data; pics[S(x.name).toLowerCase().trim()] = im; } });
     games = arr(r.games).filter((g) => PPlay.has(g) || PX.validGame(g));
     games.forEach((g) => { g._ph = {}; [['hero', g.hero_name], ['bad', g.bad_name], ['good', g.good_name], ['decoy', g.decoy_name]].forEach(([k, n]) => { const im = pic(n); if (im) g._ph[k] = im; }); });
@@ -130,7 +134,7 @@
       ${group(t('rQuotes'), arr(r.moments).length ? `<div class="rp-car" tabindex="0">${arr(r.moments).map((x) => `<div><q dir="auto">${E(x.quote)}</q><cite><b>${E(x.who)}</b>${E(x.note)}</cite></div>`).join('')}</div>` : '')}
       ${r.advice ? group(t('advice'), `<div class="rp-card" style="margin:0">${E(r.advice)}</div>`) : ''}
       <h2></h2><div class="rp-list"><button class="rp-row" type="button" data-pic><span class="tx" style="color:var(--rp-tint)">${E(t('rPic'))}</span></button>${sharedNow ? '' : `<button class="rp-row" type="button" id="againBtn"><span class="tx" style="color:var(--rp-tint)">${E(t('rOther'))}</span></button>`}<label class="rp-row"><span class="tx">${E({ he: 'שפה', en: 'Language', ar: 'اللغة', ru: 'Язык', es: 'Idioma', fr: 'Langue' }[L] || 'Language')}</span><select data-lang style="border:0;background:none;color:var(--rp-2)">${$('#lang').innerHTML}</select></label></div>
-      ${group(P.h, `<div class="rp-list">${P.i.map(([k, , n, d, u]) => `<a class="rp-row" href="${u}" data-k="${k}"><span class="tx"><b>${E(n)}</b><span>${E(d)}</span></span>${I.ch}</a>`).join('')}</div>`)}`;
+      ${group(P.h, `<div class="rp-list">${P.i.map(([k, , n, d, u]) => `<a class="rp-row" href="${u}" data-k="${k}"><span class="tx"><b>${E(n)}</b><span>${E(d)}</span></span>${I.ch}</a>`).join('')}</div><p class="rp-more">${E(P.more)}</p>`)}`;
     const ppl = `<h1>${E(t('rPpl'))}</h1><div class="rp-list">${arr(r.people).map((p, i) => row('people', i, p.name, p.role, p.name)).join('')}</div>${group(t('rAlso'), stat(r.cameos, (c) => c.name, (c) => c.note))}${group(t('pairs'), stat(r.pairs, (p) => `${p.a} + ${p.b}`, (p) => p.note))}`;
     const sto = `<h1>${E(t('rSto'))}</h1>${arr(r.sagas).map((s, i) => `<button class="rp-saga" type="button" data-o="sagas" data-i="${i}"><small>${E(s.period)}</small><b>${E(s.title)}</b><span>${E(s.teaser || s.ending)}</span></button>`).join('')}
       ${group(t('cases'), arr(r.cases).length ? `<div class="rp-list">${arr(r.cases).map((c, i) => row('cases', i, c.title, c.quote || c.punchline)).join('')}</div>` : '', arr(r.cases).length)}

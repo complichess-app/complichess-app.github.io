@@ -40,6 +40,8 @@ button.rp-row:active,a.rp-row:active{background:var(--rp-fill)}
 .rp-row .vl{color:var(--rp-2);flex:none}
 .rp-row .ch{width:8px;height:13px;flex:none;stroke:var(--rp-3);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .rp-av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:linear-gradient(#A5ABB8,#858A97);color:#fff;font-weight:600;font-size:17px;object-fit:cover}
+.rp-king{position:relative;flex:none;display:block;width:40px}.rp-king.xl{width:88px;margin:26px auto 10px}.rp-king .rp-av{margin:0}.rp-crown{position:absolute;width:62%;left:50%;top:-12px;transform:translateX(-50%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}.rp-king.xl .rp-crown{top:-27px}
+.rp-more{text-align:center;color:var(--rp-2);font-size:15px;margin:14px 16px 0}
 .rp-av.xl{width:88px;height:88px;font-size:38px;margin:0 auto 10px}
 .rp-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (min-width:620px){.rp-tiles{grid-template-columns:repeat(3,1fr)}}
