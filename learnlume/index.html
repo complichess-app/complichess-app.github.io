@@ -821,6 +821,109 @@ body.in-world .cm-btn { background: var(--wc); }
 .back-home { align-self: flex-start; }
 @media (max-width: 760px) { .wchips span:first-child { display: none; } .wtop { gap: 6px; } .wname { gap: 6px; } .wname b { font-size: .98rem; } .wtop .mascot-b { width: 36px !important; height: 36px !important; font-size: 22px !important; } .wback { padding: 5px 9px; } }
 
+/* ===== hands-on answers ===== */
+.play { display: flex; flex-direction: column; gap: 14px; padding: 14px; border-radius: 20px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border: 2px solid color-mix(in srgb, var(--accent) 25%, var(--line)); }
+.play .pp { display: flex; flex-direction: column; gap: 8px; }
+.play .plab { font-weight: 800; }
+.play .pl { font-weight: 700; }
+.play .phelp { margin: 0; font-size: .92rem; color: var(--ink-2); }
+.play .pfoot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.play .pcheck { font-size: 1.1rem; padding: 12px 22px; border-radius: 999px; }
+.play .pfb { font-weight: 800; font-size: 1.05rem; }
+.play .pfb.ok { color: var(--ok); } .play .pfb.no { color: var(--bad); }
+.play.solved { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 9%, var(--surface)); }
+.play.revealed { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); }
+.play.shake { animation: plshake .45s; }
+.play.pop-ok { animation: plpop .5s; }
+@keyframes plshake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes plpop { 50% { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .play.shake, .play.pop-ok { animation: none; } }
+.linkish { background: none; border: 0; padding: 4px 0; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; align-self: flex-start; }
+.dk .linkish { color: #B9A8FF; }
+/* typing */
+.pnum { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.pin { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pin input, .pfrac input { font: inherit; font-size: 1.45rem; font-weight: 800; width: 6.2ch; min-width: 76px; text-align: center; padding: 8px 10px; border-radius: 14px; border: 2.5px solid var(--line); background: var(--surface); color: var(--ink); }
+.pin input:focus, .pfrac input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.pin input.bad, .pfrac.bad input { border-color: var(--bad); background: var(--bad-soft); }
+.pin input.shown, .pfrac.shown input { border-color: var(--ok); background: var(--ok-soft); }
+.play.solved input { border-color: var(--ok); background: var(--ok-soft); }
+.pu { font-weight: 700; color: var(--ink-2); }
+.pfrac { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pfrac .w { width: 4ch; min-width: 56px; }
+.pfrac .fr { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.pfrac .fr input { width: 4.4ch; min-width: 62px; padding: 5px 8px; font-size: 1.3rem; }
+.pfrac .fr i { display: block; width: 100%; height: 3px; border-radius: 3px; background: var(--ink); }
+/* chips used by order / seq / sort / choice */
+.play .tok { font: inherit; font-size: 1.25rem; font-weight: 800; min-width: 56px; min-height: 52px; padding: 6px 14px; border-radius: 16px; border: 2.5px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background: var(--surface); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 30%, var(--line)); transition: transform .12s; touch-action: manipulation; }
+.play .tok:active { transform: translateY(2px); box-shadow: none; }
+.play .tok.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.play .tok.good { border-color: var(--ok); background: var(--ok-soft); }
+.play .tok.bad { border-color: var(--bad); background: var(--bad-soft); }
+.ord-slots, .ord-pool, .seq-row, .seq-pal, .so-pool, .ch-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ord-slots { direction: ltr; justify-content: flex-start; }
+.ord-slots .slot { position: relative; min-width: 66px; min-height: 60px; border-radius: 18px; border: 2.5px dashed var(--ink-3); display: inline-flex; align-items: center; justify-content: center; padding: 3px; }
+.ord-slots .slot small { position: absolute; top: -9px; inset-inline-start: 8px; background: var(--surface); padding: 0 5px; font-size: .75rem; font-weight: 800; color: var(--ink-3); border-radius: 6px; }
+.ord-slots .slot.good { border-style: solid; border-color: var(--ok); } .ord-slots .slot.bad { border-style: solid; border-color: var(--bad); }
+.ord-slots .slot .tok { box-shadow: none; }
+.ord-pool { min-height: 56px; direction: ltr; }
+.seq-row { direction: ltr; font-size: 2rem; }
+.seq-row .slot { font: inherit; font-size: 2rem; width: 62px; height: 62px; border-radius: 16px; border: 2.5px dashed var(--ink-3); background: var(--surface); color: var(--ink-3); cursor: pointer; }
+.seq-row .slot.good { border: 2.5px solid var(--ok); } .seq-row .slot.bad { border: 2.5px solid var(--bad); }
+.seq-pal .tok { font-size: 2rem; }
+/* number line */
+.pline svg { width: 100%; max-width: 560px; display: block; touch-action: none; cursor: pointer; color: var(--ink); }
+.pline .knob { cursor: grab; }
+.pline.bad .knob circle { fill: var(--bad); }
+.pline.shown .knob circle, .play.solved .pline .knob circle { fill: var(--ok); }
+.dk .pline svg { color: #EDE7FF; }
+/* colouring */
+.sh-grid { display: grid; gap: 5px; width: 100%; }
+.sh-grid .cell { aspect-ratio: 1; border-radius: 9px; border: 2px solid var(--ink-3); background: var(--surface); cursor: pointer; padding: 0; font-size: 1.3rem; touch-action: manipulation; }
+.sh-grid .cell.pre { background: #8B5CF6; border-color: #8B5CF6; cursor: default; }
+.sh-grid .cell.on { background: #FFC93C; border-color: #E0A100; }
+.sh-grid.emo .cell { opacity: .55; filter: grayscale(.7); background: transparent; border-style: dashed; }
+.sh-grid.emo .cell.on { opacity: 1; filter: none; background: color-mix(in srgb, #FFC93C 55%, transparent); border-style: solid; }
+.pshade svg .cell { fill: #F4EEFF; stroke: #8B5CF6; cursor: pointer; }
+.pshade svg .cell.on { fill: #FFC93C; }
+.pshade svg .cell.pre { fill: #8B5CF6; }
+.pshade.bad .sh-grid, .pshade.bad svg { outline: 3px solid var(--bad); outline-offset: 4px; border-radius: 10px; }
+/* sharing */
+.sh-pile { display: flex; flex-wrap: wrap; gap: 2px; font-size: 1.6rem; min-height: 40px; padding: 8px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.sh-plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.plate { font: inherit; position: relative; min-height: 104px; border-radius: 18px; border: 2.5px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background: var(--surface); color: var(--ink); cursor: pointer; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; touch-action: manipulation; }
+.plate .who { font-size: 1.8rem; }
+.plate .got { display: flex; flex-wrap: wrap; justify-content: center; font-size: 1.05rem; line-height: 1.1; }
+.plate .c { position: absolute; top: 4px; inset-inline-end: 8px; font-weight: 800; color: var(--ink-3); }
+.pshare.bad .plate { border-color: var(--bad); }
+/* clock */
+.pclock { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.pclock svg { width: 190px; }
+.ck-btns { display: flex; flex-direction: column; gap: 10px; }
+.ck-btns div { display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.ck-btns span { min-width: 48px; }
+.ck-btns button { font: inherit; font-size: 1.5rem; font-weight: 800; width: 54px; height: 50px; border-radius: 14px; border: 2.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+.pclock.bad svg circle:first-child { stroke: var(--bad); }
+.pclock .phelp { flex-basis: 100%; }
+/* rectangle builder */
+.rc-grid { display: grid; gap: 2px; width: 100%; }
+.rc-grid .cell { aspect-ratio: 1; border: 1px solid var(--ink-3); background: var(--surface); padding: 0; cursor: pointer; border-radius: 3px; touch-action: manipulation; }
+.rc-grid .cell.on { background: #2F80ED; border-color: #1B5FC2; }
+.prect.bad .rc-grid { outline: 3px solid var(--bad); outline-offset: 3px; }
+.prect .dim { direction: ltr; unicode-bidi: isolate; }
+/* sorting */
+.so-bins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bin { border-radius: 18px; border: 2.5px dashed var(--ink-3); min-height: 96px; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.bin .bh { font-weight: 800; text-align: center; }
+.bin .bb { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.so-pool { min-height: 56px; justify-content: center; }
+/* choice */
+.pchoice .ch-row .tok { font-size: 1.1rem; }
+.q.has-play .want-opts { margin-top: -4px; }
+.q.has-play .optwrap { display: block; }
+details.sol.lock > summary { color: var(--ink-3); }
+details.sol.lock > summary::before { content: ""; }
+
 </style></head><body>
 <div id="nojs" style="font-family:Arial,sans-serif;max-width:520px;margin:40px auto;padding:24px;text-align:center;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.12);color:#2B2350">
 <div style="font-size:64px">🦉</div><h1 style="margin:8px 0;font-size:26px">מתמטיקה בכיף</h1>
@@ -975,8 +1078,8 @@ let tryN = 0;
 // "נסו בעצמכם": question, optional hint (revealed first), then full solution.
 function tryIt(q, solution, hint, deepHtml) {
   tryN++;
-  return `<div class="try"><div class="th"><span class="shp s-tri" aria-hidden="true"></span>🚀 אתגר! נסו בעצמכם</div><div class="tq">${q}</div>
-    ${hint ? `<details class="hint"><summary>💡 רמז</summary><div class="in">${hint}</div></details>` : ''}
+  return `<div class="try"><div class="th"><span class="shp s-tri" aria-hidden="true"></span>🚀 אתגר! נסו בעצמכם</div><div class="tq">${q}</div><!--play-->
+    ${hint ? `<details class="hint"><summary>💡 רמז</summary><div class="in">${hint}</div></details>` : '<!--hintpic-->'}
     <details class="sol"><summary>✅ הפתרון</summary><div class="in">${solution}${deep(deepHtml)}</div></details></div>`;
 }
 function tbl(rows, cls = '') {
@@ -1064,22 +1167,33 @@ function qPerm(n, str) { let h = 2166136261; for (const ch of String(str)) { h ^
 function quizHTML(qs, key) {
   return `<div class="quiz" data-quiz="${esc(key)}">${qs.map((q0, i) => {
     const id = key + ':' + i, perm = qPerm(q0.opts.length, q0.q), q = Object.assign({}, q0, { opts: perm.map(k => q0.opts[k]), a: [].concat(q0.a).map(x => perm.indexOf(x)) });
-    return `<div class="q" data-q="${esc(id)}" data-a="${q.a.join(',')}">
-      <div class="qt"><span class="qn">${i + 1}</span>${q.q}</div>${q.pic ? `<div class="qpic">${typeof q.pic === 'function' ? q.pic() : q.pic}</div>` : ''}
-      <div class="opts">${q.opts.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${'אבגדהוזח'[j]}</span><span>${o}</span></button>`).join('')}</div>
+    const pl = q0.play || (window.autoPlay && autoPlay(q0)), qtext = (q0.play && q0.play.q) || q.q;
+    const picH = q.pic ? `<div class="qpic">${typeof q.pic === 'function' ? q.pic() : q.pic}</div>` : '';
+    const pic = q.pic && (q.hidePic || (pl && !/תמונה|ציור|לפי|כאן|בשעון|הצורה|המבנה|במלבן|טבלה|גרף|בקופסה|📚/.test(qtext))) ? `<details class="hintpic"><summary>💡 רמז בציור</summary>${picH}</details>` : picH;
+    const optsH = `<div class="opts">${q.opts.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${'אבגדהוזח'[j]}</span><span>${o}</span></button>`).join('')}</div>`;
+    return `<div class="q${pl ? ' has-play' : ''}" data-q="${esc(id)}" data-a="${q.a.join(',')}" data-a0="${[].concat(q0.a)[0]}" data-perm="${perm.join(',')}">
+      <div class="qt"><span class="qn">${i + 1}</span>${qtext}</div>${pic}
+      ${pl ? `${playHTML(pl, 'quiz:' + id, 'quiz')}${q0.play && !q0.play.choices ? '' : `<button type="button" class="linkish want-opts">🤔 קשה לי, תנו לי אפשרויות לבחור</button><div class="optwrap" hidden>${optsH}</div>`}` : optsH}
       <div class="why" hidden>${q.why || ''}${deep(q.deep)}</div></div>`;
   }).join('')}</div>`;
 }
 function bindQuizzes(root) {
   $$('.q', root).forEach(qel => {
-    const id = qel.dataset.q, ans = qel.dataset.a.split(',').map(Number);
+    const id = qel.dataset.q, ans = qel.dataset.a.split(',').map(Number), perm = (qel.dataset.perm || '').split(',').map(Number);
+    const toShown = (v) => v < 0 ? -1 : perm.indexOf(v);
     const reveal = (j) => {
       $$('.opt', qel).forEach((b, k) => { b.disabled = true; if (ans.includes(k)) b.classList.add('right'); else if (k === j) b.classList.add('wrong'); });
       $('.why', qel).hidden = false; qel.classList.add(ans.includes(j) ? 'ok' : 'no');
     };
-    const prev = getP('quiz:' + id, null); if (prev != null) reveal(prev);
+    const prev = getP('quiz:' + id, null), pl = $('.play', qel), wo = $('.want-opts', qel), ow = $('.optwrap', qel);
+    if (pl) {
+      pl.addEventListener('playdone', (e) => { if (wo) wo.hidden = true; $('.why', qel).hidden = false; qel.classList.add(e.detail.state === 'ok' ? 'ok' : 'no');
+        if (!e.detail.quiet && getP('quiz:' + id, null) == null) setP('quiz:' + id, e.detail.state === 'ok' ? +qel.dataset.a0 : -1); });
+      if (wo) wo.addEventListener('click', () => { wo.hidden = true; pl.hidden = true; ow.hidden = false; });
+      if (prev != null && !getP('pl:quiz:' + id, null)) { pl.hidden = true; if (wo) wo.hidden = true; if (ow) ow.hidden = false; reveal(toShown(prev)); }
+    } else if (prev != null) reveal(toShown(prev));
     $$('.opt', qel).forEach(b => b.addEventListener('click', () => {
-      const j = +b.dataset.j; setP('quiz:' + id, j); reveal(j);
+      const j = +b.dataset.j; setP('quiz:' + id, perm[j]); reveal(j);
       if (ans.includes(j)) { kSound('ok'); addXP(10, PRAISE[Math.floor(Math.random() * PRAISE.length)]); } else { kSound('no'); addXP(2, 'ניסית, וזה מה שחשוב!'); }
     }));
   });
@@ -1116,13 +1230,23 @@ function addQuiz(id, secId, qs) { const L = APP.lessons[id]; const s = L && L.se
 function lessonProgress(id) { const l = APP.lessons[id]; const n = l.sections.length; const d = l.sections.filter(s => getP(`done:${id}.${s.id}`, false)).length; return { n, d }; }
 
 /* ---------- Lesson renderer: focus mode = one card at a time ---------- */
+// the challenge card: picture goes into the hint (unless the question needs it), the answer is done hands-on, the solution opens after a try
+function tryBlock(s, L) {
+  let h = s.html;
+  if (s.tryPic) { const pic = `<div class="qpic">${typeof s.tryPic === 'function' ? s.tryPic() : s.tryPic}</div>`;
+    if (s.tryPicShow || !/class="try"/.test(h)) h = h.replace('<div class="tq">', `<div class="tq">${pic}`);
+    else if (h.includes('<details class="hint"><summary>💡 רמז</summary><div class="in">')) h = h.replace('<details class="hint"><summary>💡 רמז</summary><div class="in">', `<details class="hint"><summary>💡 רמז (עם ציור)</summary><div class="in">${pic}`);
+    else h = h.replace('<!--hintpic-->', `<details class="hint"><summary>💡 רמז בציור</summary><div class="in">${pic}</div></details>`); }
+  if (s.play && window.playHTML) { h = h.replace('<!--play-->', playHTML(s.play, `try:${L.id}.${s.id}`, 'try')).replace('<details class="sol">', '<details class="sol lock"><summary>🔒 הפתרון (נפתח אחרי שתנסו)</summary>').replace(/(<details class="sol lock"><summary>[^<]*<\/summary>)<summary>[^<]*<\/summary>/, '$1'); }
+  return h;
+}
 function renderLesson(el, L) {
   const focus = getP('focus', true);
   let cur = Math.min(getP('pos:' + L.id, 0), L.sections.length - 1);
   const secHTML = (s, i) => `<section class="sec" id="s-${L.id}-${s.id}" data-i="${i}">
       <div class="sec-h"><span class="n">${i + 1}<small>/${L.sections.length}</small></span><h2>${s.title}</h2>${s.min ? `<span class="min">${s.min} דק'</span>` : ''}</div>
       ${s.pic ? `<div class="secpic">${typeof s.pic === 'function' ? s.pic() : s.pic}</div>` : ''}
-      ${s.tryPic ? s.html.replace('<div class="tq">', `<div class="tq"><div class="qpic">${typeof s.tryPic === 'function' ? s.tryPic() : s.tryPic}</div>`) : s.html}
+      ${tryBlock(s, L)}
       ${s.quiz && s.quiz.length ? `<div class="qhead"><span class="shp s-square" aria-hidden="true"></span>✏️ בואו נבדוק!</div>${quizHTML(s.quiz, `${L.id}.${s.id}`)}` : ''}
       <div class="sec-f"><button class="btn sm done-toggle" data-done="${L.id}.${s.id}"></button></div>
     </section>`;
@@ -1331,7 +1455,7 @@ page('exams', {
     if (e) return renderExam(el, e);
     const list = EXAMS.slice().filter(x => !document.body.dataset.world || x.area === document.body.dataset.world).sort((a, b) => (b.order || 0) - (a.order || 0));
     el.innerHTML = `<div class="page"><div class="head"><div class="eyebrow">תרגול לפני מבחן</div><h1>📝 מבחנים לדוגמה</h1>
-      <p class="lead">מבחן אחד לכל כיתה, בדיוק כמו בבית הספר. פותרים על דף, פותחים את הפתרון ומסמנים איך הלך. לא הבנתם? לוחצים על "עדיין לא הבנתי".</p></div>
+      <p class="lead">מבחן אחד לכל כיתה, בדיוק כמו בבית הספר. כותבים את התשובות, לוחצים "בדיקה" ומקבלים ציון אמיתי. לא הבנתם? לוחצים על "עדיין לא הבנתי".</p></div>
       ${COURSE.examStructure ? blk('exam', 'מבנה הבחינה', COURSE.examStructure) : ''}
       <div class="unit-grid">${list.map(e => { const sc = examScore(e); return `<button class="unit" data-ex="${e.id}" style="--c:${e.part === 'old' ? '#7A8699' : '#C98A00'};text-align:start;cursor:pointer;font:inherit"><span class="k">${e.tag || ''}</span><span class="h">${e.name}</span><span class="small muted">${e.qs.length} שאלות · ${[...new Set(e.qs.flatMap(q => [].concat(q.topic || [])))].map(t => TOPIC_NAMES[t] || t).slice(0, 6).join(', ')}</span>${sc.done ? `<span class="pill ${sc.pct >= 70 ? 'ok' : sc.pct >= 50 ? 'warn' : 'bad'}">הציון שלי ${sc.pct}</span>` : ''}</button>`; }).join('') || '<p class="muted">המבחנים בדרך.</p>'}</div></div>`;
     $$('[data-ex]', el).forEach(b => b.addEventListener('click', () => { setP('exam:open', b.dataset.ex); route(); }));
@@ -1342,9 +1466,10 @@ function renderExam(el, e) {
   clearInterval(examTimer);
   const groups = COURSE.examParts || [['B', '']];
   const mins = e.mins || COURSE.examMins || 180;
-  const qhtml = (q) => `<div class="sec exq" style="--tc:${q.part === 'A' ? 'var(--c-recipe)' : 'var(--c-def)'}"><div class="sec-h"><span class="n">${q.n}</span><h2>${(q.title || 'שאלה ' + q.n)}</h2><span class="min">${q.pts ? q.pts + " נק'" : ''} ${[].concat(q.topic || []).map(t => `<a href="#l-${t}" class="pill">${TOPIC_NAMES[t] || t}</a>`).join(' ')}</span></div>${q.q}${q.pic ? `<div class="qpic">${typeof q.pic === 'function' ? q.pic() : q.pic}</div>` : ''}
-      <details class="sol"><summary>✅ הפתרון</summary><div class="in">${q.sol}${deep(q.deep)}</div></details>
-      <div class="self"><span class="muted">איך הלך לי?</span>${[['g', 1, 'צדקתי 😄'], ['m', 0.5, 'חצי 🙂'], ['b', 0, 'טעיתי 🤔']].map(([c, v, t]) => `<button class="${c} ${getP(`ex:${e.id}:${q.n}`, null) === v ? 'on' : ''}" data-q="${q.n}" data-v="${v}">${t}</button>`).join('')}</div></div>`;
+  const qhtml = (q) => `<div class="sec exq" style="--tc:${q.part === 'A' ? 'var(--c-recipe)' : 'var(--c-def)'}"><div class="sec-h"><span class="n">${q.n}</span><h2>${(q.title || 'שאלה ' + q.n)}</h2><span class="min">${q.pts ? q.pts + " נק'" : ''} ${[].concat(q.topic || []).map(t => `<a href="#l-${t}" class="pill">${TOPIC_NAMES[t] || t}</a>`).join(' ')}</span></div>${q.q}${q.pic ? (q.play ? `<details class="hintpic"><summary>💡 רמז בציור</summary><div class="qpic">${typeof q.pic === 'function' ? q.pic() : q.pic}</div></details>` : `<div class="qpic">${typeof q.pic === 'function' ? q.pic() : q.pic}</div>`) : ''}
+      ${q.play && window.playHTML ? `<div class="exn" data-q="${q.n}">${playHTML(q.play, `ex:${e.id}:${q.n}`, 'exam')}</div>` : ''}
+      <details class="sol${q.play ? ' lock' : ''}"><summary>${q.play ? '🔒 הפתרון (נפתח אחרי הבדיקה)' : '✅ הפתרון'}</summary><div class="in">${q.sol}${deep(q.deep)}</div></details>
+      ${q.play ? '' : `<div class="self"><span class="muted">איך הלך לי?</span>${[['g', 1, 'צדקתי 😄'], ['m', 0.5, 'חצי 🙂'], ['b', 0, 'טעיתי 🤔']].map(([c, v, t]) => `<button class="${c} ${getP(`ex:${e.id}:${q.n}`, null) === v ? 'on' : ''}" data-q="${q.n}" data-v="${v}">${t}</button>`).join('')}</div>`}</div>`;
   el.innerHTML = `<div class="page">
     <div class="row" style="justify-content:space-between"><button class="btn sm" id="ex-back">→ כל המבחנים</button>
       <div class="row"><span class="timer" id="ex-time">${mins}:00</span><button class="btn sm" id="ex-start">⏱️ שעון מבחן (${mins} דק')</button></div></div>
@@ -1352,10 +1477,13 @@ function renderExam(el, e) {
     ${e.intro ? `<div class="card">${e.intro}</div>` : ''}
     ${groups.map(([p, t]) => { const qs = e.qs.filter(q => (q.part || groups[groups.length - 1][0]) === p); return qs.length ? `${t ? `<h2>${t}</h2>` : ''}${qs.map(qhtml).join('')}` : ''; }).join('')}
     <div class="card" id="ex-sum"></div></div>`;
-  const sum = () => { const s = examScore(e); $('#ex-sum').innerHTML = `<h3>🏆 הציון שלי</h3><p>${s.done ? `<b style="font-size:1.6rem">${s.pct}</b> (על ${s.done} שאלות שסימנתם)${s.pct === 100 ? ' · מאה! 🎉' : ''}` : 'סמנו "איך הלך לי" בכל שאלה.'}</p>`; };
+  const sum = () => { const s = examScore(e); $('#ex-sum').innerHTML = `<h3>🏆 הציון שלי</h3><p>${s.done ? `<b style="font-size:1.6rem">${s.pct}</b> (על ${s.done} מתוך ${e.qs.length} שאלות)${s.pct === 100 ? ' · מאה! 🎉' : ''}` : 'פתרו כל שאלה ולחצו "בדיקה". הציון יופיע כאן.'}</p>${s.done ? '<button class="btn sm" id="ex-reset">🔄 לעשות את המבחן מחדש</button>' : ''}`;
+    if (s.done === e.qs.length && s.pct === 100 && !getP('ex100:' + e.id, false)) { setP('ex100:' + e.id, true); confetti(); kSound('win'); }
+    const rb = $('#ex-reset'); if (rb) rb.addEventListener('click', () => { e.qs.forEach(q => { setP(`ex:${e.id}:${q.n}`, null); setP(`pl:ex:${e.id}:${q.n}`, null); }); setP('ex100:' + e.id, false); route(); }); };
   $$('.self button', el).forEach(b => b.addEventListener('click', () => { setP(`ex:${e.id}:${b.dataset.q}`, +b.dataset.v); $$(`.self button[data-q="${b.dataset.q}"]`, el).forEach(x => x.classList.toggle('on', x === b)); if (+b.dataset.v === 1) addXP(15, 'שאלת מבחן!'); sum(); }));
   $('#ex-back').addEventListener('click', () => { clearInterval(examTimer); setP('exam:open', null); route(); });
   $('#ex-start').addEventListener('click', () => { const end = Date.now() + mins * 60000; examTimer = setInterval(() => { const ms = end - Date.now(); const t = $('#ex-time'); if (!t) { clearInterval(examTimer); return; } if (ms <= 0) { t.textContent = 'הזמן נגמר'; clearInterval(examTimer); return; } t.textContent = `${String(Math.floor(ms / 60000)).padStart(3, '0')}:${String(Math.floor(ms % 60000 / 1000)).padStart(2, '0')}`; }, 500); });
+  $$('.exn', el).forEach(x => x.addEventListener('playdone', (ev) => { const sc = ev.detail.state === 'ok' ? 1 : (ev.detail.score || 0); setP(`ex:${e.id}:${x.dataset.q}`, Math.round(sc * 100) / 100); sum(); }));
   bindQuizzes(el); sum();
 }
 
@@ -1858,6 +1986,376 @@ page('me', {
     $('#me-use', el).addEventListener('submit', async (e) => { e.preventDefault(); const c = $('#me-c', el).value; if (PROF.clean(c).length !== 10) { msg('הקוד צריך להיות 10 תווים, למשל KQ7MP-4XPAT'); return; } msg('פותחים…'); try { await PROF.useCode(c); } catch (err) { msg(String(err.message).includes('not_found') ? '🤔 לא מצאנו את הקוד הזה. בדקו שהוקלד נכון.' : '😕 לא הצלחנו להתחבר עכשיו. נסו שוב בעוד רגע.'); } });
   }
 });
+
+</script>
+<script>
+/* ---- c_play.js ---- */
+/* ===== Hands-on answers: type it, put it in order, drag on a number line, colour, share, set the clock, sort.
+   playHTML(spec, key, mode) renders one task; bindPlays(root) wires every task on the page.
+   mode: 'try' (lesson challenge, opens the locked solution), 'quiz', 'exam' (one check, graded). ===== */
+(() => {
+const REG = {};
+let uid = 0;
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const hasHeb = (s) => /[\u0590-\u05FF]/.test(String(s));
+const fmtN = (x) => { const r = Math.round(x * 1e6) / 1e6; return Math.abs(r) >= 1000 && Number.isInteger(r) ? r.toLocaleString('en-US') : String(r); };
+// stable shuffle so the same task looks the same after a reload
+function sshuf(arr, seed) { let h = 2166136261; for (const ch of String(seed)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 13), 1274126177); const j = Math.abs(h) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* what a child types → a number (or NaN). Accepts 2,500 · 7,5 · 3/4 · 2 1/2 · −3 */
+function toNum(s) {
+  s = String(s == null ? '' : s).trim().replace(/[−–]/g, '-').replace(/[^\d.,\/\-\s]/g, '').trim();
+  if (!s) return NaN;
+  if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+  s = s.replace(',', '.');
+  let m = s.match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+  if (m) return (m[1] ? -1 : 1) * (+m[2] + (+m[4] ? +m[3] / +m[4] : NaN));
+  m = s.match(/^(-?\d*\.?\d+)\s*\/\s*(\d*\.?\d+)$/);
+  if (m) return +m[2] ? +m[1] / +m[2] : NaN;
+  return /^-?\d*\.?\d+$/.test(s.replace(/\s/g, '')) ? parseFloat(s.replace(/\s/g, '')) : NaN;
+}
+const near = (x, y) => Math.abs(x - y) < 1e-6 * Math.max(1, Math.abs(y));
+const fracTex = (w, n, d) => `$${w ? w : ''}${n ? `\\frac{${n}}{${d}}` : ''}$`;
+
+/* ---------- part types: each has html(spec, id) and bind(el, spec) → { ready, ok, show, lock } ---------- */
+const P = {};
+
+P.num = {
+  html: (s) => { const many = s.fields || [{ a: s.a, l: s.l, u: s.u }];
+    return `<div class="pnum">${many.map((f, i) => `<label class="pin">${f.l ? `<span class="pl">${f.l}</span>` : ''}<input data-i="${i}" dir="ltr" inputmode="${[].concat(f.a).some(v => v < 0) ? 'text' : 'decimal'}" autocomplete="off" enterkeyhint="done" placeholder="?" aria-label="${(f.l || 'התשובה').replace(/<[^>]+>|\$/g, '')}">${f.u ? `<span class="pu">${f.u}</span>` : ''}</label>`).join('')}</div>`; },
+  bind(el, s) {
+    const many = s.fields || [{ a: s.a }], ins = [...el.querySelectorAll('input')];
+    const good = (i) => [].concat(many[i].a).some(v => near(toNum(ins[i].value), v));
+    return {
+      ready: () => ins.every(x => x.value.trim() !== ''),
+      ok: () => { ins.forEach((x, i) => x.classList.toggle('bad', !good(i))); return ins.every((x, i) => good(i)); },
+      show: () => ins.forEach((x, i) => { if (!good(i)) { x.value = fmtN([].concat(many[i].a)[0]); x.classList.add('shown'); } x.classList.remove('bad'); }),
+      lock: () => ins.forEach(x => { x.readOnly = true; }),
+      score: () => ins.filter((x, i) => good(i)).length / ins.length,
+    };
+  },
+};
+
+// fraction or mixed number: s.a = [n, d] or [w, n, d]; s.equiv (default true) accepts any equal value; s.reduced asks for lowest terms
+P.frac = {
+  html: (s) => `<div class="pfrac" dir="ltr">${s.l ? `<span class="pl" dir="rtl">${s.l}</span>` : ''}${s.whole !== false ? `<input class="w" inputmode="numeric" autocomplete="off" placeholder="" aria-label="מספר שלם (אם יש)">` : ''}<span class="fr"><input class="n" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="מונה"><i></i><input class="d" inputmode="numeric" autocomplete="off" placeholder="?" aria-label="מכנה"></span>${s.u ? `<span class="pu" dir="rtl">${s.u}</span>` : ''}</div>`,
+  bind(el, s) {
+    const w = el.querySelector('.w'), n = el.querySelector('.n'), d = el.querySelector('.d');
+    const A = s.a.length === 3 ? s.a : [0, ...s.a], want = A[0] + A[1] / A[2];
+    const val = () => { const W = w && w.value.trim() ? toNum(w.value) : 0, N = n.value.trim() ? toNum(n.value) : 0, D = d.value.trim() ? toNum(d.value) : 1; return N && !D ? NaN : W + N / D; };
+    const good = () => { const v = val(); if (!near(v, want)) return false;
+      if (s.reduced) { const N = toNum(n.value) || 0, D = toNum(d.value) || 1; if (N && gcd(N, D) !== 1) return false; if (s.mixed && N >= D) return false; }
+      if (s.equiv === false) return (toNum(n.value) || 0) === A[1] && (toNum(d.value) || 1) === A[2] && ((w && toNum(w.value)) || 0) === A[0];
+      return true; };
+    return {
+      ready: () => n.value.trim() !== '' || (w && w.value.trim() !== ''),
+      ok: () => { const g = good(); el.classList.toggle('bad', !g); return g; },
+      show: () => { if (good()) return; if (w) w.value = A[0] || ''; n.value = A[1] || ''; d.value = A[1] ? A[2] : ''; el.classList.add('shown'); el.classList.remove('bad'); },
+      lock: () => [w, n, d].forEach(x => { if (x) x.readOnly = true; }),
+    };
+  },
+};
+
+// put things in order. s.items (shown shuffled), s.a = the right order (default: numbers small → big)
+P.order = {
+  html: (s, id) => { const items = s.items.map(String), pool = sshuf(items.map((t, i) => i), id + items.join());
+    return `<div class="pord"><div class="ord-slots">${items.map((_, i) => `<span class="slot" data-s="${i}"><small>${i + 1}</small></span>`).join('')}</div>
+      <div class="ord-pool">${pool.map(i => `<button type="button" class="tok" data-v="${i}" dir="ltr">${s.tex === false ? items[i] : /^[-\d.,\s]+$/.test(items[i]) ? `$${items[i].replace(/,/g, '{,}')}$` : items[i]}</button>`).join('')}</div>
+      <p class="phelp">${s.help || 'הקישו על הכרטיסים לפי הסדר. טעיתם? הקישו על כרטיס כדי להחזיר אותו.'}</p></div>`; },
+  bind(el, s) {
+    const items = s.items.map(String), want = (s.a || items.slice().sort((x, y) => toNum(x) - toNum(y)) ).map(String);
+    const slots = [...el.querySelectorAll('.slot')], pool = el.querySelector('.ord-pool');
+    let locked = false;
+    el.addEventListener('click', (e) => { if (locked) return; const t = e.target.closest('.tok'); if (!t) return; kSound('tick');
+      if (t.parentNode === pool) { const free = slots.find(x => !x.querySelector('.tok')); if (free) free.appendChild(t); }
+      else pool.appendChild(t);
+      slots.forEach(x => x.classList.remove('bad', 'good')); });
+    const seq = () => slots.map(x => { const t = x.querySelector('.tok'); return t ? items[+t.dataset.v] : null; });
+    return {
+      ready: () => seq().every(v => v != null),
+      ok: () => { const q = seq(); let all = true; slots.forEach((x, i) => { const g = q[i] === want[i]; x.classList.toggle('bad', !g); x.classList.toggle('good', g); all = all && g; }); return all; },
+      show: () => { want.forEach((v, i) => { const t = [...el.querySelectorAll('.tok')].find(b => items[+b.dataset.v] === v && !b.dataset.used); if (t) { t.dataset.used = 1; slots[i].appendChild(t); } }); slots.forEach(x => { x.classList.remove('bad'); x.classList.add('good'); }); },
+      lock: () => { locked = true; },
+      score: () => { const q = seq(); return q.filter((v, i) => v === want[i]).length / want.length; },
+    };
+  },
+};
+
+// drag a point on a number line. s: min, max, step, lab (label every…), a, start, show (live value), labels: [values] to print only those
+P.line = {
+  html: (s) => { const W = 340, L = 22, R = W - 22, X = v => L + (v - s.min) / (s.max - s.min) * (R - L), st = s.step || 1, lab = s.lab || st;
+    let g = `<line x1="${L - 10}" y1="62" x2="${R + 10}" y2="62" stroke="currentColor" stroke-width="2.5"/>`;
+    for (let v = s.min; v <= s.max + 1e-9; v += st) { const big = Math.abs((v - s.min) / lab - Math.round((v - s.min) / lab)) < 1e-9; g += `<line x1="${X(v)}" y1="${big ? 54 : 57}" x2="${X(v)}" y2="${big ? 70 : 67}" stroke="currentColor" stroke-width="${big ? 2 : 1.2}"/>`;
+      const showLab = s.labels ? s.labels.some(x => near(x, v)) : big; if (showLab) g += T(X(v), 92, +v.toFixed(3), { fs: (s.max - s.min) / st > 16 ? 12 : 15, fw: 700 }); }
+    return `<div class="pline"><svg viewBox="0 0 ${W} 104" role="slider" aria-label="ישר מספרים: גררו את הנקודה" tabindex="0">${g}
+      <g class="knob" transform="translate(${X(s.start != null ? s.start : s.min)} 0)"><circle cx="0" cy="62" r="12" fill="${KC.r}" stroke="#fff" stroke-width="3"/><g class="bub"${s.show === false ? ' style="display:none"' : ''}><rect x="-22" y="6" width="44" height="26" rx="9" fill="${KC.r}"/><text x="0" y="25" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" direction="ltr"></text></g></g></svg>
+      <p class="phelp">${s.help || 'גררו את הנקודה האדומה (או הקישו על הישר) למקום הנכון.'}</p></div>`; },
+  bind(el, s) {
+    const svg = el.querySelector('svg'), knob = el.querySelector('.knob'), txt = knob.querySelector('text'), W = 340, L = 22, R = W - 22, st = s.step || 1;
+    const X = v => L + (v - s.min) / (s.max - s.min) * (R - L);
+    let v = s.start != null ? s.start : s.min, moved = s.start != null && s.moveFree, locked = false, drag = false;
+    const put = (nv) => { v = Math.min(s.max, Math.max(s.min, Math.round((nv - s.min) / st) * st + s.min)); v = Math.round(v * 1e6) / 1e6; knob.setAttribute('transform', `translate(${X(v)} 0)`); txt.textContent = fmtN(v); };
+    put(v);
+    const at = (e) => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width * W; return s.min + (px - L) / (R - L) * (s.max - s.min); };
+    svg.addEventListener('pointerdown', (e) => { if (locked) return; drag = true; moved = true; try { svg.setPointerCapture(e.pointerId); } catch (x) { } put(at(e)); el.classList.remove('bad'); });
+    svg.addEventListener('pointermove', (e) => { if (drag && !locked) put(at(e)); });
+    const up = () => { if (drag) kSound('tick'); drag = false; };
+    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
+    svg.addEventListener('keydown', (e) => { if (locked) return; if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { put(v - st); moved = true; e.preventDefault(); } if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { put(v + st); moved = true; e.preventDefault(); } });
+    const good = () => Math.abs(v - s.a) < st / 2;
+    return {
+      ready: () => moved,
+      ok: () => { const g = good(); el.classList.toggle('bad', !g); return g; },
+      show: () => { put(s.a); moved = true; knob.querySelector('.bub').style.display = ''; el.classList.remove('bad'); el.classList.add('shown'); },
+      lock: () => { locked = true; },
+    };
+  },
+};
+
+// fill the blanks of a pattern from a palette. s.show: items, s.blanks: count, s.pal: palette, s.a: answers
+P.seq = {
+  html: (s) => `<div class="pseq"><div class="seq-row">${s.show.map(x => `<span class="it">${x}</span>`).join('')}${s.a.map((_, i) => `<button type="button" class="slot" data-s="${i}" aria-label="מקום ריק ${i + 1}">?</button>`).join('')}</div>
+    <div class="seq-pal">${s.pal.map(x => `<button type="button" class="tok" data-v="${x}">${x}</button>`).join('')}</div><p class="phelp">הקישו על מה שבא אחר כך. הקשה על מקום מלא מנקה אותו.</p></div>`,
+  bind(el, s) {
+    const slots = [...el.querySelectorAll('.slot')]; let locked = false;
+    el.addEventListener('click', (e) => { if (locked) return; const t = e.target.closest('.tok'), sl = e.target.closest('.slot');
+      if (t) { const free = slots.find(x => !x.dataset.v); if (free) { free.dataset.v = t.dataset.v; free.textContent = t.dataset.v; kSound('tick'); } }
+      else if (sl && sl.dataset.v) { delete sl.dataset.v; sl.textContent = '?'; }
+      slots.forEach(x => x.classList.remove('bad', 'good')); });
+    return {
+      ready: () => slots.every(x => x.dataset.v),
+      ok: () => { let all = true; slots.forEach((x, i) => { const g = x.dataset.v === s.a[i]; x.classList.toggle('bad', !g); x.classList.toggle('good', g); all = all && g; }); return all; },
+      show: () => slots.forEach((x, i) => { x.dataset.v = s.a[i]; x.textContent = s.a[i]; x.classList.remove('bad'); x.classList.add('good'); }),
+      lock: () => { locked = true; },
+    };
+  },
+};
+
+// colour cells. s.n cells in s.cols columns (or s.pie slices); s.pre already coloured (fixed); s.a = how many the child should colour; s.e = emoji tokens instead of squares
+P.shade = {
+  html: (s) => {
+    const pre = s.pre || 0;
+    if (s.pie) { const n = s.n, R = 70, c = 80; let g = '';
+      for (let i = 0; i < n; i++) { const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, big = 1 / n > .5 ? 1 : 0;
+        const d = n === 1 ? `M${c} ${c - R}A${R} ${R} 0 1 1 ${c - .01} ${c - R}Z` : `M${c} ${c}L${c + R * Math.cos(a0)} ${c + R * Math.sin(a0)}A${R} ${R} 0 ${big} 1 ${c + R * Math.cos(a1)} ${c + R * Math.sin(a1)}Z`;
+        g += `<path d="${d}" class="cell${i < pre ? ' pre' : ''}" data-i="${i}" stroke="#fff" stroke-width="3"/>`; }
+      return `<div class="pshade"><svg viewBox="0 0 160 160" style="max-width:220px" role="group" aria-label="עיגול לצביעה">${g}</svg><p class="phelp">${s.help || 'הקישו על חלקים כדי לצבוע אותם.'} <b class="cnt"></b></p></div>`; }
+    return `<div class="pshade"><div class="sh-grid${s.e ? ' emo' : ''}" style="grid-template-columns:repeat(${s.cols || s.n},1fr);max-width:${(s.cols || s.n) * (s.e ? 46 : 42)}px">${Array.from({ length: s.n }, (_, i) => `<button type="button" class="cell${i < pre ? ' pre' : ''}" data-i="${i}" aria-label="משבצת ${i + 1}">${s.e || ''}</button>`).join('')}</div><p class="phelp">${s.help || 'הקישו על משבצות כדי לצבוע אותן.'} <b class="cnt"></b></p></div>`;
+  },
+  bind(el, s) {
+    const cells = [...el.querySelectorAll('.cell')], cnt = el.querySelector('.cnt'), pre = s.pre || 0; let locked = false;
+    const count = () => cells.filter(c => c.classList.contains('on')).length;
+    const upd = () => { cnt.textContent = s.count === false ? '' : `צבעתם: ${count()}`; };
+    cells.forEach(c => { if (c.classList.contains('pre')) return; c.addEventListener('click', () => { if (locked) return; c.classList.toggle('on'); kSound('tick'); el.classList.remove('bad'); upd(); }); });
+    upd();
+    return {
+      ready: () => count() > 0,
+      ok: () => { const g = count() === s.a; el.classList.toggle('bad', !g); return g; },
+      show: () => { let need = s.a - count(); cells.forEach(c => { if (c.classList.contains('pre')) return; if (need > 0 && !c.classList.contains('on')) { c.classList.add('on'); need--; } else if (need < 0 && c.classList.contains('on')) { c.classList.remove('on'); need++; } }); upd(); el.classList.remove('bad'); el.classList.add('shown'); },
+      lock: () => { locked = true; },
+    };
+  },
+};
+
+// share s.n things (s.e) equally between s.k friends (s.who). Every tap on a friend gives them one more.
+P.share = {
+  html: (s) => `<div class="pshare"><div class="sh-pile" aria-live="polite">${Array.from({ length: s.n }, () => `<span>${s.e}</span>`).join('')}</div>
+    <div class="sh-plates">${Array.from({ length: s.k }, (_, i) => `<button type="button" class="plate" data-i="${i}"><b class="who">${s.who || '🧒'}</b><span class="got"></span><small class="c">0</small></button>`).join('')}</div>
+    <p class="phelp">${s.help || `הקישו על ${s.whoName || 'ילד'} כדי לתת לו עוד אחד. חלקו את כולם שווה בשווה!`} <button type="button" class="linkish undo">↩︎ להתחיל מחדש</button></p></div>`,
+  bind(el, s) {
+    const pile = el.querySelector('.sh-pile'), plates = [...el.querySelectorAll('.plate')]; let locked = false;
+    const cnt = (p) => p.querySelectorAll('.got span').length;
+    plates.forEach(p => p.addEventListener('click', () => { if (locked) return; const one = pile.querySelector('span'); if (!one) return; p.querySelector('.got').appendChild(one); p.querySelector('.c').textContent = cnt(p); kSound('tick'); el.classList.remove('bad'); }));
+    el.querySelector('.undo').addEventListener('click', () => { if (locked) return; plates.forEach(p => { p.querySelectorAll('.got span').forEach(x => pile.appendChild(x)); p.querySelector('.c').textContent = 0; }); });
+    return {
+      ready: () => !pile.querySelector('span'),
+      ok: () => { const g = plates.every(p => cnt(p) === s.a); el.classList.toggle('bad', !g); return g; },
+      show: () => { plates.forEach(p => { p.querySelectorAll('.got span').forEach(x => pile.appendChild(x)); }); plates.forEach(p => { for (let i = 0; i < s.a; i++) { const one = pile.querySelector('span'); if (one) p.querySelector('.got').appendChild(one); } p.querySelector('.c').textContent = cnt(p); }); el.classList.remove('bad'); el.classList.add('shown'); },
+      lock: () => { locked = true; },
+    };
+  },
+};
+
+// set the clock with buttons. s.a = [h, m], s.start = [h, m]
+P.clock = {
+  html: (s) => { let g = `<circle cx="70" cy="70" r="62" fill="#fff" stroke="${KC.p}" stroke-width="6"/>`;
+    for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6; g += T(70 + 48 * Math.sin(a), 75 - 48 * Math.cos(a), i, { fs: 14, c: KC.ink }); }
+    for (let i = 0; i < 60; i += 5) { const a = i * Math.PI / 30; g += `<line x1="${70 + 55 * Math.sin(a)}" y1="${70 - 55 * Math.cos(a)}" x2="${70 + 59 * Math.sin(a)}" y2="${70 - 59 * Math.cos(a)}" stroke="#bbb" stroke-width="2"/>`; }
+    g += `<line class="hh" x1="70" y1="70" x2="70" y2="36" stroke="${KC.ink}" stroke-width="6" stroke-linecap="round"/><line class="mh" x1="70" y1="70" x2="70" y2="20" stroke="${KC.r}" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="70" r="5" fill="${KC.ink}"/>`;
+    return `<div class="pclock"><svg viewBox="0 0 140 140" style="max-width:190px" aria-label="שעון">${g}</svg>
+      <div class="ck-btns"><div><span>שעה</span><button type="button" data-d="h-1" aria-label="שעה אחורה">−</button><button type="button" data-d="h1" aria-label="שעה קדימה">+</button></div>
+      <div><span>דקות</span><button type="button" data-d="m-5" aria-label="5 דקות אחורה">−</button><button type="button" data-d="m5" aria-label="5 דקות קדימה">+</button></div></div>
+      <p class="phelp">${s.help || 'הזיזו את המחוגים עם הכפתורים. המחוג הקצר = שעות, הארוך = דקות.'}</p></div>`; },
+  bind(el, s) {
+    let [h, m] = s.start || [12, 0], locked = false, moved = false;
+    const hh = el.querySelector('.hh'), mh = el.querySelector('.mh');
+    const draw = () => { hh.setAttribute('transform', `rotate(${((h % 12) + m / 60) * 30} 70 70)`); mh.setAttribute('transform', `rotate(${m * 6} 70 70)`); };
+    draw();
+    el.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { if (locked) return; const d = b.dataset.d, k = +d.slice(1); moved = true;
+      if (d[0] === 'h') h = ((h - 1 + k) % 12 + 12) % 12 + 1; else { m += k; if (m >= 60) { m -= 60; h = h % 12 + 1; } if (m < 0) { m += 60; h = ((h - 2) % 12 + 12) % 12 + 1; } }
+      kSound('tick'); el.classList.remove('bad'); draw(); }));
+    const good = () => h % 12 === s.a[0] % 12 && m === s.a[1];
+    return {
+      ready: () => moved,
+      ok: () => { const g = good(); el.classList.toggle('bad', !g); return g; },
+      show: () => { [h, m] = s.a; moved = true; draw(); el.classList.remove('bad'); el.classList.add('shown'); },
+      lock: () => { locked = true; },
+    };
+  },
+};
+
+// build a rectangle on squared paper: tap a square to stretch the rectangle there. s.want = [w, h] (any turn), s.W, s.H grid size
+P.rect = {
+  html: (s) => `<div class="prect"><div class="rc-grid" style="grid-template-columns:repeat(${s.W},1fr);max-width:${s.W * 34}px" dir="ltr">${Array.from({ length: s.W * s.H }, (_, i) => `<button type="button" class="cell" data-x="${i % s.W}" data-y="${Math.floor(i / s.W)}" aria-label="משבצת"></button>`).join('')}</div>
+    <p class="phelp">${s.help || 'הקישו על משבצת: המלבן יימתח מהפינה עד אליה.'} <b class="dim"></b></p></div>`,
+  bind(el, s) {
+    const cells = [...el.querySelectorAll('.cell')], dim = el.querySelector('.dim'); let w = 0, h = 0, locked = false;
+    const draw = () => { cells.forEach(c => c.classList.toggle('on', +c.dataset.x < w && +c.dataset.y < h)); dim.textContent = w ? `${w} × ${h}` : ''; };
+    cells.forEach(c => c.addEventListener('click', () => { if (locked) return; w = +c.dataset.x + 1; h = +c.dataset.y + 1; kSound('tick'); el.classList.remove('bad'); draw(); }));
+    const good = () => (w === s.want[0] && h === s.want[1]) || (w === s.want[1] && h === s.want[0]);
+    return {
+      ready: () => w > 0,
+      ok: () => { const g = good(); el.classList.toggle('bad', !g); return g; },
+      show: () => { [w, h] = s.want; draw(); el.classList.remove('bad'); el.classList.add('shown'); },
+      lock: () => { locked = true; },
+    };
+  },
+};
+
+// sort chips into bins. s.bins: names, s.items: [[text, binIndex], …]. Tap a chip to move it to the next bin.
+P.sort = {
+  html: (s, id) => { const items = sshuf(s.items.map((x, i) => i), id);
+    return `<div class="psort"><div class="so-pool">${items.map(i => `<button type="button" class="tok" data-i="${i}" dir="ltr">${/^[-\d.,]+$/.test(String(s.items[i][0])) ? `$${s.items[i][0]}$` : s.items[i][0]}</button>`).join('')}</div>
+      <div class="so-bins">${s.bins.map((b, k) => `<div class="bin" data-k="${k}"><div class="bh">${b}</div><div class="bb"></div></div>`).join('')}</div>
+      <p class="phelp">הקישו על כל כרטיס כדי להעביר אותו לקופסה הנכונה (עוד הקשה = לקופסה השנייה).</p></div>`; },
+  bind(el, s) {
+    const bins = [...el.querySelectorAll('.bin .bb')], pool = el.querySelector('.so-pool'); let locked = false;
+    el.addEventListener('click', (e) => { if (locked) return; const t = e.target.closest('.tok'); if (!t) return;
+      const cur = t.parentNode === pool ? -1 : bins.indexOf(t.parentNode); bins[(cur + 1) % bins.length].appendChild(t); kSound('tick');
+      el.querySelectorAll('.tok').forEach(x => x.classList.remove('bad', 'good')); });
+    const where = (t) => bins.indexOf(t.parentNode);
+    return {
+      ready: () => !pool.querySelector('.tok'),
+      ok: () => { let all = true; el.querySelectorAll('.tok').forEach(t => { const g = where(t) === s.items[+t.dataset.i][1]; t.classList.toggle('bad', !g); t.classList.toggle('good', g); all = all && g; }); return all; },
+      show: () => el.querySelectorAll('.tok').forEach(t => { bins[s.items[+t.dataset.i][1]].appendChild(t); t.classList.remove('bad'); t.classList.add('good'); }),
+      lock: () => { locked = true; },
+      score: () => { const ts = [...el.querySelectorAll('.tok')]; return ts.filter(t => where(t) === s.items[+t.dataset.i][1]).length / ts.length; },
+    };
+  },
+};
+
+// one choice out of a few (used inside exams and for yes/no)
+P.choice = {
+  html: (s) => `<div class="pchoice">${s.l ? `<span class="pl">${s.l}</span>` : ''}<div class="ch-row">${s.opts.map((o, i) => `<button type="button" class="tok" data-i="${i}" dir="${hasHeb(o) ? 'rtl' : 'ltr'}">${o}</button>`).join('')}</div></div>`,
+  bind(el, s) {
+    const bs = [...el.querySelectorAll('.tok')]; let pick = -1, locked = false;
+    bs.forEach((b, i) => b.addEventListener('click', () => { if (locked) return; pick = i; bs.forEach(x => x.classList.toggle('on', x === b)); bs.forEach(x => x.classList.remove('bad', 'good')); kSound('tick'); }));
+    return {
+      ready: () => pick >= 0,
+      ok: () => { const g = pick === s.a; if (pick >= 0) bs[pick].classList.toggle('bad', !g); if (g) bs[pick].classList.add('good'); return g; },
+      show: () => { pick = s.a; bs.forEach(x => x.classList.remove('bad', 'on')); bs[s.a].classList.add('good', 'on'); },
+      lock: () => { locked = true; },
+    };
+  },
+};
+
+/* ---------- the task box ---------- */
+const parts = (spec) => spec.t === 'multi' ? spec.parts : [spec];
+function playHTML(spec, key, mode = 'try') {
+  const id = 'pl' + (++uid); REG[id] = { spec, key, mode };
+  return `<div class="play m-${mode}" data-pl="${id}">${parts(spec).map((p, i) => `<div class="pp" data-i="${i}">${p.cap ? `<span class="plab">${p.cap}</span>` : ''}${P[p.t].html(p, id + ':' + i)}</div>`).join('')}
+    <div class="pfoot"><button type="button" class="btn pri pcheck">${mode === 'exam' ? 'בדיקה ✓ (פעם אחת)' : 'בדיקה ✓'}</button><button type="button" class="btn pgive" hidden>👀 להראות לי</button><span class="pfb" aria-live="polite"></span></div></div>`;
+}
+const RETRY = ['כמעט! נסו שוב 💪', 'עוד לא. הציצו ברמז 💡 ונסו שוב', 'אופס! בדקו שוב לאט לאט 🐢'];
+const NOTYET = 'עוד לא סיימתם 🙂 מלאו את כל החלקים ואז בדיקה.';
+function bindPlays(root = document) {
+  root.querySelectorAll('.play[data-pl]:not([data-bound])').forEach(box => {
+    box.dataset.bound = 1;
+    const R = REG[box.dataset.pl]; if (!R) return;
+    const ps = parts(R.spec).map((p, i) => P[p.t].bind(box.querySelector(`.pp[data-i="${i}"]`), p));
+    box._ps = ps;
+    const fb = box.querySelector('.pfb'), chk = box.querySelector('.pcheck'), give = box.querySelector('.pgive');
+    const sk = 'pl:' + R.key; let tries = 0, over = false;
+    const finish = (state, quiet) => {
+      over = true; ps.forEach(p => p.lock()); chk.hidden = true; give.hidden = true; box.classList.add(state === 'ok' ? 'solved' : 'revealed');
+      box.dispatchEvent(new CustomEvent('playdone', { bubbles: true, detail: { state, tries, key: R.key, quiet, score: box._score } }));
+    };
+    const saved = getP(sk, null);
+    if (saved) { ps.forEach(p => p.show()); box._score = saved.sc; fb.className = 'pfb ' + (saved.s === 'ok' ? 'ok' : 'no');
+      fb.innerHTML = saved.s === 'ok' ? '✅ פתרתם!' : R.mode === 'exam' ? `ניקוד: ${Math.round((saved.sc || 0) * 100)}%` : '👀 זה הפתרון. נסו את הבא!'; finish(saved.s, true); return; }
+    const check = () => {
+      if (over) return;
+      if (!ps.every(p => p.ready())) { fb.className = 'pfb'; fb.textContent = NOTYET; return; }
+      const oks = ps.map(p => p.ok()); tries++;
+      if (R.mode === 'exam') {
+        const sc = ps.reduce((t, p, i) => t + (p.score ? (oks[i] ? 1 : p.score()) : (oks[i] ? 1 : 0)), 0) / ps.length; box._score = sc;
+        ps.forEach((p, i) => { if (!oks[i]) p.show(); });
+        setP(sk, { s: sc === 1 ? 'ok' : 'shown', sc });
+        fb.className = 'pfb ' + (sc === 1 ? 'ok' : 'no'); fb.innerHTML = sc === 1 ? '🎉 הכל נכון!' : `צדקתם ב-${Math.round(sc * 100)}%. בירוק: התשובות הנכונות.`;
+        kSound(sc === 1 ? 'ok' : 'no'); if (sc === 1) addXP(15, PRAISE[Math.floor(Math.random() * PRAISE.length)]);
+        finish(sc === 1 ? 'ok' : 'shown'); return;
+      }
+      if (oks.every(Boolean)) {
+        setP(sk, { s: 'ok', t: tries }); fb.className = 'pfb ok'; fb.innerHTML = tries === 1 ? '🎉 נכון מהניסיון הראשון!' : '⭐ יש! הצלחתם!';
+        kSound(tries === 1 ? 'star' : 'ok'); addXP(tries === 1 ? 15 : 10, PRAISE[Math.floor(Math.random() * PRAISE.length)]);
+        box.classList.add('pop-ok'); finish('ok'); return;
+      }
+      kSound('no'); fb.className = 'pfb no'; fb.textContent = RETRY[Math.min(tries - 1, RETRY.length - 1)];
+      box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+      give.hidden = false;
+      const h = box.closest('.try, .q, .exq'); const hd = h && h.querySelector('details.hint, details.hintpic'); if (hd && tries >= 1) hd.open = true;
+      if (tries >= 3) reveal();
+    };
+    const reveal = () => { if (over) return; ps.forEach(p => p.show()); setP(sk, { s: 'shown', t: tries }); fb.className = 'pfb no'; fb.textContent = '👀 הנה התשובה. קראו את ההסבר ונסו את הבא!'; addXP(2, 'ניסית, וזה מה שחשוב!'); finish('shown'); };
+    chk.addEventListener('click', check);
+    give.addEventListener('click', reveal);
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); check(); } });
+    box.addEventListener('input', () => { if (!over && fb.textContent === NOTYET) fb.textContent = ''; });
+  });
+}
+
+/* the solution of a challenge stays closed until the child tried */
+document.addEventListener('click', (e) => {
+  const sm = e.target.closest('details.lock > summary'); if (!sm) return;
+  const d = sm.parentNode; if (!d.classList.contains('lock')) return;
+  e.preventDefault();
+  const box = d.closest('.try, .exq, .q'); const pl = box && box.querySelector('.play');
+  if (pl) { const fb = pl.querySelector('.pfb'); fb.className = 'pfb'; fb.textContent = '🙂 קודם נסו לבד! אחרי ניסיון אפשר גם ללחוץ "להראות לי".'; pl.classList.remove('shake'); void pl.offsetWidth; pl.classList.add('shake'); pl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}, true);
+document.addEventListener('playdone', (e) => {
+  const box = e.target.closest('.try, .exq'); if (!box) return;
+  const d = box.querySelector('details.sol.lock'); if (!d) return;
+  d.classList.remove('lock'); const sm = d.querySelector('summary'); if (sm) sm.innerHTML = '✅ הפתרון המלא';
+  if (!e.detail.quiet && e.detail.state !== 'ok') d.open = true;
+});
+
+/* a multiple-choice question whose options are all plain numbers (or all fractions) becomes "type the answer",
+   with "תנו לי אפשרויות" as a way back to the choices */
+function optVal(o) {
+  const s = String(o).trim(); const segs = s.match(/\$[^$]*\$/g) || [];
+  if (segs.length !== 1 || !s.startsWith('$')) return null;
+  let rest = s.slice(segs[0].length).trim(); if (/\d|\$/.test(rest) || rest.length > 8) return null;
+  let m = segs[0].slice(1, -1).replace(/\{,\}/g, '').replace(/\\[,;!]/g, '').replace(/\s/g, '');
+  let u = rest;
+  if (/\\%$/.test(m)) { m = m.replace(/\\%$/, ''); u = '%'; } else if (/(°|\^\\circ|\^\{\\circ\})$/.test(m)) { m = m.replace(/(°|\^\\circ|\^\{\\circ\})$/, ''); u = '°'; }
+  if (/^-?\d+(\.\d+)?$/.test(m)) return { k: 'n', v: +m, u };
+  const f = m.match(/^(\d+)?\\frac(?:\{(\d+)\}|(\d))(?:\{(\d+)\}|(\d))$/);
+  if (f) { const w = +(f[1] || 0), n = +(f[2] || f[3]), d = +(f[4] || f[5]); return { k: 'f', v: w + n / d, a: [w, n, d], u }; }
+  return null;
+}
+const SKIP = /איזה|איזו|מה גדול|הכי|מה יותר|האם/;
+function autoPlay(q) {
+  if (q.play || q.noType || !q.opts || SKIP.test(q.q.replace(/<[^>]+>/g, ''))) return null;
+  const vs = q.opts.map(optVal); if (vs.some(v => !v)) return null;
+  if (!vs.every(v => v.k === vs[0].k && v.u === vs[0].u)) return null;
+  const c = vs[[].concat(q.a)[0]];
+  if (c.k === 'n') return { t: 'num', a: c.v, u: c.u };
+  return { t: 'frac', a: c.a, u: c.u };
+}
+
+window.playHTML = playHTML; window.bindPlays = bindPlays; window.autoPlay = autoPlay; window.playToNum = toNum;
+try { new MutationObserver(() => bindPlays(document)).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) { }
+})();
 
 </script>
 <script>
@@ -4035,6 +4533,136 @@ Object.entries(APP.lessons).forEach(([k, L]) => L.sections.forEach(s => {
   if (SEC[`${k}.${s.id}`] && !s.pic) s.pic = SEC[`${k}.${s.id}`];
 }));
 EXAMS.forEach(e => e.qs.forEach(q => { const p = EX[`${e.id}:${q.n}`]; if (p && !q.pic) q.pic = p; }));
+})();
+
+</script>
+<script>
+/* ---- z_play.js ---- */
+/* ===== Hands-on answers for every challenge, the richer quiz questions and every sample-test question =====
+   keys: challenge = unit.section · quiz = unit.section#index · test = examId:n */
+(() => {
+const R = String.raw;
+const n = (a, u, l) => ({ t: 'num', a, u, l });
+const f = (a, o = {}) => Object.assign({ t: 'frac', a }, o);
+const ch = (opts, a, l) => ({ t: 'choice', opts, a, l });
+const multi = (...parts) => ({ t: 'multi', parts });
+const L = (cap, p) => Object.assign({ cap }, p);
+const SIGNS = ['$>$', '$<$', '$=$'];
+
+/* ---- lesson challenges (🚀 אתגר) ---- */
+const TRY = {
+  'a_num.try': { t: 'order', items: [17, 7, 12, 20] },
+  'a_add10.ten': { t: 'shade', n: 10, cols: 5, pre: 2, a: 8, help: 'יש כבר 2 נקודות. צבעו עוד משבצות עד שהמסגרת תהיה מלאה, וספרו כמה הוספתם.' },
+  'a_add20.try': n(7),
+  'a_100.jump': { t: 'num', fields: [{ l: R`$60-30=$`, a: 30 }, { l: R`$27+10=$`, a: 37 }] },
+  'a_word.more': n(6, 'ש"ח'),
+  'a_geo.pattern': { t: 'seq', show: ['🍎', '🍌', '🍌', '🍎', '🍌', '🍌', '🍎'], pal: ['🍎', '🍌', '🍇'], a: ['🍌', '🍌'] },
+  'b_1000.cmp': n(505),
+  'b_vert.try': n(236),
+  'b_mult.try': n(6, 'עפרונות'),
+  'b_frac.line': { t: 'line', min: 0, max: 35, step: 5, lab: 35, a: 30, show: false, help: 'הקישו על השנתה השביעית (0 היא הראשונה). אחר כך כתבו איזה מספר יש שם.' },
+  'b_meas.len': n(5, 'ילדים'),
+  'b_geo.sym': n(4, 'קווים'),
+  'c_10k.neg': { t: 'line', min: -5, max: 10, step: 1, lab: 1, start: -2, a: 5, help: 'הנקודה עומדת על −2. גררו אותה 7 צעדים למעלה (ימינה) וראו לאן הגעתם.' },
+  'c_times.try': n(8, 'מכוניות'),
+  'c_vert.try': n(46),
+  'c_frac.part': { t: 'shade', n: 24, cols: 8, e: '🧒', a: 8, help: 'הקישו על הילדים שהלכו לחוג.' },
+  'c_geo.shapes': ch(['כן, ריבוע הוא גם מלבן', 'לא, ריבוע הוא לא מלבן'], 0),
+  'c_meas.perim': n(22, 'ס"מ'),
+  'd_frac.add': multi(L('צבעו את מה שרוני כבר קרא:', { t: 'shade', n: 8, cols: 8, a: 5 }), L('איזה חלק נשאר?', f([3, 8], { whole: false }))),
+  'd_ops.try': n(576, 'צעצועים'),
+  'd_rules.try': n(16),
+  'd_area.vol': n(150, 'סמ"ק'),
+  'd_geo.try': n(60, '°'),
+  'd_data.chance': ch(['לקבל מספר זוגי', 'לקבל 6', 'אותו סיכוי'], 0),
+  'e_frac.try': f([3, 4]),
+  'e_dec.try': n(7.5, 'ש"ח'),
+  'e_div.multi': n(21, 'ש"ח'),
+  'e_avg.graph': n(85),
+  'e_poly.measure': { t: 'num', fields: [{ l: R`הזווית שמול $65°$:`, a: 65, u: '°' }, { l: 'כל אחת משתי האחרות:', a: 115, u: '°' }] },
+  'e_area.units': n(288, 'מ"ר'),
+  'f_fracx.try': n(90, 'תלמידים'),
+  'f_decx.try': n(16, 'ש"ח'),
+  'f_pct.try': n(36, '%'),
+  'f_ratio.try': n(28, 'תלמידים'),
+  'f_circle.vol': n(282.6, 'סמ"ק'),
+  'f_data.prob': f([1, 2], { whole: false }),
+  'a_data.picto': n(12, 'ילדים'),
+  'c_space.net': ch(['(א) הצלב', '(ב) השורה'], 1),
+};
+const SHOWPIC = { 'a_data.picto': 1, 'c_space.net': 1 };
+
+/* ---- quiz questions that become a hands-on task (the rest of the number questions become "type the answer" by themselves) ---- */
+const Q = {
+  'a_num.cmp#1': { t: 'order', items: [14, 19, 11], q: R`סדרו מהקטן לגדול: $14,\;19,\;11$. מי הכי גדול?` },
+  'a_add10.ten#0': { t: 'shade', n: 10, cols: 5, pre: 3, a: 7, q: R`$3+\square=10$. צבעו כמה חסר כדי למלא את המסגרת.` },
+  'a_100.even#0': { t: 'sort', bins: ['זוגי', 'אי-זוגי'], items: [[35, 1], [48, 0], [71, 1], [12, 0], [9, 1], [60, 0]], q: 'מיינו: מי זוגי ומי אי-זוגי?' },
+  'b_1000.cmp#0': { t: 'order', items: [610, 601, 160], q: R`סדרו מהקטן לגדול: $610,\;601,\;160$` },
+  'b_mult.div#0': { t: 'share', n: 20, k: 5, e: '🍪', a: 4, q: R`$20\div5=\;?$ חלקו $20$ עוגיות ל-$5$ ילדים.` },
+  'b_mult.div#1': { t: 'sort', bins: ['מתחלק ב-5', 'לא מתחלק ב-5'], items: [[52, 1], [35, 0], [53, 1], [40, 0], [95, 0], [18, 1]], q: R`מיינו: מי מתחלק ב-$5$?` },
+  'b_frac.half#1': { t: 'share', n: 16, k: 2, e: '🍓', a: 8, q: R`כמה זה חצי מ-$16$? חלקו את התותים לשני ילדים.` },
+  'b_frac.line#0': { t: 'line', min: 40, max: 60, step: 1, lab: 5, labels: [40, 60], a: 50, show: false, q: R`גררו את הנקודה בדיוק לאמצע בין $40$ ל-$60$.` },
+  'b_meas.clock#1': { t: 'clock', start: [5, 0], a: [6, 30], q: R`הסרט התחיל ב-$5:00$ ונמשך שעה וחצי. כוונו את השעון לשעה שבה הוא נגמר.` },
+  'c_meas.vol#0': { t: 'clock', start: [12, 0], a: [4, 15], q: R`השעון הדיגיטלי מראה $16:15$. כוונו את השעון הרגיל לאותה שעה.` },
+  'c_times.rem#0': { t: 'num', fields: [{ l: 'התוצאה:', a: 7 }, { l: 'השארית:', a: 1 }], q: R`$29\div4=\;?$` },
+  'd_frac.what#0': multi(L('צבעו את מה שדני אכל:', { t: 'shade', pie: true, n: 6, a: 2 }), L('כתבו כשבר:', f([2, 6], { whole: false }))),
+  'd_frac.big#0': f([2, 1, 3], { reduced: true, mixed: true, q: R`כתבו את $\frac{7}{3}$ כמספר מעורב.` }),
+  'd_rules.prime#0': { t: 'sort', bins: ['ראשוני', 'לא ראשוני'], items: [[21, 1], [27, 1], [29, 0], [13, 0], [15, 1], [2, 0]], q: 'מיינו: מי ראשוני (מתחלק רק ב-1 ובעצמו)?' },
+  'd_area.area#0': multi(L(R`בנו על המשבצות חדר $4$ על $6$:`, { t: 'rect', W: 8, H: 7, want: [4, 6] }), L('כמה מ"ר שטיח צריך?', n(24, 'מ"ר'))),
+  'e_frac.eq#0': f([3, 4], { whole: false, reduced: true, q: R`צמצמו עד הסוף: $\frac{15}{20}$` }),
+  'e_dec.cmp#0': { t: 'order', items: ['0.8', '0.75', '0.789'], q: R`סדרו מהקטן לגדול: $0.8,\;0.75,\;0.789$` },
+  'f_word.neg#0': { t: 'order', items: [-3, 5, -8, 0], q: R`סדרו מהקטן לגדול: $-3,\;5,\;-8,\;0$` },
+  'f_data.prob#0': f([1, 3], { whole: false, q: R`מה הסיכוי שבקובייה ייצא מספר גדול מ-$4$? (כתבו כשבר)` }),
+  'e_avg.avg#1': n(60, '', 'הסכום:'),
+};
+
+/* ---- sample tests: every part is checked, the score is real ---- */
+const EXP = {
+  'ea:1': multi(L(R`א. $14\;\square\;9$`, ch(SIGNS, 0)), L(R`ב. $7\;\square\;17$`, ch(SIGNS, 1)), L(R`ג. $10\;\square\;10$`, ch(SIGNS, 2))),
+  'ea:2': { t: 'num', fields: [{ l: R`א. $6+3=$`, a: 9 }, { l: R`ב. $9-5=$`, a: 4 }, { l: R`ג. $8+7=$`, a: 15 }, { l: R`ד. $16-9=$`, a: 7 }] },
+  'ea:3': { t: 'num', fields: [{ l: R`א. $4+\square=10$, $\square=$`, a: 6 }, { l: R`ב. $\square+9=10$, $\square=$`, a: 1 }] },
+  'ea:4': multi(L('א.', { t: 'num', fields: [{ l: 'עשרות:', a: 5 }, { l: 'יחידות:', a: 3 }] }), L('ב.', n(82)), L(R`ג. האם $37$ זוגי?`, ch(['כן, זוגי', 'לא, אי-זוגי'], 1))),
+  'ea:5': n(8, 'ילדים'),
+  'ea:6': multi(L('א.', ch(['ריבוע', 'משולש', 'עיגול'], 0)), L('ב.', n(40))),
+  'eb:1': multi(L('א.', n(406)), L('ב.', n(70)), L('ג. מהקטן לגדול:', { t: 'order', items: [329, 392, 293] })),
+  'eb:2': { t: 'num', fields: [{ l: R`א. $467+285=$`, a: 752 }, { l: R`ב. $603-248=$`, a: 355 }] },
+  'eb:3': { t: 'num', fields: [{ l: R`א. $5\times7=$`, a: 35 }, { l: R`ב. $10\times9=$`, a: 90 }, { l: R`ג. $18\div2=$`, a: 9 }, { l: R`ד. $40\div5=$`, a: 8 }] },
+  'eb:4': n(24, 'עוגות'),
+  'eb:5': multi(L('א. כוונו את השעון:', { t: 'clock', start: [12, 0], a: [7, 0] }), L('ב.', n(200, 'ס"מ'))),
+  'eb:6': { t: 'num', fields: [{ l: R`א. חצי מ-$14$:`, a: 7 }, { l: 'ב. פאות לתיבה:', a: 6 }] },
+  'ec:1': { t: 'num', fields: [{ l: 'א.', a: 7030 }, { l: R`ב. $64\times100=$`, a: 6400 }, { l: R`ג. $5{,}300\div10=$`, a: 530 }] },
+  'ec:2': { t: 'num', fields: [{ l: R`א. $7\times8=$`, a: 56 }, { l: R`ב. $9\times6=$`, a: 54 }, { l: R`ג. $47\div5=$`, a: 9 }, { l: 'שארית:', a: 2 }] },
+  'ec:3': { t: 'num', fields: [{ l: R`א. $136\times4=$`, a: 544 }, { l: R`ב. $30-6\times4=$`, a: 6 }] },
+  'ec:4': multi(L('א. מה גדול יותר?', ch([R`$\frac14$`, R`$\frac17$`, 'שווים'], 0)), L('ב.', n(7, 'תלמידים'))),
+  'ec:5': multi(L('א.', ch(['זווית חדה', 'זווית קהה', 'זווית ישרה'], 1)), L('ב.', ch(['טרפז', 'מקבילית', 'מלבן'], 0))),
+  'ec:6': n(26, 'ס"מ'),
+  'ed:1': multi(L('א.', f([1, 2, 8])), L('ב.', f([3, 5], { whole: false })), L('ג. מספר מעורב:', f([3, 1, 4], { mixed: true, reduced: true }))),
+  'ed:2': { t: 'num', fields: [{ l: R`א. $56\times34=$`, a: 1904 }, { l: R`ב. $945\div5=$`, a: 189 }] },
+  'ed:3': multi(L('א.', n(64)), L('ב.', n(28)), L(R`ג. האם $51$ ראשוני?`, ch(['כן, ראשוני', 'לא, יש לו עוד מחלקים'], 1))),
+  'ed:4': { t: 'num', fields: [{ l: 'א. שטח:', a: 60, u: 'סמ"ר' }, { l: 'היקף:', a: 34, u: 'ס"מ' }, { l: 'ב. נפח:', a: 120, u: 'סמ"ק' }] },
+  'ed:5': multi(L('הזווית השלישית:', n(65, '°')), L('איזה משולש?', ch(['חד-זווית', 'ישר-זווית', 'קהה-זווית'], 0))),
+  'ed:6': n(38, 'מקומות'),
+  'ee:1': multi(L('א.', f([3, 4], { whole: false, reduced: true })), L('ב.', f([11, 12], { whole: false })), L('ג.', f([1, 2], { whole: false }))),
+  'ee:2': multi(L('א. מהקטן לגדול:', { t: 'order', items: ['0.6', '0.06', '0.59'] }), L('ב.', n(16.25)), L('ג.', n(5.65))),
+  'ee:3': n(27),
+  'ee:4': n(20, 'מעלות'),
+  'ee:5': { t: 'num', fields: [{ l: 'הזווית הנגדית:', a: 70, u: '°' }, { l: 'כל אחת משתי האחרות:', a: 110, u: '°' }] },
+  'ee:6': { t: 'num', fields: [{ l: 'א.', a: 63, u: 'סמ"ר' }, { l: 'ב.', a: 66, u: 'סמ"ר' }] },
+  'ef:1': multi(L('א.', f([3, 4], { whole: false })), L('ב.', f([2, 3], { whole: false })), L('ג.', n(35))),
+  'ef:2': { t: 'num', fields: [{ l: R`א. $3.6\times0.5=$`, a: 1.8 }, { l: R`ב. $9.6\div0.3=$`, a: 32 }, { l: R`ג. $0.48\times1000=$`, a: 480 }] },
+  'ef:3': n(234, 'ש"ח'),
+  'ef:4': { t: 'num', fields: [{ l: 'א. האח הראשון:', a: 32, u: 'ש"ח' }, { l: 'האח השני:', a: 40, u: 'ש"ח' }, { l: 'ב.', a: 3, u: 'ק"מ' }] },
+  'ef:5': { t: 'num', fields: [{ l: 'היקף:', a: 31.4, u: 'ס"מ' }, { l: 'שטח:', a: 78.5, u: 'סמ"ר' }] },
+  'ef:6': f([1, 2], { whole: false }),
+};
+
+Object.entries(APP.lessons).forEach(([k, Ls]) => Ls.sections.forEach(s => {
+  const key = `${k}.${s.id}`;
+  if (TRY[key] && !s.play) s.play = TRY[key];
+  if (SHOWPIC[key]) s.tryPicShow = true;
+  (s.quiz || []).forEach((q, i) => { const p = Q[`${key}#${i}`]; if (p && !q.play) { q.play = p; q.hidePic = true; } });
+}));
+EXAMS.forEach(e => e.qs.forEach(q => { const p = EXP[`${e.id}:${q.n}`]; if (p && !q.play) q.play = p; }));
 })();
 
 </script>
