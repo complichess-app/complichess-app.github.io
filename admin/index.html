@@ -91,9 +91,10 @@ const wa=p=>{let x=String(p||'').replace(/\D/g,'');if(x.startsWith('0'))x='972'+
 function toast(t,ms=2600){const e=document.getElementById('toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,ms)}
 const copy=async t=>{try{await navigator.clipboard.writeText(t);toast('הועתק');return true}catch{toast('לא הצלחתי להעתיק: '+t,6000);return false}};
 
-const TABS=[['home','בית'],['apps','אפליקציות'],['travel','נסיעות'],['penina','פנינה'],['pay','תשלומים ושוברים'],['cx','קומפליצס'],['poker','פוקר'],['tf','חוות חשיבה'],['users','משתמשים'],['pk','פלטפורמיקה'],['links','קישורים']];
+const TABS=[['home','בית'],['apps','אפליקציות'],['travel','נסיעות'],['penina','פנינה'],['pay','תשלומים ושוברים'],['cx','קומפליצס'],['poker','פוקר'],['tf','חוות חשיבה'],['ll','LearnLume'],['users','משתמשים'],['pk','פלטפורמיקה'],['links','קישורים']];
 let VIEW=TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):'home';
 let CG=null,CGT='ads',CGQ='';
+let LL=null,LLF='open';
 let APPST=null,EMAIL='',DATA=null,TRQ=[],TRF='open',REP=null,PNR=null,PNERR='',PNS=null,BILL=null,SRV=null,PAY=null,LIVE=[];
 let TAB='all',Q='',SORT={k:'created_at',dir:-1};
 const PLAT={pn:'פנינה',cx:'קומפליצס',pk:'פלטפורמיקה',lr:'LearnLume',cr:'קריפטו',other:'אחר'};
@@ -168,7 +169,7 @@ async function load(){
   if(error){if(/not allowed|42501|permission/i.test(error.message+error.code))denied(session.user.email);else{app.innerHTML=`<div class="box"><h1>שגיאה</h1><p class="err">${esc(error.message)}</p><button id="r">נסו שוב</button></div>`;document.getElementById('r').onclick=load}return}
   if(!data||!data.totals){app.innerHTML=`<div class="box"><h1>אין נתונים</h1><p class="mute">השרת לא החזיר נתונים. נסו לרענן.</p><button id="r">רענון</button></div>`;document.getElementById('r').onclick=load;return}
   DATA=data;EMAIL=session.user.email;
-  await Promise.all([loadApps(),loadTravel(),loadReports(),loadPenina(),loadPay(),loadSrv(),loadCg(),loadPoker()]);
+  await Promise.all([loadApps(),loadTravel(),loadReports(),loadPenina(),loadPay(),loadSrv(),loadCg(),loadPoker(),loadLl()]);
   loadBill();
   draw();listen();
 }
@@ -234,6 +235,7 @@ function homeHTML(){
   if(c.pn)todo.push([c.pn,'בקשות לדוח של פנינה מחכות לאישור','penina']);
   if(c.tr)todo.push([c.tr,'הזמנות נסיעה מחכות לאישור','travel']);
   if(c.pk)todo.push([c.pk,'דיווחים פתוחים בפלטפורמיקה','pk']);
+  if(LL&&!LL.err&&LL.open)todo.push([LL.open,'הערות חדשות מ־LearnLume (מתמטיקה בכיף)','ll']);
   if(CG&&CG.missing)todo.push(['!','הקלאנים והפרסומות של קומפליצס עוד לא הותקנו ב־Supabase','cx']);else if(cgOpen())todo.push([cgOpen(),'דיווחים על הודעות בצ׳אט של קלאנים בקומפליצס','cx']);
   const lk=APPST&&!APPST.err?APPN.filter(([id])=>APPST[id]&&APPST[id].locked):[];if(lk.length)todo.push(['🔧',lk.map(x=>x[1]).join(', ')+(lk.length>1?' נעולות':' נעולה')+' לשיפוצים','apps']);
   const sn=APPST&&!APPST.err?APPN.filter(([id])=>APPST[id]&&APPST[id].soon):[];if(sn.length)todo.push(['⏳',sn.map(x=>x[1]).join(', ')+' מוצג'+(sn.length>1?'ות':'ת')+' כ"בקרוב"','apps']);
@@ -560,10 +562,21 @@ function tfHTML(){
   ${!TFO.key?`<div class="rowx"><span class="pill w">חסר מפתח</span><span class="grow">בלי המפתח המשחקים של כל ערב לא נפתחים. מריצים את קובץ המפתח ששלחתי בצ׳אט.</span></div>`:''}
   ${!TFO.cron?`<div class="rowx"><span class="pill w">pg_cron כבוי</span><span class="grow">Database → Extensions → pg_cron ו־pg_net, ואז מריצים שוב את הקובץ.</span></div>`:''}
   </div></section>`}
+// ---------- LearnLume: comments from every page of /learnlume/ ----------
+async function loadLl(){try{const r=await sb.rpc('ll_admin_comments',{p_status:LLF});LL=r.error?{err:r.error.message}:r.data}catch(e){LL={err:String(e)}}}
+const LL_GRADE={a:'כיתה א׳',b:'כיתה ב׳',c:'כיתה ג׳',d:'כיתה ד׳',e:'כיתה ה׳',f:'כיתה ו׳'};
+function llHTML(){
+  if(!LL)return`<section class="panel"><p class="mute">טוען…</p></section>`;
+  if(LL.err)return`<section class="panel"><h2>LearnLume <span class="pill n">לא מותקן</span></h2><p>כדי שההערות מהאתר יגיעו לכאן: ב־<a href="https://supabase.com/dashboard/project/${REF}/sql/new" target="_blank" rel="noopener">עורך ה־SQL</a> מריצים פעם אחת את <b dir="ltr">supabase/learnlume.sql</b>.</p><p class="mute small">${esc(LL.err)}</p></section>`;
+  const rows=LL.rows||[];
+  return`<section><div class="panel nums"><div><b>${n(LL.open)}</b><small>הערות פתוחות</small></div><div><b>${n(LL.all)}</b><small>הערות בסך הכול</small></div></div></section>
+  <section><h2>הערות מהאתר <span class="pill ${LL.open?'n':'y'}">${n(LL.open)} פתוחות</span><span class="sp"></span><a class="btn ghost small" href="/learnlume/" target="_blank" rel="noopener">לאתר</a><span class="tabs">${[['open','פתוחות'],['done','טופלו'],['all','הכל']].map(([k,l])=>`<button data-a="llf" data-k="${k}" aria-selected="${LLF===k}">${l}</button>`).join('')}</span></h2>
+  <div class="panel rows">${rows.map(r=>`<div class="rowx"><small>${d(r.created_at)}</small>${r.grade?`<span class="pill y">${esc(LL_GRADE[r.grade]||r.grade)}</span>`:''}<span class="grow"><b>${esc(r.message)}</b><br><small class="mute">${r.name?esc(r.name)+' · ':''}<a href="/learnlume/#${esc(r.page)}" target="_blank" rel="noopener">${esc(r.page_title||r.page||'דף הבית')}</a></small></span>${r.status==='open'?`<button class="ghost" data-a="lldone" data-id="${r.id}" data-v="1">טופל</button>`:`<button class="ghost" data-a="lldone" data-id="${r.id}" data-v="0">פתיחה מחדש</button>`}</div>`).join('')||'<p class="mute">אין הערות כאן. 🙂</p>'}</div></section>`;
+}
 function draw(){
   if(TFO===null&&(VIEW==='tf'||VIEW==='home')){TFO=undefined;loadTf()}
-  const c=counts(),badge={penina:c.pn,travel:c.tr,pk:c.pk,cx:cgOpen(),poker:(PQ||[]).filter(r=>r.host_kind==='waiting'||r.requests).length,tf:TFO&&!TFO.err?(TFO.reports_open||0)+(TFO.complaints_open||0)+((TFO.alerts||[]).filter(a=>!a.seen).length):0};
-  const body={home:homeHTML,apps:appsHTML,travel:travelHTML,penina:peninaHTML,pay:payHTML,cx:cxHTML,users:usersHTML,pk:pkHTML,links:linksHTML,poker:pokerHTML,tf:tfHTML}[VIEW]();
+  const c=counts(),badge={penina:c.pn,travel:c.tr,pk:c.pk,cx:cgOpen(),poker:(PQ||[]).filter(r=>r.host_kind==='waiting'||r.requests).length,ll:LL&&!LL.err?LL.open:0,tf:TFO&&!TFO.err?(TFO.reports_open||0)+(TFO.complaints_open||0)+((TFO.alerts||[]).filter(a=>!a.seen).length):0};
+  const body={home:homeHTML,apps:appsHTML,travel:travelHTML,penina:peninaHTML,pay:payHTML,cx:cxHTML,users:usersHTML,pk:pkHTML,links:linksHTML,poker:pokerHTML,tf:tfHTML,ll:llHTML}[VIEW]();
   const title=(TABS.find(t=>t[0]===VIEW)||[])[1];
   const y=scrollY;
   app.innerHTML=`<div class="frame"><nav class="rail" aria-label="ניווט"><div class="logo">Barusik</div>
@@ -578,6 +591,8 @@ const after=async(fn,ok)=>{const r=await fn();if(r&&r.error){toast('שגיאה: 
 const ACT={
   view:el=>{VIEW=el.dataset.v;history.replaceState(null,'','#'+VIEW);scrollTo(0,0);draw()},
   refresh:()=>load(),
+  llf:async el=>{LLF=el.dataset.k;await loadLl();draw()},
+  lldone:async el=>{el.disabled=true;if(await after(()=>sb.rpc('ll_admin_comment_set',{p_id:Number(el.dataset.id),p_done:el.dataset.v==='1'}),el.dataset.v==='1'?'סומן כטופל':'נפתח מחדש')){await loadLl();draw()}else el.disabled=false},
   out:async()=>{await sb.auth.signOut();LIVE.forEach(c=>sb.removeChannel(c));LIVE=[];login()},
   server:()=>{const w=window.open('/admin/server/?go=1','bt-server');w&&w.focus()},
   trf:el=>{TRF=el.dataset.k;draw()},
