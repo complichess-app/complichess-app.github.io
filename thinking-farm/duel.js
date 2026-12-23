@@ -432,6 +432,11 @@
     try { await navigator.clipboard.writeText(text); TF.toast('התוצאה הועתקה'); } catch { TF.toast(text); }
   }
 
+  /* ---------------------------------------------------------------- is it there yet?
+     Until supabase/thinking_farm_duel.sql has run, the database says it doesn't know the function and every way in stays hidden.
+     (Someone who isn't signed in yet gets "permission denied" instead, and that means it is there.) */
+  TF.rpc('tf_duel_record').then(() => true, (e) => !!e.pg && e.pg !== 'PGRST202').then((there) => document.body.classList.toggle('has-duel', there));
+
   /* ---------------------------------------------------------------- start from a link or a duel in progress */
   const q = new URLSearchParams(location.search), code = (q.get('duel') || '').trim();
   if (code) {

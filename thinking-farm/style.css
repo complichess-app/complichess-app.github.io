@@ -264,11 +264,13 @@ body.play .qnum { background: rgba(7, 4, 26, .4); }
 @media (max-width: 420px) { .top .chip:not(.icon) { padding: 0 10px; font-size: 13px; } }
 
 /* ---------------------------------------------------------------- the duel (duel.js) */
+/* the duel and the header that makes room for it appear by themselves once the database has it (duel.js) */
+body:not(.has-duel) .duel-only { display: none !important; }
 .chip .ic { display: none; }
 #duelTop { background: linear-gradient(135deg, rgba(123, 92, 255, .45), rgba(255, 79, 216, .35)); border-color: rgba(255, 79, 216, .45); }
 body.duel #archTop, body.duel #duelTop { display: none; }
-@media (max-width: 520px) { #archTop { width: 38px; padding: 0; } #archTop .ic { display: inline; } #archTop .tx { display: none; } }
-@media (max-width: 360px) { .brand small { display: none; } }
+@media (max-width: 520px) { .has-duel #archTop { width: 38px; padding: 0; } .has-duel #archTop .ic { display: inline; } .has-duel #archTop .tx { display: none; } }
+@media (max-width: 360px) { .has-duel .brand small { display: none; } }
 .duel-cta { border-color: rgba(255, 79, 216, .35); background: linear-gradient(160deg, rgba(123, 92, 255, .22), rgba(16, 10, 44, .7)); }
 .dstage { min-height: 30vh; justify-content: flex-end; gap: 6px; }
 .dstage .solvedword { font-size: 34px; }
@@ -342,11 +344,11 @@ body.duel #archTop, body.duel #duelTop { display: none; }
 .drounds li b.win { color: var(--ok); } .drounds li b.lose { color: var(--bad); }
 body.duel.play .dstage { flex: 1 1 auto; justify-content: center; min-height: 0; }
 @media (max-height: 620px) { .arena { height: 84px; } .fighter { width: 50px; height: 50px; } .fighter span { font-size: 30px; } .fighter.opp { margin-left: -52px; } }
-.top .chip { flex: none; white-space: nowrap; }
+.has-duel .top .chip { flex: none; white-space: nowrap; }
 @media (max-width: 440px) {
-  .top { gap: 6px; padding-inline: 10px; }
-  .brand { gap: 8px; } .brand b { font-size: 19px; } .brand svg { width: 30px; height: 30px; }
-  .top .chip.icon, #archTop { width: 34px; min-height: 34px; }
+  .has-duel .top { gap: 6px; padding-inline: 10px; }
+  .has-duel .brand { gap: 8px; } .has-duel .brand b { font-size: 19px; } .has-duel .brand svg { width: 30px; height: 30px; }
+  .has-duel .top .chip.icon, .has-duel #archTop { width: 34px; min-height: 34px; }
   #duelTop { min-height: 34px; padding: 0 10px; font-size: 13.5px; }
-  #sndBtn { display: none; }   /* music and sounds stay in the settings */
+  .has-duel #sndBtn { display: none; }   /* music and sounds stay in the settings */
 }

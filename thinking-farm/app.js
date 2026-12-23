@@ -82,7 +82,7 @@
   };
   async function rpc(fn, args = {}) {
     const r = await sb.rpc(fn, args);
-    if (r.error) { console.warn(fn, r.error); throw Object.assign(new Error(r.error.message), { code: 'net' }); }
+    if (r.error) { console.warn(fn, r.error); throw Object.assign(new Error(r.error.message), { code: 'net', pg: r.error.code }); }
     if (r.data && r.data.error) throw Object.assign(new Error(r.data.error), { code: r.data.error, data: r.data });
     return r.data;
   }
@@ -473,7 +473,7 @@
   function drawNotReady() {
     document.getElementById('dock')?.remove();
     app.innerHTML = `<section class="stage"><div class="heat" style="color:var(--cy)">⌛</div></section>
-      <section class="card"><h2>המשחק של היום בדרך</h2><p class="cat">הפורטל עוד נטען. בדרך כלל זה לוקח כמה דקות אחרי חצות. נבדוק שוב לבד.</p><div class="row"><button class="btn" type="button" id="duelBtn">⚔️ בינתיים, דו קרב</button></div></section>`;
+      <section class="card"><h2>המשחק של היום בדרך</h2><p class="cat">הפורטל עוד נטען. בדרך כלל זה לוקח כמה דקות אחרי חצות. נבדוק שוב לבד.</p><div class="row duel-only"><button class="btn" type="button" id="duelBtn">⚔️ בינתיים, דו קרב</button></div></section>`;
     $('#duelBtn')?.addEventListener('click', () => window.TFDuel && window.TFDuel.open());
     setTimeout(boot, 60000);
   }
@@ -509,7 +509,7 @@
         <div class="grid10">${S.questions.map((q, i) => `<button type="button" class="cell ${isList(q) ? ((q.best || 0) > 0 ? 'solved' : 'gave') : q.status}" data-q="${i}"><b>${isList(q) ? `<bdi dir="ltr" style="color:${color(q.best || null)}">${q.best ? '+' + q.best : '0'}</bdi>` : esc(q.word || '?')}</b><small>${isList(q) ? esc(shortPrompt(q.prompt)) : q.status === 'solved' ? guessesText(grid[i]?.guesses) : 'ויתרת'}</small></button>`).join('')}</div>
         <div class="row"><button class="btn main" type="button" id="shareBtn">שיתוף התוצאה</button><button class="btn" type="button" id="archBtn">משחקים קודמים</button><span id="stats" class="cat"></span></div>
       </section>
-      <section class="card duel-cta"><h2>⚔️ דו קרב</h2><p class="cat">שאלות מימים קודמים, ראש בראש: תשובה נדירה יותר דוחפת את היריב מחוץ לזירה. מול חבר, מול מישהו אונליין או מול הדחליל.</p><div class="row"><button class="btn main" type="button" id="duelBtn">לזירה</button></div></section>
+      <section class="card duel-cta duel-only"><h2>⚔️ דו קרב</h2><p class="cat">שאלות מימים קודמים, ראש בראש: תשובה נדירה יותר דוחפת את היריב מחוץ לזירה. מול חבר, מול מישהו אונליין או מול הדחליל.</p><div class="row"><button class="btn main" type="button" id="duelBtn">לזירה</button></div></section>
       <section class="card"><h2>המשחק הבא בעוד</h2><div class="count" id="count">--:--:--</div><p class="cat">בחצות שעון ישראל נפתח משחק חדש, עם עשר שאלות חשיבה חדשות ופורטל חדש.</p></section>
       <p class="foot-note">התוצאות נשמרות בחשבון. בקרוב הן יעזרו גם בחווה.</p>`;
     app.querySelectorAll('.cell').forEach((b) => b.addEventListener('click', () => review(+b.dataset.q)));
@@ -771,7 +771,7 @@
       <li><b>תשובה נדירה שווה הרבה יותר:</b> תשובה שכולם אומרים נותנת מעט נקודות, ותשובה חכמה או מפתיעה קופצת עד 99 נקודות!</li>
       <li>שגיאת כתיב קטנה, ו/י, גרשיים או מילה שלא הספקתם לסיים — נסלחים אוטומטית.</li>
       <li>משחקים פעם אחת ביום (ואפשר תמיד לתרגל ב<b>ימים קודמים</b>). בחצות שעון ישראל נפתח משחק חדש ופורטל חדש.</li>
-      <li><b>⚔️ דו קרב:</b> ראש בראש מול חבר, מול מישהו אונליין או מול הדחליל, על שאלות מימים קודמים. החגורה של התשובה (מלבנה עד שחורה) היא כוח הדחיפה, ומי שנדחף מחוץ לזירה מפסיד.</li></ol></div>
+      <li class="duel-only"><b>⚔️ דו קרב:</b> ראש בראש מול חבר, מול מישהו אונליין או מול הדחליל, על שאלות מימים קודמים. החגורה של התשובה (מלבנה עד שחורה) היא כוח הדחיפה, ומי שנדחף מחוץ לזירה מפסיד.</li></ol></div>
       <p>סולם הנדירות (לכל רמה אנימציה קוסמית משלה):</p>
       <div class="scale"><span><b>93–100</b> אגדי ⚫ — כמעט אף אחד לא חשב על זה</span><span><b style="color:#c07a45">75–92</b> מיתולוגי 🟤 — נדיר מאוד ומקורי</span><span><b style="color:#3d7bff">60–74</b> נדיר 🔵 — חשיבה חכמה</span><span><b style="color:#f39a3d">35–59</b> לא שגרתי 🟠 — יפה מאוד</span><span><b style="color:#5fd068">15–34</b> מוכר 🟢 — תשובה טובה</span><span><b>1–14</b> נפוץ ⚪ — מה שעולה לכולם ראשון</span></div>
       <div class="foot"><button class="btn main" value="ok">יאללה, משחקים</button></div>`);
