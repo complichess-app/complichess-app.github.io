@@ -149,6 +149,15 @@
     give() { const t = ctx.currentTime; tone(440, t, 0.1, 1.1, 'triangle', sfxBus, 110); noise(t, 1, 3000, 200, 0.05); },
     hint() { const t = ctx.currentTime; [81, 86, 88].forEach((n, i) => bell(midi(n), t + i * 0.09, 0.08, sfxBus, 1)); },
     nav() { tone(660, ctx.currentTime, 0.03, 0.05, 'sine'); },
+    push(n = 1) {                          // the duel: a shove, heavier for a bigger push
+      const t = ctx.currentTime, k = Math.min(7, Math.abs(n));
+      noise(t, 0.22 + k * 0.05, 700, 90, 0.07 + k * 0.02); tone(120 - k * 7, t, 0.16 + k * 0.03, 0.35 + k * 0.04, 'sine', sfxBus, 45);
+      if (k >= 5) tone(70, t + 0.06, 0.12, 0.6, 'triangle', sfxBus, 35);
+    },
+    ko() {
+      const t = ctx.currentTime; noise(t, 1.1, 200, 60, 0.2); tone(90, t, 0.3, 1, 'sine', sfxBus, 30);
+      [74, 78, 81, 86].forEach((n, i) => bell(midi(n), t + 0.35 + i * 0.09, 0.12, sfxBus, 1.6));
+    },
     finale(n = 0) {
       const t = ctx.currentTime, prog = [[62, 66, 69], [59, 62, 67], [64, 67, 71], [62, 66, 69, 74]];
       prog.forEach((c, i) => c.forEach((m) => { bell(midi(m + 12), t + i * 0.42, 0.11, sfxBus, 1.6); tone(midi(m), t + i * 0.42, 0.04, 0.6, 'sawtooth'); }));
