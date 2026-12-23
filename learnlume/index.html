@@ -2890,6 +2890,29 @@ G.l = [
 
 </script>
 <script>
+/* ---- x_video.js ---- */
+/* ===== The lesson video: a card at the top of every lesson, the player itself is loaded only when it is opened ===== */
+(() => {
+const VER = '1', SITE = /^https?:$/.test(location.protocol);
+let ready;
+const load = () => ready || (ready = new Promise((ok, no) => { window.LLV_BASE = 'v/'; window.LLV_VER = VER; const s = document.createElement('script'); s.src = 'v/engine.js?v=' + VER; s.onload = ok; s.onerror = () => { ready = null; s.remove(); no(); }; document.head.appendChild(s); }));
+const css = document.createElement('style');
+css.textContent = '.vidcard{display:flex;align-items:center;gap:14px;width:100%;text-align:start;border:0;border-radius:24px;padding:14px 18px;margin:14px 0;cursor:pointer;color:#fff;font-family:inherit;text-decoration:none;background:linear-gradient(120deg,#5B3FD6,#7A3E9D);box-shadow:0 6px 18px rgba(80,40,140,.25);transition:transform .15s}.vidcard:hover{transform:translateY(-2px)}.vidcard .pl{width:56px;height:56px;border-radius:50%;background:#fff;color:#5B3FD6;display:grid;place-items:center;font-size:24px;flex:none}.vidcard .pl.big{font-size:34px;background:rgba(255,255,255,.2)}.vidcard .tx{flex:1}.vidcard b{display:block;font-size:1.15rem}.vidcard small{font-size:.92rem}@media print{.vidcard{display:none}}';
+document.head.appendChild(css);
+function card() {
+  const id = (location.hash.slice(1).match(/^l-(.+)$/) || [])[1], pg = document.querySelector('#main .page.lesson'); if (!id || !pg || !APP.lessons[id] || pg.querySelector('.vidcard')) return;
+  const A = AREAS[id[0]] || {}, c = document.createElement(SITE ? 'button' : 'a'), seen = getP('vid:' + id, false); c.className = 'vidcard';
+  if (SITE) c.type = 'button'; else { c.href = 'https://barusik.com/learnlume/#l-' + id; c.target = '_blank'; c.rel = 'noopener'; }
+  c.innerHTML = `<span class="pl" aria-hidden="true">▶</span><span class="tx"><b>${seen ? 'לצפות שוב בסרטון' : 'סרטון הסבר'}</b><small>${A.mname || ''} מסבירים, ואתם עונים בלחיצה</small></span><span class="pl big" aria-hidden="true">${A.mascot || '🎬'}</span>`.replace(' מסבירים', ' והחברים מסבירים');
+  if (SITE) c.onclick = async () => { const t = c.querySelector('small'), was = t.textContent; t.textContent = 'טוענים…'; try { await load(); LLV.open(id); t.textContent = was; } catch (e) { t.textContent = 'הסרטון לא נטען. בדקו את החיבור לאינטרנט ונסו שוב.'; } };
+  const bar = pg.querySelector('.lesson-bar'); bar ? bar.before(c) : pg.prepend(c);
+}
+{ const _route = route; route = function () { if (window.LLV && LLV.cur) LLV.cur.close(); _route(); card(); }; }
+window.addEventListener('load', card);
+})();
+
+</script>
+<script>
 /* ---- z_comments.js ---- */
 /* ===== Notes on every page =====
    "📝 הפתק שלי": a private note per page, saved in the player's profile (works offline, travels with the personal code).
