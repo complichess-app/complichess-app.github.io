@@ -1,6 +1,6 @@
-1.0
-https://barusik.com/free-bibi-game/1.0/game.
-414854810
-ccfe536d6c47a1f852c77d9b138547020c8cba9c7782d6eb4c463147f89a969a
+1.0.1
+https://barusik.com/free-bibi-game/1.0.1/game.
+416692020
+d7663341c3254bdef0a43219feaa01e8f5f361a242e05a33f5fbaced06384043
 45000000
-581580792
+581582104
