@@ -224,6 +224,11 @@ textarea{min-height:84px;resize:vertical}
 .pstep.done .plink{background:#E8EEF6;color:var(--navy);box-shadow:none}
 .tick{flex-direction:row;align-items:center;gap:8px;font-size:14.5px;color:var(--ink);min-height:44px;cursor:pointer}
 .tick input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--ok)}
+.pplus{background:#E8EEF6;color:var(--navy);font-size:20px}
+.pextra{display:flex;flex-wrap:wrap;gap:8px}
+.pextra a{display:flex;flex-direction:column;gap:2px;min-height:48px;justify-content:center;border:1px solid var(--line);border-radius:12px;padding:9px 14px;text-decoration:none;background:#F8FAFE}
+.pextra a:hover{border-color:var(--pri)}.pextra b{font-size:14.5px;color:var(--navy)}.pextra span{font-size:12.5px;color:var(--mute)}
+.sent p{margin:0;font-size:15.5px;line-height:1.55}.self-foot{padding:0 20px 18px;margin:0}
 .pmore{display:flex;flex-wrap:wrap;gap:8px}.pmore .chip{min-height:44px;padding:8px 15px}
 .pgap:empty{display:none}
 .plast{background:var(--ok-bg);border-radius:12px;padding:13px 15px;font-size:14.5px;line-height:1.55;color:#065F46}
@@ -500,7 +505,7 @@ footer a:hover{text-decoration:underline}
   </svg>
   <div class="hero-in">
     <h1>בונים חופשה, משלמים וטסים. <em>בלי לחכות לאף אחד.</em></h1>
-    <p class="lead">בוחרים יעד ותאריכים, מזמינים טיסה ומלון ומשלמים לבד, גם בשתיים בלילה. ואם רוצים לשאול משהו, בר בוואטסאפ.</p>
+    <p class="lead">טיסה, מלון, רכב, טיולים וכרטיסים. בוחרים ומשלמים לבד, גם בשתיים בלילה. ואם רוצים לשאול משהו, בר בוואטסאפ.</p>
     <div class="hero-actions">
       <button type="button" class="hbtn gold" id="hero-diy">לבנות חופשה עכשיו</button>
       <a class="hbtn ghost" href="#matcher">לא יודעים לאן? נעזור לבחור</a>
@@ -582,16 +587,17 @@ footer a:hover{text-decoration:underline}
         <ul>
           <li><span>✓</span><span>מצאתם מלון באתר אחר ורוצים שיבדוק אם יש מחיר סוכן נמוך יותר.</span></li>
           <li><span>✓</span><span>משפחה גדולה, חדרים מחוברים או יותר מ־9 נוסעים.</span></li>
-          <li><span>✓</span><span>כרטיסים למשחק או להופעה, טיול מאורגן או רכב.</span></li>
+          <li><span>✓</span><span>טיול מאורגן עם מדריך בעברית.</span></li>
           <li><span>✓</span><span>סתם רוצים דעה על המלון או על האזור לפני שמשלמים.</span></li>
         </ul>
       </div>
       <div class="cmp-col">
         <h3>מה סוגרים לבד</h3>
         <ul>
-          <li><span>✓</span><span>טיסה הלוך ושוב, עד 9 נוסעים.</span></li>
+          <li><span>✓</span><span>טיסה הלוך ושוב או כיוון אחד, עד 9 נוסעים.</span></li>
           <li><span>✓</span><span>מלון בכל עיר, עד 4 חדרים, גם עם ילדים.</span></li>
           <li><span>✓</span><span>חופשה בכמה ערים, עם מלון לכל עיר.</span></li>
+          <li><span>✓</span><span>רכב, טיולים, אטרקציות וכרטיסים למשחקים ולהופעות.</span></li>
           <li><span>✓</span><span>הכול 24 שעות ביממה, גם בשבת וחג.</span></li>
         </ul>
       </div>
@@ -618,15 +624,15 @@ footer a:hover{text-decoration:underline}
     <div class="faq">
       <details open>
         <summary>אפשר להזמין חופשה בלי לדבר עם בר בכלל?</summary>
-        <p>כן. בלשונית "חופשה לבד" ממלאים יעד, תאריכים ומי נוסע, ומזמינים טיסה ומלון ישירות באתרי ההזמנות. לא צריך להירשם אצלנו ולא להשאיר טלפון. רכב, טיולים מאורגנים וכרטיסים עדיין עוברים דרך בר.</p>
+        <p>כן, הכול. חופשה שלמה, או רק טיסה, מלון, רכב, טיול או כרטיסים. בוחרים כאן, ומשלמים ישירות באתר שמוכר. לא צריך להירשם אצלנו ולא להשאיר טלפון.</p>
       </details>
       <details>
-        <summary>למה יש שני תשלומים, אחד לטיסה ואחד למלון?</summary>
-        <p>כי אלה שתי הזמנות אצל שני ספקים, ולא חבילה אחת. לכל אחת תנאי ביטול משלה, וביטול של הטיסה לא מבטל את המלון. לכן כדאי לבדוק את שתיהן לפני שמשלמים, ולבחור מלון עם ביטול חינם אם אתם לא בטוחים.</p>
+        <summary>למה יש כמה תשלומים ולא אחד?</summary>
+        <p>כי כל דבר נקנה אצל ספק אחר, ואין כאן חבילה אחת. לכל הזמנה תנאי ביטול משלה, וביטול של הטיסה לא מבטל את המלון. לכן כדאי לבדוק את כולן לפני שמשלמים, ולבחור מלון עם ביטול חינם אם אתם לא בטוחים.</p>
       </details>
       <details>
         <summary>הזמנתי לבד ויש בעיה. למי פונים?</summary>
-        <p>לשינוי או ביטול פונים קודם למי שמכר: בטיסה ל־Kiwi.com, ובמלון דרך "ניהול הזמנה" באתר המלונות. אם נתקעתם עם המלון, כתבו לבר והוא ינסה לעזור.</p>
+        <p>לשינוי או ביטול פונים למי שמכר, לפי המייל עם האישור: Kiwi.com בטיסה, DiscoverCars ברכב, Viator או TourRadar בטיול, ובכרטיסים המוכר שבחרתם. במלון יש "ניהול הזמנה" באתר המלונות. אם נתקעתם עם המלון, כתבו לבר והוא ינסה לעזור.</p>
       </details>
       <details>
         <summary>בר מרוויח מההזמנה שלי?</summary>
@@ -638,7 +644,7 @@ footer a:hover{text-decoration:underline}
       </details>
       <details>
         <summary>למי משלמים? האם פרטי האשראי עוברים דרך האתר?</summary>
-        <p>לא. האתר הזה לא סולק אשראי ולא שומר פרטי תשלום. כשמזמינים לבד משלמים באתר שבו מזמינים: Kiwi.com לטיסה, ואתר המלונות של Bar Lvovski Travel (שמופעל על ידי BeAgent) למלון. אם ביקשתם הצעה מבר, משלמים ישירות לספק אחרי שאישרתם אותה.</p>
+        <p>לא. האתר הזה לא סולק אשראי ולא שומר פרטי תשלום. כשמזמינים לבד משלמים באתר שבו מזמינים: Kiwi.com לטיסה, אתר המלונות של Bar Lvovski Travel (שמופעל על ידי BeAgent) למלון, DiscoverCars לרכב, Viator או TourRadar לטיול, ולכרטיסים המוכר שבחרתם ב־SeatPick. אם ביקשתם הצעה מבר, משלמים ישירות לספק אחרי שאישרתם אותה.</p>
       </details>
       <details>
         <summary>איך עובד "שובר מחירים"?</summary>
@@ -869,14 +875,13 @@ const ICONS={
   tickets:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"/></svg>'
 };
 const TABS=[
-  {k:'diy',l:'חופשה לבד',cls:'tab-beat'},
-  {k:'beat',l:'שובר מחירים'},
+  {k:'diy',l:'חופשה שלמה',cls:'tab-beat'},
   {k:'hotels',l:'מלונות'},
   {k:'flights',l:'טיסות'},
-  {k:'packages',l:'חבילות נופש'},
   {k:'cars',l:'השכרת רכב'},
-  {k:'tours',l:'טיולים מאורגנים'},
-  {k:'tickets',l:'כרטיסים'}
+  {k:'tours',l:'טיולים ואטרקציות'},
+  {k:'tickets',l:'כרטיסים'},
+  {k:'beat',l:'שובר מחירים'}
 ];
 const KINDNAME={beat:'שובר מחירים (מלונות)',flights:'טיסות',hotels:'מלונות',cars:'השכרת רכב',packages:'חבילות נופש',tours:'טיולים מאורגנים',tickets:'כרטיסים'};
 let TAB=(location.hash.slice(1)&&TABS.some(t=>t.k===location.hash.slice(1)))?location.hash.slice(1):'diy';
@@ -892,8 +897,8 @@ const STATE={
 };
 
 function goTab(k,scroll){
-  TAB=k;history.replaceState(null,'','#'+TAB);tabs();panel();
-  if(k==='diy')renderPlan();else if(k==='beat'||$('#out .plan'))$('#out').innerHTML='';
+  WITHBAR=false;TAB=k;history.replaceState(null,'','#'+TAB);tabs();panel();
+  if(k==='diy')renderPlan();else if(k==='beat'||$('#out .plan')||$('#out').firstChild)$('#out').innerHTML='';
   if(scroll)$('#search-box').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
 }
 function tabs(){
@@ -920,6 +925,7 @@ function panel(){
   SHOWN_MODE=ONLINE;
   if(TAB==='diy'){diyForm();return}
   if(TAB==='beat'){beatForm();return}
+  if(!WITHBAR){selfForm();return}
   if(ONLINE===null){$('#panel').innerHTML='<div class="status" role="status"><div class="spin" aria-hidden="true"></div>בודק חיבור למערכת הסוכנים…</div>';return}
   if(ONLINE===false){requestForm();aloneBar();return}
   ({flights:flightsForm,hotels:hotelsForm,cars:carsForm,packages:packagesForm,tours:toursForm,tickets:ticketsForm})[TAB]();
@@ -932,10 +938,9 @@ function panel(){
 
 // flights, hotels and packages can be bought without Bar, so say it there too
 function aloneBar(){
-  if(!['flights','hotels','packages'].includes(TAB))return;
   const b=document.createElement('p');b.className='alone';
   b.innerHTML='רוצים לסגור לבד, עכשיו, בלי לחכות לתשובה? <button type="button" class="lnk">להזמין ולשלם לבד</button>';
-  b.querySelector('button').onclick=()=>goTab('diy',true);
+  b.querySelector('button').onclick=()=>goTab(TAB);
   $('#panel').prepend(b);
 }
 const waA=t=>`<a href="https://wa.me/${WA}" target="_blank" rel="noopener" dir="ltr">${t||WAT}</a>`;
@@ -1031,8 +1036,8 @@ function beatForm(){
 // Flights: BeAgent sells flights to agents only, so they go to Kiwi.com, prefilled.
 const FID='86860';
 const HOTELS='https://www.travelor.com/he/hotels';
-// When there is an affiliate account, put its redirect here with {u} where the address goes. Empty = plain link.
-const FLIGHT_WRAP='';
+// When there is an affiliate account, put its redirect here with {u} where the address goes. Empty = plain link, no commission.
+const WRAP={flights:'',cars:'',trips:'',tours:'',tickets:''};
 // code | name | lat | lng | Google place id | radius in metres | airport, when the code is not one
 const PLACES=`LJU|לובליאנה|46.0569465|14.5057515|ChIJ0YaYlvUxZUcRIOw_ghz4AAQ|15000
 BLED|בלד (האגם)|46.3683266|14.1145798|ChIJYZkT1x2OekcRUOw_ghz4AAQ|10000|LJU
@@ -1179,18 +1184,18 @@ const destTitle=()=>DIY.place?PLACES.find(p=>p.c===DIY.place).h:DIY.to?`${airNam
 function flightUrl(){
   const grown=DIY.adults+DIY.kids.filter(a=>a>=12).length,kids=DIY.kids.filter(a=>a>=2&&a<12).length,inf=DIY.kids.filter(a=>a<2).length;
   const u='https://www.kiwi.com/deep?'+new URLSearchParams({from:DIY.from,to:DIY.to,departure:DIY.dep,return:DIY.ret,adults:grown,children:kids,infants:inf,lang:'he',currency:'ILS'});
-  return FLIGHT_WRAP?FLIGHT_WRAP.replace('{u}',encodeURIComponent(u)):u;
+  return wrap('flights',u);
 }
-function guestsParam(){
+function guestsParam(DIY){
   const rooms=Array.from({length:DIY.rooms},()=>[]);
   for(let i=0;i<DIY.adults;i++)rooms[i%DIY.rooms].push('a');
   DIY.kids.forEach((a,i)=>rooms[i%DIY.rooms].push(a));
   return rooms.map(r=>r.join(',')).join('|');
 }
-function hotelUrl(s){
+function hotelUrl(s,who=DIY){
   const p=PLACES.find(x=>x.c===s.c);
   if(!p)return`${HOTELS}?fid=${FID}`;
-  return`${HOTELS}/place/${p.id}/results?fid=${FID}&check_in=${s.in}&check_out=${s.out}&guests=${encodeURIComponent(guestsParam()).replace(/%2C/g,',')}&country=IL&currency=ILS&radius=${p.r}&latitude=${p.lat}&longitude=${p.lng}`;
+  return`${HOTELS}/place/${p.id}/results?fid=${FID}&check_in=${s.in}&check_out=${s.out}&guests=${encodeURIComponent(guestsParam(who)).replace(/%2C/g,',')}&country=IL&currency=ILS&radius=${p.r}&latitude=${p.lat}&longitude=${p.lng}`;
 }
 const whoText=()=>`${DIY.adults===1?'מבוגר אחד':DIY.adults+' מבוגרים'}${DIY.kids.length?DIY.kids.length===1?`, ילד בן ${DIY.kids[0]}`:`, ${DIY.kids.length} ילדים (גילאי ${DIY.kids.join(', ')})`:''}`;
 
@@ -1256,6 +1261,13 @@ function renderPlan(jump){
       <button type="button" class="chip" id="pshare">להעתיק קישור לחופשה הזו</button>
       <button type="button" class="chip" id="pedit">לשנות פרטים</button>
     </div>
+    <section class="pstep"><div class="pnum pplus" aria-hidden="true">+</div><div class="pbody">
+      <h3>להוסיף, אם רוצים</h3>
+      <div class="pextra"><a href="${esc(carUrl(S.to))}" target="_blank" rel="noopener"><b>רכב</b><span>DiscoverCars</span></a>
+      ${S.stays.filter((s,i,a)=>s.c&&a.findIndex(x=>x.c===s.c)===i).map(s=>`<a href="${esc(tripUrl(enName(s.c)||s.name))}" target="_blank" rel="noopener"><b>אטרקציות, ${esc(s.name)}</b><span>Viator, באנגלית</span></a>`).join('')}
+      ${S.stays.filter((s,i,a)=>SHOWCITY[s.c]&&a.findIndex(x=>x.c===s.c)===i).map(s=>`<a href="${esc(showUrl('cities/'+SHOWCITY[s.c]))}" target="_blank" rel="noopener"><b>משחקים והופעות, ${esc(s.name)}</b><span>SeatPick</span></a>`).join('')}</div>
+      <p class="psmall">אתרים חיצוניים, תשלום נפרד בכל אחד. את התאריכים ממלאים שם: ${heD(S.dep)} עד ${heD(S.ret)}.</p>
+    </div></section>
     <div class="plast" ${S.done.f&&S.stays.every((_,i)=>S.done['h'+i])?'':'hidden'}><b>הכול מוזמן. נשאר:</b> לבדוק שהדרכון בתוקף לפחות חצי שנה מהחזרה, אם צריך אישור כניסה או ויזה, ולעשות ביטוח נסיעות.</div>
     <p class="plan-ask">נתקעתם או רוצים דעה? <a href="https://wa.me/${WA}?text=${encodeURIComponent('היי בר, אני בונה לבד חופשה באתר ורוצה להתייעץ:\n'+planLink())}" target="_blank" rel="noopener">לשאול את בר בוואטסאפ</a>. לא חובה, אפשר לסגור הכול לבד.</p>
   </div>`;
@@ -1281,6 +1293,185 @@ function renderPlan(jump){
 }
 function startDiy(air,place=''){
   DIY.to=air;DIY.place=place;DIY.open=false;goTab('diy',true);const d=$('#ddep');d&&d.focus({preventScroll:true});
+}
+
+// ---------- Everything else a customer can buy alone, each on the seller's own site ----------
+// Airports on discovercars.com/he: country/city/airport. No entry = the search page, and the customer types the place.
+const CARS=Object.fromEntries(`austria/vienna/vie austria/salzburg/szg united-arab-emirates/abu-dhabi/auh united-arab-emirates/dubai/dxb italy-mainland/bergamo/bgy italy-mainland/milan/mxp italy-mainland/naples/nap italy-mainland/rome/fco italy-mainland/venice/vce italy-mainland/florence/flr italy-mainland/bologna/blq italy-mainland/pisa/psa italy-sicily/catania/cta italy-sicily/palermo/pmo italy-sardinia/olbia/olb albania/tirana/tia bulgaria/varna/var bulgaria/sofia/sof georgia/batumi/bus georgia/tbilisi/tbs germany/berlin/ber germany/munich/muc germany/frankfurt/fra germany/hamburg/ham spain-canary-islands/tenerife/tfs netherlands/amsterdam/ams hungary/budapest/bud czech-republic/prague/prg turkey/istanbul/saw turkey/antalya/ayt turkey/dalaman/dlm turkey/bodrum/bjv greece/athens/ath greece/mykonos/jmk greece/thessaloniki/skg greece/santorini/jtr greece/corfu/cfu greece/kos/kgs greece/zakynthos/zth greece/rhodes/rho greece-crete/heraklion/her greece-crete/chania/chq israel/eilat/etm montenegro/tivat/tiv montenegro/podgorica/tgd usa-new-york/new-york/jfk usa-florida/miami/mia usa-california/los-angeles/lax usa-california/san-francisco/sfo usa-nevada/las-vegas/las usa-illinois/chicago/ord usa-massachusetts/boston/bos slovenia/ljubljana/lju spain/barcelona/bcn spain/madrid/mad spain/malaga/agp spain/valencia/vlc spain/seville/svq spain-balearic-islands/mallorca/pmi spain-balearic-islands/ibiza/ibz serbia/belgrade/beg poland/warsaw/waw poland/krakow/krk portugal/lisbon/lis portugal/porto/opo portugal/faro/fao france/paris/cdg france/nice/nce france/marseille/mrs france/lyon/lys france/grenoble/gnb cyprus/larnaca/lca cyprus/paphos/pfo romania/bucharest/otp switzerland/zurich/zrh switzerland/geneva/gva united-kingdom/london/lhr united-kingdom/manchester/man united-kingdom/edinburgh/edi ireland/dublin/dub belgium/brussels/bru azerbaijan/baku/gyd armenia/yerevan/evn denmark/copenhagen/cph sweden/stockholm/arn norway/oslo/osl finland/helsinki/hel iceland/keflavik/kef croatia/split/spu croatia/dubrovnik/dbv croatia/zagreb/zag malta/luqa/mla morocco/marrakech/rak jordan/amman/amm canada/toronto/yyz canada/montreal/yul mexico/cancun/cun brazil/rio-de-janeiro/gig argentina/buenos-aires/eze thailand/bangkok/bkk thailand/phuket/hkt thailand/ko-samui/usm indonesia/bali/dps singapore/singapore/sin malaysia/kuala-lumpur/kul japan/tokyo/nrt japan/osaka/kix south-africa/cape-town/cpt australia/sydney/syd australia/melbourne/mel`.split(' ').map(s=>[s.slice(-3).toUpperCase(),s]));
+const CARCITY={LON:'LHR',ROM:'FCO',MIL:'MXP',PAR:'CDG',NYC:'JFK',TYO:'NRT',HND:'NRT',EWR:'JFK',LTN:'LHR',STN:'LHR',ORY:'CDG'};
+// Countries for trips: Hebrew | English
+const LANDS=`איטליה|Italy
+יוון|Greece
+ספרד|Spain
+פורטוגל|Portugal
+צרפת|France
+בריטניה|England
+סקוטלנד|Scotland
+אירלנד|Ireland
+גרמניה|Germany
+אוסטריה|Austria
+שווייץ|Switzerland
+צ'כיה|Czech Republic
+הונגריה|Hungary
+פולין|Poland
+סלובניה|Slovenia
+קרואטיה|Croatia
+אלבניה|Albania
+מונטנגרו|Montenegro
+בולגריה|Bulgaria
+רומניה|Romania
+קפריסין|Cyprus
+גאורגיה|Georgia
+ארמניה|Armenia
+נורווגיה|Norway
+איסלנד|Iceland
+פינלנד|Finland
+מרוקו|Morocco
+תאילנד|Thailand
+וייטנאם|Vietnam
+קמבודיה|Cambodia
+יפן|Japan
+דרום קוריאה|South Korea
+סין|China
+הודו|India
+נפאל|Nepal
+סרי לנקה|Sri Lanka
+אינדונזיה|Indonesia
+הפיליפינים|Philippines
+טנזניה|Tanzania
+קניה|Kenya
+דרום אפריקה|South Africa
+ארצות הברית|USA
+קנדה|Canada
+מקסיקו|Mexico
+קוסטה ריקה|Costa Rica
+פרו|Peru
+ארגנטינה|Argentina
+ברזיל|Brazil
+אוסטרליה|Australia
+ניו זילנד|New Zealand`.split('\n').map(l=>l.split('|'));
+// Pages on seatpick.com/he: Hebrew | page
+const SHOWS=`ריאל מדריד|real-madrid-tickets
+ברצלונה (קבוצה)|fc-barcelona-tickets
+אתלטיקו מדריד|atletico-madrid-tickets
+ארסנל|arsenal-tickets
+צ'לסי|chelsea-tickets
+ליברפול|liverpool-tickets
+מנצ'סטר סיטי|manchester-city-tickets
+מנצ'סטר יונייטד|manchester-united-tickets
+טוטנהאם|tottenham-hotspur-tickets
+אינטר|inter-tickets
+מילאן|ac-milan-tickets
+רומא (קבוצה)|as-roma-tickets
+באיירן מינכן|bayern-munich-tickets
+בורוסיה דורטמונד|borussia-dortmund-tickets
+ליגת האלופות|uefa-champions-league-tickets
+הליגה האירופית|uefa-europa-league-tickets
+פרמייר ליג|english-premier-league-tickets
+הליגה הספרדית|spanish-la-liga-tickets
+הליגה האיטלקית|italian-serie-a-tickets
+הליגה הגרמנית|german-bundesliga-tickets
+הליגה הצרפתית|french-ligue-1-tickets
+NBA|nba-tickets
+קולדפליי|coldplay-tickets
+אואזיס|oasis-tickets
+סלין דיון|celine-dion-tickets`.split('\n').map(l=>l.split('|'));
+const SHOWCITY={LON:'london',MAD:'madrid',BCN:'barcelona',PAR:'paris',MIL:'milan',ROM:'rome',MAN:'manchester',LIS:'lisbon',AMS:'amsterdam',MUC:'munich',BER:'berlin',NYC:'new-york',DXB:'dubai',IST:'istanbul',ATH:'athens',BUD:'budapest',PRG:'prague',VIE:'vienna'};
+const baseCode=c=>SAME[c]||c;
+const enName=c=>{const b=baseCode(c);return b==='TYO'?'Tokyo':b==='BLED'?'Bled':(AIR.find(a=>a.c===b)||{e:''}).e};
+const wrap=(k,u)=>WRAP[k]?WRAP[k].replace('{u}',encodeURIComponent(u)):u;
+const carUrl=c=>{const a=c==='BLED'?'LJU':CARCITY[c]||c;return wrap('cars','https://www.discovercars.com/he'+(CARS[a]?'/'+CARS[a]:''))};
+const carKnown=c=>!!CARS[c==='BLED'?'LJU':CARCITY[c]||c];
+const tripUrl=en=>wrap('trips','https://www.viator.com/searchResults/all?text='+encodeURIComponent(en));
+const tourUrl=en=>wrap('tours','https://www.tourradar.com/search?q='+encodeURIComponent(en));
+const showUrl=p=>wrap('tickets','https://seatpick.com/he'+(p?'/'+p:''));
+
+let WITHBAR=false;
+const SELF={
+  flights:{round:true,from:'TLV',to:'',toT:'',dep:D21,ret:D26,adults:2,kids:0,inf:0},
+  hotels:{c:'',name:'',in:D21,out:D26,adults:2,ages:[],rooms:1},
+  cars:{c:'',t:''},tours:{kind:'day',en:'',t:''},tickets:{page:'',t:''}
+};
+const SELLER={flights:'Kiwi.com',hotels:'אתר ההזמנות של Bar Lvovski Travel',cars:'DiscoverCars',tickets:'SeatPick'};
+function sendOff(url,where,tip){
+  window.open(url,'_blank','noopener');
+  $('#out').innerHTML=`<div class="box plan sent"><p><b>פתחנו לכם את ${esc(where)} בלשונית חדשה.</b> ${tip||''}</p><div class="pact"><a class="go plink" href="${esc(url)}" target="_blank" rel="noopener">לא נפתח? לחצו כאן</a></div></div>`;
+  say('נפתח בלשונית חדשה');
+}
+function selfForm(){
+  const S=SELF[TAB],today=TODAY;
+  const date=(id,v)=>`<input type="date" id="${id}" min="${today}" value="${v}">`;
+  const lead=t=>`<p class="note diy-lead">${t}</p>`;
+  const chips=(l,arr)=>`<div class="chips"><small>${l}</small>${arr.map(([v,t])=>`<button type="button" class="chip" data-pick="${esc(v)}">${esc(t)}</button>`).join('')}</div>`;
+  const foot=`<p class="note self-foot">מעדיפים שבר יבדוק בשבילכם? <button type="button" class="lnk" id="tobar">לשלוח לו בקשה</button></p>`;
+  const put=(html,btn)=>{$('#panel').innerHTML=formShell('sf',html,btn,'gold-btn')+foot;$('#tobar').onclick=()=>{WITHBAR=true;panel()}};
+  const picks=f=>$('#panel').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>f(b.dataset.pick));
+  const onSend=f=>{$('#sf').onsubmit=e=>{e.preventDefault();const r=f();if(guard('sf',r.err))sendOff(r.url,r.where,r.tip)}};
+  if(TAB==='flights'){
+    put(`${lead('בוחרים ומשלמים ב־<b>Kiwi.com</b>, אתר חיצוני. הכול נפתח שם מלא מראש.')}
+      <div class="row2" role="radiogroup" aria-label="סוג טיסה"><label><input type="radio" name="srt" value="1" ${S.round?'checked':''}> הלוך ושוב</label><label><input type="radio" name="srt" value="0" ${S.round?'':'checked'}> כיוון אחד</label></div>
+      ${field('מאיפה',`<select id="sfrom">${opts([['TLV','תל אביב'],['ETM','אילת (רמון)']],S.from)}</select>`)}
+      ${field('לאן',`<input id="sto" value="${esc(S.toT)}" placeholder="עיר או יעד">`,1)}
+      ${field('הלוך',date('sdep',S.dep))}<label id="sretl" ${S.round?'':'hidden'}>חזור${date('sret',S.ret)}</label>
+      ${field('מבוגרים (מגיל 12)',`<select id="sad">${opts(nums(1,9),S.adults)}</select>`)}${field('ילדים (2 עד 11)',`<select id="skd">${opts(nums(0,8),S.kids)}</select>`)}${field('תינוקות (עד 2)',`<select id="sin">${opts(nums(0,4),S.inf)}</select>`)}
+      ${chips('יעדים מבוקשים:',[['ATH','אתונה'],['LCA','לרנקה'],['ROM','רומא'],['BUD','בודפשט'],['PRG','פראג'],['LON','לונדון'],['DXB','דובאי'],['BKK','בנגקוק']])}`,'לבחור טיסה ולשלם');
+    picker($('#sto'),{source:async q=>findDest(q).filter(x=>!x.value.place),chosen:()=>!!S.to,delay:80,onPick:it=>{S.to=it?it.value.air:'';S.toT=it?it.title:''}});
+    picks(c=>{S.to=c;S.toT=$('#sto').value=`${airName(c)} (${c})`});
+    document.querySelectorAll('[name=srt]').forEach(r=>r.onchange=()=>{S.round=document.querySelector('[name=srt]:checked').value==='1';$('#sretl').hidden=!S.round});
+    $('#sdep').onchange=()=>follow('sdep','sret',4);
+    onSend(()=>{Object.assign(S,{from:$('#sfrom').value,dep:$('#sdep').value,ret:$('#sret').value,adults:+$('#sad').value,kids:+$('#skd').value,inf:+$('#sin').value});
+      const err=!S.to?'בחרו יעד מהרשימה':S.to===S.from?'היעד הוא גם המוצא. בחרו יעד אחר':!isDay(S.dep)||S.dep<today?'בחרו תאריך הלוך':S.round&&(!isDay(S.ret)||S.ret<S.dep)?'החזור צריך להיות אחרי ההלוך':S.adults+S.kids+S.inf>9?'אפשר להזמין לבד עד 9 נוסעים':S.inf>S.adults?'לכל תינוק צריך מבוגר אחד':'';
+      const q={from:S.from,to:S.to,departure:S.dep,adults:S.adults,children:S.kids,infants:S.inf,lang:'he',currency:'ILS'};if(S.round)q.return=S.ret;
+      return{err,url:wrap('flights','https://www.kiwi.com/deep?'+new URLSearchParams(q)),where:SELLER.flights,tip:'בדקו שעות ומזוודות לפני שמשלמים.'}});
+  }
+  if(TAB==='hotels'){
+    put(`${lead('נפתח ב־<b>אתר ההזמנות של Bar Lvovski Travel</b>. בוחרים חדר ומשלמים שם, בלי להירשם.')}
+      ${field('עיר',`<input id="shc" value="${esc(S.name)}" placeholder="עיר או שם מלון">`,1)}
+      ${field('כניסה',date('shi',S.in))}${field('יציאה',date('sho',S.out))}
+      ${field('מבוגרים',`<select id="sha">${opts(nums(1,12),S.adults)}</select>`)}${field('ילדים',`<select id="shk">${opts([[0,'בלי ילדים'],...nums(1,6)],S.ages.length)}</select>`)}${field('חדרים',`<select id="shr">${opts(nums(1,4),S.rooms)}</select>`)}
+      <div class="full kid-ages" id="shages"></div>
+      ${chips('ערים מבוקשות:',[['ATH','אתונה'],['ROM','רומא'],['PRG','פראג'],['BUD','בודפשט'],['LON','לונדון'],['DXB','דובאי'],['ETM','אילת'],['HKT','פוקט']])}`,'לבחור מלון ולשלם');
+    const ages=()=>{const old=[...$('#shages').querySelectorAll('select')].map(x=>x.value);$('#shages').innerHTML=Array.from({length:+$('#shk').value},(_,i)=>`<label>גיל ילד ${i+1}<select>${opts([[0,'פחות משנה'],...nums(1,17)],old[i]??S.ages[i]??7)}</select></label>`).join('')};
+    ages();$('#shk').onchange=ages;
+    picker($('#shc'),{delay:60,chosen:()=>true,source:async q=>PLACES.filter(p=>p.h.includes(q)).slice(0,8).map(p=>({title:p.h,value:p.c})),onPick:it=>{S.c=it?it.value:'';if(it)S.name=it.title}});
+    picks(c=>{S.c=c;S.name=$('#shc').value=PLACES.find(p=>p.c===c).h});
+    $('#shi').onchange=()=>follow('shi','sho',3,true);
+    onSend(()=>{const name=$('#shc').value.trim().slice(0,60),p=PLACES.find(x=>x.h===name);
+      Object.assign(S,{c:p?p.c:'',name,in:$('#shi').value,out:$('#sho').value,adults:+$('#sha').value,ages:[...$('#shages').querySelectorAll('select')].map(x=>+x.value),rooms:+$('#shr').value});
+      const err=!name?'כתבו עיר או שם מלון':!isDay(S.in)||S.in<today?'בחרו תאריך כניסה':!isDay(S.out)||S.out<=S.in?'היציאה צריכה להיות אחרי הכניסה':S.rooms>S.adults?'בכל חדר צריך להיות לפחות מבוגר אחד':'';
+      return{err,url:hotelUrl(S,{adults:S.adults,kids:S.ages,rooms:S.rooms}),where:SELLER.hotels,tip:p?'':`שם כותבים <b>${esc(name)}</b> ובוחרים את התאריכים והאורחים.`}});
+  }
+  if(TAB==='cars'){
+    put(`${lead('בוחרים רכב ומשלמים ב־<b>DiscoverCars</b>, אתר חיצוני בעברית. את התאריכים ממלאים שם.')}
+      ${field('איפה אוספים',`<input id="scp" value="${esc(S.t)}" placeholder="עיר או שדה תעופה">`,2)}
+      ${chips('מקומות מבוקשים:',[['ATH','אתונה'],['LCA','לרנקה'],['HER','כרתים'],['TBS','טביליסי'],['VIE','וינה'],['LJU','לובליאנה'],['FCO','רומא'],['MUC','מינכן']])}
+      <p class="note">לפני שמשלמים בדקו מה גובה הפיקדון, אם צריך כרטיס אשראי על שם הנהג, ומה הביטוח מכסה.</p>`,'לבחור רכב ולשלם');
+    picker($('#scp'),{source:async q=>findDest(q).filter(x=>!x.value.place),chosen:()=>!!S.c,delay:80,onPick:it=>{S.c=it?it.value.air:'';S.t=it?it.title:''}});
+    picks(c=>{S.c=c;S.t=$('#scp').value=`${airName(c)} (${c})`});
+    onSend(()=>({err:S.c?'':'בחרו מקום מהרשימה',url:carUrl(S.c),where:SELLER.cars,tip:S.c&&!carKnown(S.c)?`שם כותבים <b>${esc(enName(S.c)||S.t)}</b> ובוחרים תאריכים.`:'נשאר לבחור תאריכים ושעות.'}));
+  }
+  if(TAB==='tours'){
+    const src=q=>[...LANDS.filter(l=>l[0].includes(q)||l[1].toLowerCase().includes(q.toLowerCase())).map(l=>({title:l[0],sub:l[1],value:l[1]})),...findDest(q).map(x=>({title:x.title.replace(/\s*\([A-Z]{3}\)$/,''),sub:'',value:x.value.place?'Bled':enName(x.value.air)}))].filter((x,i,a)=>a.findIndex(y=>y.value===x.value)===i).slice(0,8);
+    put(`${lead('בוחרים ומשלמים באתר חיצוני. שני האתרים באנגלית, והמדריכים בדרך כלל דוברי אנגלית.')}
+      <div class="row2" role="radiogroup" aria-label="סוג הטיול"><label><input type="radio" name="skn" value="day" ${S.kind==='day'?'checked':''}> טיול יום או אטרקציה (Viator)</label><label><input type="radio" name="skn" value="long" ${S.kind==='long'?'checked':''}> טיול מאורגן של כמה ימים (TourRadar)</label></div>
+      ${field('לאן',`<input id="stp" value="${esc(S.t)}" placeholder="עיר או מדינה">`,2)}
+      ${chips('יעדים מבוקשים:',[['Italy','איטליה'],['Greece','יוון'],['Thailand','תאילנד'],['Vietnam','וייטנאם'],['Japan','יפן'],['Georgia','גאורגיה'],['Morocco','מרוקו'],['Slovenia','סלובניה']])}`,'לבחור טיול ולשלם');
+    picker($('#stp'),{source:async q=>src(q),chosen:()=>!!S.en,delay:80,onPick:it=>{S.en=it?it.value:'';S.t=it?it.title:''}});
+    picks(en=>{S.en=en;S.t=$('#stp').value=LANDS.find(l=>l[1]===en)[0]});
+    onSend(()=>{S.kind=document.querySelector('[name=skn]:checked').value;const day=S.kind==='day';
+      return{err:S.en?'':'בחרו יעד מהרשימה',url:day?tripUrl(S.en):tourUrl(S.en),where:day?'Viator':'TourRadar',tip:day?'':'טיסות בדרך כלל לא כלולות. אפשר להזמין אותן בלשונית טיסות.'}});
+  }
+  if(TAB==='tickets'){
+    const all=[...SHOWS.map(([h,p])=>({title:h,value:p})),...Object.entries(SHOWCITY).map(([c,p])=>({title:`אירועים ב${(PLACES.find(x=>x.c===c)||{h:''}).h}`,value:'cities/'+p}))];
+    put(`${lead('<b>SeatPick</b> משווה בין מוכרי כרטיסים, בעברית ובשקלים. הקנייה עצמה אצל המוכר שתבחרו.')}
+      ${field('קבוצה, ליגה, אמן או עיר',`<input id="skp" value="${esc(S.t)}" placeholder="למשל: ריאל מדריד, ליגת האלופות, לונדון" maxlength="60">`,2)}
+      ${chips('מבוקשים:',['ריאל מדריד','ברצלונה (קבוצה)','ליברפול','ארסנל','ליגת האלופות','קולדפליי'].map(h=>[SHOWS.find(s=>s[0]===h)[1],h]))}
+      <p class="note">אלה לרוב כרטיסים ממכירה חוזרת, והמחיר יכול להיות גבוה מהמחיר שעל הכרטיס. בדקו מי המוכר, אם יושבים יחד ומתי הכרטיס נשלח, ואל תזמינו טיסה לפני שיש כרטיס.</p>`,'לבחור כרטיסים ולשלם');
+    picker($('#skp'),{delay:60,chosen:()=>true,source:async q=>all.filter(x=>x.title.toLowerCase().includes(q.toLowerCase())).slice(0,8),onPick:it=>{S.page=it?it.value:'';S.t=it?it.title:''}});
+    picks(p=>{S.page=p;S.t=$('#skp').value=SHOWS.find(s=>s[1]===p)[0]});
+    onSend(()=>{const t=$('#skp').value.trim(),hit=all.find(x=>x.title===t);S.t=t;S.page=hit?hit.value:'';
+      return{err:t?'':'כתבו מה מחפשים',url:showUrl(S.page),where:SELLER.tickets,tip:hit?'':`שם כותבים <b>${esc(t)}</b> בשורת החיפוש.`}});
+  }
 }
 
 // ---------- Concierge Fallback Form (when Bar's PC is offline) ----------
@@ -1823,13 +2014,13 @@ function updatePill(){
 async function health(){
   ONLINE=await online();updatePill();
   const a=document.activeElement,typing=(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&$('#panel').contains(a))||$('#dlg').open;
-  if(ONLINE!==SHOWN_MODE&&!typing&&TAB!=='beat'&&TAB!=='diy')panel();
+  if(ONLINE!==SHOWN_MODE&&!typing&&WITHBAR)panel();
   setTimeout(health,ONLINE?60000:15000);
 }
 loadPlan();tabs();panel();if(TAB==='diy')renderPlan();renderMatcher();renderDests();health();
 })();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2.1.0').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2.2.0').catch(()=>{}));</script>
 <script src="/lib/app.js?v=1" data-app="tr" defer></script>
 </body>
 </html>
