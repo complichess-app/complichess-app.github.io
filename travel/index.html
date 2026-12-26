@@ -8,187 +8,142 @@
 <title>Bar Lvovski Travel · מלונות, טיסות, חבילות ורכב</title>
 <meta name="description" content="מלונות בכל העולם: מזמינים ומשלמים לבד, 24 שעות. טיסות, חבילות, רכב, טיולים וכרטיסים: מזמינים מכאן, ובר סוגר מול הספק.">
 <link rel="canonical" href="https://barusik.com/travel/">
-<meta name="theme-color" content="#081426">
+<meta name="theme-color" content="#FFC71F">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Barusik Platforms"><meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://barusik.com/travel/">
 <meta property="og:title" content="Bar Lvovski Travel · בונים חופשה במקום אחד">
 <meta property="og:description" content="מלונות מזמינים ומשלמים לבד בכל שעה. את כל השאר מזמינים מכאן, ובר סוגר מול הספק.">
 <meta property="og:image" content="https://barusik.com/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/fonts/rubik.css">
+<link rel="stylesheet" href="/fonts/plex-hebrew.css">
 <script src="/lib/supabase.js" defer id="sbjs"></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"TravelAgency","name":"Bar Lvovski Travel","url":"https://barusik.com/travel/","telephone":"+972-55-663-0709","email":"barusik.official@gmail.com","areaServed":"IL","priceRange":"₪₪","description":"סוכנות נסיעות אישית לחיפוש והזמנת מלונות, טיסות, חבילות נופש, השכרת רכב, טיולים מאורגנים וכרטיסים במחירי סוכן."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מה אפשר להזמין בלי לדבר עם בר?","acceptedAnswer":{"@type":"Answer","text":"מלונות. בוחרים עיר ותאריכים, ומזמינים ומשלמים באתר ההזמנות של Bar Lvovski Travel, בלי להירשם."}},{"@type":"Question","name":"האם להזמין דרך סוכן עולה יותר מאתרי הנסיעות המובילים בעולם?","acceptedAnswer":{"@type":"Answer","text":"לא. לסוכני נסיעות יש גישה למערכות סיטונאיות שמציגות לעיתים מחירים נמוכים משמעותית ממחירי האתרים הציבוריים, במיוחד במלונות 4-5 כוכבים, ריזורטים והזמנות מרובות חדרים. הבדיקה עצמה חינם וללא התחייבות."}},{"@type":"Question","name":"למי משלמים והאם האשראי עובר דרך האתר?","acceptedAnswer":{"@type":"Answer","text":"התשלום אינו מתבצע באתר הזה. על מלון משלמים באתר ההזמנות של Bar Lvovski Travel. מי שביקש הצעה מבר משלם ישירות לספק אחרי שאישר אותה."}},{"@type":"Question","name":"איך עובד שובר מחירים?","acceptedAnswer":{"@type":"Answer","text":"שולחים קישור למלון שמצאתם באחד מאתרי הנסיעות המובילים יחד עם התאריכים והמחיר שראיתם. בר בודק במערכות הסוכנים: אם יש מחיר נמוך יותר הרווחתם, ואם לא — נאמר לכם בכנות להזמין שם."}}]}]}
 </script>
 <style>
 :root{
-  --navy:#081426;
-  --navy2:#0F2342;
-  --pri:#0C5CE6;
-  --pri2:#0847B8;
-  --sky:#38BDF8;
-  --gold:#D99B26;
-  --gold-bg:#FFF8E7;
-  --gold-line:#F1D18A;
-  --bg:#F6F8FC;
+  /* an airport sign: yellow, black, and the board */
+  --sign:#FFC71F;
+  --navy:#1B2129;
+  --navy2:#2A323D;
+  --pri:#0B49B8;
+  --pri2:#083A94;
+  --gold:#C28A00;
+  --gold-bg:#FFF3CC;
+  --gold-line:#E9C65A;
+  --bg:#E9EDF0;
   --card:#FFFFFF;
-  --ink:#0C1A2E;
-  --mute:#56667D;
-  --line:#DDE5F0;
-  --ok:#0D8F5E;
-  --ok-bg:#ECFDF5;
-  --bad:#C02929;
-  --wa:#128C43;
-  --wa2:#0D7336;
-  --r:20px;
-  --sh:0 16px 44px -18px rgba(8,20,38,.22);
+  --ink:#1B2129;
+  --mute:#54606E;
+  --line:#CBD3DB;
+  --ok:#0B7A4F;
+  --ok-bg:#E3F5EC;
+  --bad:#B3261E;
+  --wa:#11773A;
+  --wa2:#0C6330;
+  --r:10px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Hebrew",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 button,input,select,textarea{font:inherit}
-.skip{position:fixed;inset-inline-start:12px;top:-120px;background:#000;color:#fff;padding:12px 16px;border-radius:8px;z-index:50;transition:top .15s}
+.skip{position:fixed;inset-inline-start:12px;top:-120px;background:#000;color:#fff;padding:12px 16px;border-radius:6px;z-index:50;transition:top .15s}
 .skip:focus{top:10px}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.board :focus-visible,.tabs :focus-visible,.shortlist-dock :focus-visible{outline-color:var(--sign)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Header */
 header.top{
-  position:sticky;top:0;z-index:30;
-  display:flex;align-items:center;gap:12px;
-  padding:max(10px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 10px max(18px,env(safe-area-inset-left));
-  background:rgba(255,255,255,.94);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:30;background:var(--sign);
+  display:flex;align-items:center;gap:20px;
+  padding:max(10px,env(safe-area-inset-top)) max(20px,calc((100vw - 1120px)/2)) 10px;
 }
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
-.brand-mark{
-  width:36px;height:36px;border-radius:11px;
-  background:linear-gradient(135deg,var(--navy) 0%,var(--pri) 100%);
-  color:#fff;display:grid;place-items:center;flex:0 0 auto;
-  box-shadow:0 6px 16px -6px rgba(12,92,230,.55);
-}
-.brand-txt{display:flex;flex-direction:column;line-height:1.1}
-.brand-name{font-weight:800;letter-spacing:.04em;color:var(--navy);font-size:15px;white-space:nowrap}
-.brand-sub{font-size:11px;color:var(--mute);font-weight:500}
-.nav{display:flex;align-items:center;gap:4px;margin-inline-start:12px}
-.nav a{text-decoration:none;font-size:14px;font-weight:600;color:#334766;padding:8px 11px;border-radius:10px;white-space:nowrap;transition:background .15s,color .15s}
-.nav a:hover{background:#EEF4FC;color:var(--pri)}
-.nav a.nav-gold{color:#8A5A00;background:var(--gold-bg);border:1px solid var(--gold-line)}
-.nav a.nav-gold:hover{background:#FEF0C7}
+.brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+.brand-mark{width:40px;height:40px;border-radius:6px;background:var(--navy);color:var(--sign);display:grid;place-items:center;flex:0 0 auto}
+.brand-name{font-weight:700;font-size:18px;white-space:nowrap}
+.nav{display:flex;gap:4px}
+.nav a{text-decoration:none;font-size:16px;font-weight:500;padding:9px 11px;border-radius:6px;white-space:nowrap}
+.nav a:hover{background:rgba(27,33,41,.1)}
 .sp{flex:1}
-.live-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;
-  background:#EEF4FC;color:#274472;white-space:nowrap;
-}
-.live-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.live-pill.on{background:var(--ok-bg);color:#065F46}
-.live-pill.on .dot{background:#10B981;box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+.live-pill{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:500;white-space:nowrap}
+.live-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.live-pill.on .dot{background:var(--ok)}
 .wa{
-  white-space:nowrap;direction:ltr;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  background:var(--wa);color:#fff;text-decoration:none;font-weight:700;
-  border-radius:999px;padding:9px 16px;font-size:14px;min-height:42px;
-  transition:background .15s,transform .15s;
+  white-space:nowrap;direction:ltr;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--wa);color:#fff;text-decoration:none;font-weight:600;border-radius:6px;padding:10px 16px;font-size:16px;min-height:44px;
 }
 .wa:hover{background:var(--wa2)}
-@media(max-width:1100px){.nav{display:none}}
+header.top .wa{background:var(--navy)}header.top .wa:hover{background:#000}
+@media(max-width:1000px){.nav{display:none}}
 @media(max-width:560px){
-  header.top{gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px 8px}
-  .live-pill,.brand-sub{display:none}
-  .brand{gap:8px;min-width:0}
-  .brand-mark{width:32px;height:32px;border-radius:9px}
-  .brand-name{font-size:12.5px;letter-spacing:.02em}
-  .wa{padding:7px 11px;font-size:12.5px;gap:5px;min-height:38px}
+  header.top{gap:8px;padding:max(8px,env(safe-area-inset-top)) 14px 8px}
+  .live-pill{display:none}.brand{gap:9px;min-width:0}.brand-mark{width:36px;height:36px}.brand-name{font-size:16px}
+  .wa{padding:8px 12px;font-size:15px}
 }
 
-/* Hero */
-.hero{
-  position:relative;overflow:hidden;
-  background:
-    radial-gradient(900px 420px at 15% 0%,rgba(56,189,248,.22),transparent 65%),
-    radial-gradient(700px 360px at 85% 15%,rgba(217,155,38,.18),transparent 65%),
-    linear-gradient(155deg,#071122 0%,#0B2247 52%,#0D3C7A 100%);
-  color:#fff;
-  padding:34px 16px 104px;
-}
-.hero-art{position:absolute;inset:0;pointer-events:none;opacity:.16}
-.hero-in{position:relative;max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
-  padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;color:#F8E3B4;
-}
-.hero h1{margin:0;font-size:clamp(28px,4.8vw,46px);font-weight:800;line-height:1.14;letter-spacing:-.01em;max-width:780px}
-.hero h1 em{font-style:normal;color:#F8C957}
-.hero p.lead{margin:0;max-width:680px;font-size:clamp(15px,2vw,18px);line-height:1.58;color:rgba(240,246,255,.9)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.hbtn{
-  border:0;border-radius:999px;padding:11px 18px;min-height:44px;font-weight:700;font-size:14.5px;
-  cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s,background .15s;
-}
-.hbtn.gold{background:linear-gradient(135deg,#F3BC42,#D9941E);color:#1B1200;box-shadow:0 10px 26px -10px rgba(243,188,66,.7)}
-.hbtn.gold:hover{transform:translateY(-1px);filter:brightness(1.04)}
-.hbtn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24)}
-.hbtn.ghost:hover{background:rgba(255,255,255,.2)}
-.trust-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:4px;font-size:13px;color:rgba(226,238,255,.85)}
-.trust-row span{display:inline-flex;align-items:center;gap:6px}
+/* The sign */
+.hero{background:var(--sign);padding:44px 20px 150px}
+.hero-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:30px}
+.hero h1{margin:0;font-size:clamp(54px,10.5vw,124px);font-weight:700;line-height:.95;letter-spacing:-.035em}
+.hero p.lead{margin:18px 0 0;max-width:33em;font-size:clamp(17px,2vw,21px);line-height:1.5;font-weight:500}
+.hero-pic{flex:0 0 auto;width:clamp(120px,20vw,230px);aspect-ratio:1;background:var(--navy);color:var(--sign);border-radius:8px;display:grid;place-items:center}
+.hero-pic svg{width:74%;height:74%}
+@media(max-width:640px){.hero{padding:26px 16px 120px}.hero-pic{display:none}.hero p.lead{margin-top:12px}}
 
 /* Main container */
 main{
-  max-width:1120px;margin:-76px auto 54px;
+  max-width:1152px;margin:-106px auto 64px;
   padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
-  display:flex;flex-direction:column;gap:28px;
+  display:flex;flex-direction:column;gap:64px;
   position:relative;z-index:5;
 }
 
 /* Search Box */
-.box{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);border:1px solid rgba(12,26,46,.06);overflow:hidden}
-.tabs{display:flex;overflow-x:auto;background:#ECF2FA;scrollbar-width:none;padding:6px 6px 0;gap:4px}
+.box{background:var(--card);border-radius:var(--r);box-shadow:0 2px 0 rgba(27,33,41,.14);overflow:hidden}
+#search-box{box-shadow:0 18px 40px -22px rgba(27,33,41,.55)}
+#out:empty{display:none}
+.tabs{display:flex;overflow-x:auto;background:var(--navy);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{
-  flex:1 0 auto;border:0;background:transparent;padding:12px 15px;min-height:48px;
-  font-weight:700;color:#38527A;cursor:pointer;white-space:nowrap;font-size:14.5px;
-  border-radius:14px 14px 0 0;display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  transition:background .15s,color .15s;
+  flex:1 0 auto;border:0;background:transparent;padding:14px 16px;min-height:56px;
+  font-weight:500;color:#E6EAEE;cursor:pointer;white-space:nowrap;font-size:16.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
 }
-.tabs button:hover{background:rgba(255,255,255,.55);color:var(--navy)}
-.tabs button[aria-selected=true]{background:#fff;color:var(--pri);box-shadow:0 -2px 10px -4px rgba(8,20,38,.12)}
-.tabs button.tab-beat{color:#8B5A00}
-.tabs button.tab-beat[aria-selected=true]{background:#fff;color:#9A6200;box-shadow:inset 0 3px 0 var(--gold)}
-.tabs button svg{width:17px;height:17px;flex:0 0 auto}
+.tabs button:hover{background:var(--navy2)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);font-weight:700}
+.tabs button svg{width:19px;height:19px;flex:0 0 auto}
 
-form.s{padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;align-items:end}
-label{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--mute);font-weight:600;position:relative;min-width:0}
+form.s{padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;align-items:end}
+label{display:flex;flex-direction:column;gap:5px;font-size:15px;color:var(--ink);font-weight:500;position:relative;min-width:0}
 .wide{grid-column:span 2}@media(max-width:640px){.wide{grid-column:1/-1}}
+@media(max-width:640px){form.s{grid-template-columns:1fr 1fr;padding:20px 16px}form.s>.go{grid-column:1/-1}form.s input[type=date]{padding-inline:8px;font-size:16px}}
 .full{grid-column:1/-1}
 input,select,textarea{
-  border:1px solid var(--line);background:#F8FAFE;border-radius:12px;
-  padding:11px 12px;color:var(--ink);font-size:15.5px;width:100%;min-width:0;min-height:46px;
-  transition:border-color .15s,background .15s,box-shadow .15s;
+  border:1.5px solid #8D98A5;background:#fff;border-radius:6px;
+  padding:11px 12px;color:var(--ink);font-size:17px;width:100%;min-width:0;min-height:52px;
 }
-input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--pri);box-shadow:0 0 0 3px rgba(12,92,230,.12);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri);outline:none}
 input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;display:block;text-align:start}
 input::-webkit-date-and-time-value{text-align:start}
 input:disabled,select:disabled{color:var(--mute);opacity:.75;background:#F1F5FA}
 textarea{min-height:84px;resize:vertical}
 .go{
-  border:0;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;
-  font-weight:800;padding:12px 20px;min-height:46px;cursor:pointer;font-size:15.5px;
-  box-shadow:0 10px 24px -12px rgba(12,92,230,.65);transition:filter .15s,transform .15s;
+  border:0;border-radius:6px;background:var(--pri);color:#fff;font-weight:700;padding:13px 24px;min-height:52px;cursor:pointer;font-size:17.5px;white-space:nowrap;
 }
-.go:hover{filter:brightness(1.06)}
+.go:hover{background:var(--pri2)}
 .go:disabled{opacity:.6;cursor:wait}
-.go.gold-btn{background:linear-gradient(135deg,#EBA92A,#C98412);color:#1B1200;box-shadow:0 10px 24px -12px rgba(201,132,18,.6)}
+.go.gold-btn{background:var(--navy);color:#fff}.go.gold-btn:hover{background:#000}
+.shortlist-dock .go.gold-btn{background:var(--sign);color:var(--ink)}
 .row2{display:flex;gap:14px;align-items:center;grid-column:1/-1;flex-wrap:wrap;font-size:15px}
 .row2 label{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:40px;cursor:pointer}
 .row2 input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--pri)}
 .swap-wrap{display:flex;align-items:flex-end;gap:8px;grid-column:span 2}
 .swap-wrap>label{flex:1}
 .swap-btn{
-  border:1px solid var(--line);background:#F2F6FC;color:var(--navy);border-radius:12px;
-  width:44px;height:46px;flex:0 0 auto;cursor:pointer;font-size:18px;font-weight:700;
+  border:1px solid var(--line);background:#F2F6FC;color:var(--navy);border-radius:6px;
+  width:48px;height:52px;flex:0 0 auto;cursor:pointer;font-size:18px;font-weight:700;
   display:grid;place-items:center;transition:background .15s,transform .15s;
 }
 .swap-btn:hover{background:#E3EEFC}
@@ -197,11 +152,10 @@ textarea{min-height:84px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1;align-items:center}
 .chips small{font-size:12.5px;color:var(--mute);margin-inline-end:4px}
 .chip{
-  border:1px solid var(--line);background:#F7FAFE;color:#274472;border-radius:999px;
-  padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer;min-height:32px;
-  transition:background .15s,border-color .15s,color .15s;
+  border:1px solid #8D98A5;background:#fff;color:var(--ink);border-radius:6px;
+  padding:6px 12px;font-size:15px;font-weight:500;cursor:pointer;min-height:38px;
 }
-.chip:hover,.chip.on{background:#E7F0FD;border-color:#9EC2F8;color:var(--pri)}
+.chip:hover{border-color:var(--ink)}.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
 
 .diy-lead{font-size:15px;color:var(--ink)}
 .alone{margin:0;padding:12px 20px;background:var(--gold-bg);border-bottom:1px solid var(--gold-line);font-size:14.5px;color:#5C3C00}
@@ -209,7 +163,7 @@ textarea{min-height:84px;resize:vertical}
 .plan{padding:22px;display:flex;flex-direction:column;gap:16px;overflow:visible}
 .plan-top h2{margin:0;font-size:26px;color:var(--navy)}.plan-top h2:focus{outline:none}
 .plan-top p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
-.plan-tip{margin:0;background:#F2F7FD;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.55;color:#223B5E}
+.plan-tip{margin:0;background:var(--gold-bg);border-radius:8px;padding:12px 14px;font-size:14.5px;line-height:1.55;color:var(--ink)}
 .pstep{display:flex;gap:14px;border-top:1px solid var(--line);padding-top:16px}
 .pnum{width:34px;height:34px;flex:0 0 auto;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center}
 .pstep.done .pnum{background:var(--ok)}
@@ -221,12 +175,12 @@ textarea{min-height:84px;resize:vertical}
 #out,#search-box{scroll-margin-top:74px}
 .pact{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:4px}
 .plink{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-.pstep.done .plink{background:#E8EEF6;color:var(--navy);box-shadow:none}
+.pstep.done .plink{background:var(--line);color:var(--navy);box-shadow:none}
 .tick{flex-direction:row;align-items:center;gap:8px;font-size:14.5px;color:var(--ink);min-height:44px;cursor:pointer}
 .tick input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--ok)}
-.pplus{background:#E8EEF6;color:var(--navy);font-size:20px}
+.pplus{background:var(--line);color:var(--navy);font-size:20px}
 .pextra{display:flex;flex-wrap:wrap;gap:8px}
-.pextra a{display:flex;flex-direction:column;gap:2px;min-height:48px;justify-content:center;border:1px solid var(--line);border-radius:12px;padding:9px 14px;text-decoration:none;background:#F8FAFE}
+.pextra a{display:flex;flex-direction:column;gap:2px;min-height:48px;justify-content:center;border:1px solid var(--line);border-radius:12px;padding:9px 14px;text-decoration:none;background:#fff}
 .pextra a:hover{border-color:var(--pri)}.pextra b{font-size:14.5px;color:var(--navy)}.pextra span{font-size:12.5px;color:var(--mute)}
 .sent p{margin:0;font-size:15.5px;line-height:1.55}.self-foot{padding:0 20px 18px;margin:0}
 .pmore{display:flex;flex-wrap:wrap;gap:8px}.pmore .chip{min-height:44px;padding:8px 15px}
@@ -235,13 +189,13 @@ textarea{min-height:84px;resize:vertical}
 .plan-ask{margin:0;font-size:14px;color:var(--mute)}.plan-ask a{color:var(--pri);font-weight:600}
 .concierge-bar{
   grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
-  background:linear-gradient(90deg,#F2F7FF,#FFFBF0);
-  border:1px solid #D8E6FA;border-radius:14px;padding:12px 15px;font-size:14px;color:#1D3557;
+  background:var(--gold-bg);
+  border:0;border-radius:8px;padding:12px 15px;font-size:14px;color:var(--ink);
 }
 .concierge-bar b{color:var(--navy)}
 .beat-banner{
   grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;
-  background:var(--gold-bg);border:1px solid var(--gold-line);border-radius:14px;padding:13px 15px;
+  background:var(--gold-bg);border:1px solid var(--gold-line);border-radius:8px;padding:13px 15px;
   font-size:14px;color:#6E4700;line-height:1.5;
 }
 .beat-detected{
@@ -256,7 +210,7 @@ textarea{min-height:84px;resize:vertical}
   margin-top:4px;max-height:280px;overflow:auto;padding:4px;list-style:none;
 }
 .sug li{padding:10px 12px;min-height:42px;border-radius:8px;cursor:pointer;color:var(--ink);font-size:14.5px}
-.sug li[aria-selected=true],.sug li:hover{background:#EAF2FC}
+.sug li[aria-selected=true],.sug li:hover{background:var(--gold-bg)}
 .sug small{color:var(--mute)}
 
 /* Coupon */
@@ -264,50 +218,50 @@ textarea{min-height:84px;resize:vertical}
 .cpn.on{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--ok-bg);color:#065F46;border-radius:12px;padding:10px 14px}
 .cprow{display:flex;gap:8px;max-width:360px;margin-top:6px}.cprow input{flex:1;min-width:0;text-transform:uppercase}.cprow .chip{min-height:44px;padding:8px 18px}
 .was{font-size:.62em;font-weight:500;color:var(--mute);text-decoration:line-through}
-.per{border:1px solid var(--line);border-radius:14px;padding:10px 14px 14px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}.per legend{font-weight:700;color:var(--navy);padding:0 6px}
+.per{border:1px solid var(--line);border-radius:8px;padding:10px 14px 14px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}.per legend{font-weight:700;color:var(--navy);padding:0 6px}
 .per input[type=date]{min-width:0;width:100%;padding-inline:8px}@media(max-width:640px){.per{padding:8px 10px 12px}.per input[type=date]{font-size:14px;padding-inline:6px}}
 #dlgc .tick{flex-direction:row;font-size:14px}#dlgc .tick input{flex:0 0 auto}
 /* Results */
 .status{color:var(--mute);text-align:center;padding:24px}
-.spin{width:34px;height:34px;border:4px solid #CFE0F6;border-top-color:var(--pri);border-radius:50%;animation:r 1s linear infinite;margin:0 auto 10px}
+.spin{width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:r 1s linear infinite;margin:0 auto 10px}
 @keyframes r{to{transform:rotate(360deg)}}
-.res-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
-.res-bar h2{margin:0;font-size:19px;flex:1 1 260px}
+.res-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 12px}
+.res-bar h2{margin:0;font-size:26px;flex:1 1 260px;line-height:1.25}
 .res-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.res-tools input{min-height:38px;padding:7px 12px;font-size:14px;width:190px;background:#fff}
-.sort-btn{
-  border:1px solid var(--line);background:#fff;color:#274472;border-radius:10px;
-  padding:7px 12px;min-height:38px;font-size:13.5px;font-weight:600;cursor:pointer;
-}
+.res-tools input{min-height:44px;padding:8px 12px;font-size:16px;width:200px}
+.sort-btn{border:1px solid #8D98A5;background:#fff;color:var(--ink);border-radius:6px;padding:8px 13px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer}
 .sort-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.res{display:flex;flex-direction:column;gap:12px}
-.item{
-  display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;
-  padding:14px;align-items:stretch;transition:border-color .15s,box-shadow .15s;
-}
-.item.saved{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,155,38,.2)}
-.item .pic{width:210px;flex:0 0 auto;border-radius:12px;object-fit:cover;background:#E5EEF8;min-height:140px}
-.item .logos{display:flex;gap:6px;flex-direction:column}.item .logos img{width:40px;height:40px;object-fit:contain}
-.item .body{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-content:flex-start;font-size:14.5px;line-height:1.5}
-.item .body.rows>span{width:100%}.item .body.rows>[aria-hidden]{display:none}.item .body span{overflow-wrap:anywhere}.item .body b{width:100%;font-size:17px;color:var(--navy)}
-.item .buy{
-  display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:7px;
-  min-width:170px;border-inline-start:1px solid var(--line);padding-inline-start:14px;text-align:center;
-}
-.price{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--navy)}
-.price small{display:block;font-size:12px;color:var(--mute);font-weight:500}
-.save-btn{
-  border:1px solid var(--line);background:#F8FAFE;color:#334766;border-radius:10px;
-  padding:7px 10px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;
-}
-.save-btn.on{background:var(--gold-bg);border-color:var(--gold-line);color:#8A5A00}
+.res{display:flex;flex-direction:column;gap:14px}
+/* a boarding pass: the stub with the price tears off at the dashed line */
+.item{--stub:226px;display:flex;background:#fff;border-radius:12px;position:relative;align-items:stretch;
+  -webkit-mask:radial-gradient(circle 10px at var(--stub) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at var(--stub) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 10px at var(--stub) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at var(--stub) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.item.saved{background:var(--gold-bg)}
+.item .pic{width:230px;flex:0 0 auto;border-start-start-radius:12px;border-end-start-radius:12px;object-fit:cover;background:var(--line);min-height:150px}
+.item .logos{display:flex;gap:8px;flex-direction:column;justify-content:center;padding-inline-start:20px}.item .logos img{width:44px;height:44px;object-fit:contain}
+.item .body{flex:1;min-width:0;padding:20px;display:flex;flex-wrap:wrap;gap:4px 10px;align-content:center;font-size:16px;line-height:1.5}
+.item .body.rows>span{width:100%}.item .body.rows>[aria-hidden]{display:none}.item .body span{overflow-wrap:anywhere}.item .body b{width:100%;font-size:21px}
+.item .body .leg{width:100%;display:grid;grid-template-columns:64px auto minmax(60px,1fr) auto;gap:2px 14px;align-items:center;padding:4px 0 10px}
+.leg+.leg{border-top:1px solid var(--line);padding-top:12px!important}
+.item .leg b{width:auto;font-size:31px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.leg .way{font-weight:700;line-height:1.3}.leg .way small{display:block;font-weight:400;font-size:14.5px;color:var(--mute)}
+.leg .stop small{display:block;font-size:15px;font-weight:500;color:var(--mute);margin-top:3px}
+.leg .path{text-align:center;font-size:14.5px;line-height:1.35;color:var(--mute)}
+.leg .path i{display:block;height:2px;background:var(--ink);margin:5px 0;position:relative}
+.leg .path i::after{content:"";position:absolute;inset-inline-end:-1px;top:-4px;border:5px solid transparent;border-inline-end-width:0;border-inline-start:8px solid var(--ink)}
+.item .buy{flex:0 0 var(--stub);display:flex;flex-direction:column;justify-content:center;gap:9px;padding:20px;border-inline-start:2px dashed #A9B3BE;text-align:center}
+.price{font-size:35px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.price small{display:block;font-size:14px;color:var(--mute);font-weight:400;letter-spacing:0;margin-top:3px}
+.save-btn{border:0;background:none;color:var(--ink);padding:6px 8px;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:40px}
 @media(max-width:700px){
-  .item{flex-direction:column}.item .pic{width:100%;height:175px}
-  .item .buy{border:0;border-top:1px solid var(--line);padding:12px 0 0}.item .logos{flex-direction:row}
+  .item{flex-direction:column;-webkit-mask:none;mask:none}.item .pic{width:100%;height:185px;border-radius:12px 12px 0 0}
+  .item .body{padding:16px}.item .logos{flex-direction:row;justify-content:flex-start;padding:16px 16px 0}
+  .item .body .leg{grid-template-columns:auto minmax(50px,1fr) auto;gap:6px 12px}.leg .way{grid-column:1/-1}.leg .way small{display:inline;margin-inline-start:6px}
+  .item .buy{flex:none;border:0;border-top:2px dashed #A9B3BE;padding:16px}
 }
 .shortlist-dock{
   position:fixed;bottom:16px;inset-inline:16px;max-width:680px;margin:0 auto;z-index:35;
-  background:var(--navy);color:#fff;border-radius:16px;padding:12px 16px;
+  background:var(--navy);color:#fff;border-radius:10px;padding:12px 16px;
   display:none;align-items:center;gap:12px;flex-wrap:wrap;
   box-shadow:0 20px 50px -12px rgba(8,20,38,.55);border:1px solid rgba(255,255,255,.14);
 }
@@ -316,164 +270,102 @@ textarea{min-height:84px;resize:vertical}
 .shortlist-dock button.clr{background:transparent;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:13px}
 
 /* Sections */
-.sec{display:flex;flex-direction:column;gap:16px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
-.sec-head h2{margin:0;font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--navy);line-height:1.2}
-.sec-head p{margin:4px 0 0;color:var(--mute);font-size:15px;max-width:660px}
-.sec-kicker{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--pri);text-transform:uppercase;margin-bottom:4px;display:block}
+.sec{display:flex;flex-direction:column;gap:22px;scroll-margin-top:84px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px}
+.sec-head h2{margin:0;font-size:clamp(30px,4.6vw,50px);font-weight:700;line-height:1.05;letter-spacing:-.025em}
+.sec-head p{margin:8px 0 0;color:var(--mute);font-size:17px;max-width:38em;line-height:1.5}
 
-/* Vacation Matcher */
-.matcher{
-  background:var(--card);border-radius:var(--r);border:1px solid var(--line);
-  box-shadow:var(--sh);padding:24px;display:grid;grid-template-columns:1.05fr 1fr;gap:24px;
-}
-@media(max-width:860px){.matcher{grid-template-columns:1fr;padding:18px}}
-.m-groups{display:flex;flex-direction:column;gap:16px}
-.m-group h3{margin:0 0 8px;font-size:14.5px;color:var(--navy);font-weight:700}
-.m-pills{display:flex;flex-wrap:wrap;gap:7px}
-.mpill{
-  border:1px solid var(--line);background:#F8FAFE;color:#243B5A;border-radius:12px;
-  padding:8px 13px;font-size:13.5px;font-weight:600;cursor:pointer;min-height:40px;
-  transition:all .15s;
-}
-.mpill:hover{border-color:#9EC2F8;background:#EDF4FF}
-.mpill[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 6px 16px -8px rgba(8,20,38,.5)}
-.m-out{
-  background:linear-gradient(160deg,#0A1B36 0%,#102C56 100%);
-  color:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px;
-}
-.m-out-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.m-out-head b{font-size:16px;color:#F8C957}
-.m-out-head small{font-size:12.5px;color:rgba(255,255,255,.72)}
-.m-card{
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
-  border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;gap:6px;
-}
-.m-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.m-card-top b{font-size:16px}
-.m-badge{background:rgba(248,201,87,.2);color:#F8C957;border:1px solid rgba(248,201,87,.35);font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.m-meta{font-size:13px;color:rgba(230,240,255,.82)}
-.m-tip{font-size:12.5px;color:#BCE3FF;line-height:1.45}
-.m-card-act{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
-.m-card-act button{
-  border:0;border-radius:10px;padding:8px 13px;min-height:36px;font-size:13px;font-weight:700;cursor:pointer;
-}
-.m-card-act .m-pri{background:#F3BC42;color:#1A1100}
-.m-card-act .m-sec{background:rgba(255,255,255,.14);color:#fff}
-
-/* Destinations Grid */
+/* The departures board */
+.board{background:var(--navy);color:#fff;border-radius:var(--r);padding:8px 26px 12px}
 .dest-filters{display:flex;flex-wrap:wrap;gap:7px}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.dcard{
-  background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
-  display:flex;flex-direction:column;box-shadow:0 8px 26px -18px rgba(8,20,38,.25);
-  transition:transform .18s,box-shadow .18s;
+.drow{display:grid;grid-template-columns:minmax(150px,1.15fr) 100px minmax(180px,2fr) minmax(130px,.9fr) auto;gap:6px 22px;align-items:center;padding:17px 0;border-top:1px solid #414B58}
+.drow:first-child{border-top:0}
+.drow h3{margin:0;font-size:29px;font-weight:700;line-height:1.1;color:var(--sign);letter-spacing:-.015em}
+.drow .fl{font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.drow p{margin:0;font-size:15.5px;line-height:1.45;color:#D5DBE2}
+.drow .rg{font-size:16px;font-weight:500;line-height:1.35}.drow .rg small{display:block;font-size:14px;font-weight:400;color:#B5BEC9}
+.dact{display:flex;gap:6px;align-items:center}
+.board button.b1{border:0;border-radius:6px;background:var(--sign);color:var(--ink);font-weight:700;font-size:16px;padding:10px 18px;min-height:44px;cursor:pointer}
+.board button.b1:hover{background:#FFD95E}
+.board button.b2{border:0;background:none;color:#fff;font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:10px 8px;min-height:44px;cursor:pointer;white-space:nowrap}
+@media(max-width:940px){
+  .board{padding:4px 18px 8px}
+  .drow{grid-template-columns:1fr auto;padding:16px 0}.drow h3{font-size:27px}.drow p{grid-column:1/-1}.drow .rg{grid-column:1}.dact{grid-column:1/-1}
+  .drow .fl{text-align:end}.drow .rg small{display:inline;margin-inline-start:5px}
 }
-.dcard:hover{transform:translateY(-2px);box-shadow:0 16px 36px -18px rgba(8,20,38,.32)}
-.dcard-top{
-  padding:16px;color:#fff;position:relative;min-height:112px;
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.dcard-top .dtag{
-  align-self:flex-start;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px;
-  background:rgba(8,20,38,.42);backdrop-filter:blur(4px);
-}
-.dcard-top h3{margin:8px 0 0;font-size:19px;font-weight:800;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.dcard-top h3 small{font-size:12.5px;font-weight:500;opacity:.9;white-space:nowrap;flex:0 0 auto}
-.dcard-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
-.dcard-why{font-size:13.5px;color:#273B57;line-height:1.5;margin:0}
-.dcard-insider{
-  background:#F4F8FE;border-inline-start:3px solid var(--gold);border-radius:0 8px 8px 0;
-  padding:8px 10px;font-size:12.5px;color:#354C6C;line-height:1.45;
-}
-.dcard-foot{display:flex;gap:8px;margin-top:auto;padding-top:6px}
-.dcard-foot button{flex:1;min-height:40px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;padding:8px 10px}
-.dcard-foot .b1{border:0;background:var(--navy);color:#fff}
-.dcard-foot .b2{border:1px solid var(--line);background:#fff;color:var(--navy)}
-.dcard-foot .b2:hover{background:#F2F6FC}
 
-/* Why Bar Comparison + Steps */
-.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:740px){.steps3{grid-template-columns:1fr}}
-.step-card{
-  background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;
-  display:flex;flex-direction:column;gap:8px;
-}
-.step-num{
-  width:34px;height:34px;border-radius:10px;background:#EAF2FC;color:var(--pri);
-  font-weight:800;display:grid;place-items:center;font-size:16px;
-}
-.step-card h3{margin:0;font-size:17px;color:var(--navy)}
-.step-card p{margin:0;font-size:14px;color:var(--mute);line-height:1.55}
+/* Where to? */
+.matcher{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+@media(max-width:900px){.matcher{grid-template-columns:1fr;gap:28px}}
+.m-groups{display:flex;flex-direction:column;gap:22px}
+.m-group h3{margin:0 0 10px;font-size:19px;font-weight:700}
+.m-pills{display:flex;flex-wrap:wrap;gap:8px}
+.mpill{border:1.5px solid #8D98A5;background:#fff;color:var(--ink);border-radius:6px;padding:9px 15px;font-size:16px;font-weight:500;cursor:pointer;min-height:46px}
+.mpill:hover{border-color:var(--ink)}
+.mpill[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.m-out{align-self:start;padding:8px 24px 14px}
+.m-card{padding:18px 0;border-top:1px solid #414B58;display:flex;flex-direction:column;gap:6px}
+.m-card:first-child{border-top:0}
+.m-card h3{margin:0;font-size:29px;line-height:1.1;color:var(--sign);letter-spacing:-.015em}
+.m-card p{margin:0;font-size:16px;line-height:1.5;color:#D5DBE2}.m-card .m-meta{color:#fff;font-weight:500}
+.m-card .dact{margin-top:6px}
 
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:740px){.cmp{grid-template-columns:1fr}}
-.cmp-col{border-radius:18px;padding:20px;border:1px solid var(--line);background:#fff}
-.cmp-col.bar-col{background:linear-gradient(160deg,#081426 0%,#102B54 100%);color:#fff;border-color:transparent;box-shadow:var(--sh)}
-.cmp-col h3{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}
-.cmp-col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.5}
-.cmp-col li{display:flex;gap:9px;align-items:flex-start}
-.cmp-col.bar-col li{color:rgba(240,247,255,.94)}
+/* How it works */
+.how{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.how li{border-top:5px solid var(--navy);padding-top:16px;counter-increment:how}
+.how li::before{content:counter(how);display:block;font-size:58px;font-weight:700;line-height:1;letter-spacing:-.03em;margin-bottom:10px}
+.how h3{margin:0 0 6px;font-size:21px}.how p{margin:0;font-size:16.5px;line-height:1.55;color:var(--mute)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin-top:16px}
+.cmp h3{margin:0 0 6px;font-size:24px}
+.cmp ul{margin:0;padding:0;list-style:none;font-size:16.5px;line-height:1.5}
+.cmp li{padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:740px){.how,.cmp{grid-template-columns:1fr;gap:26px}.how li{display:grid;grid-template-columns:52px 1fr}.how li::before{grid-row:1/3;font-size:48px}}
 
-/* VIP Deals CTA */
-.vip{
-  background:linear-gradient(135deg,#0B1F3F 0%,#11376B 65%,#0E538C 100%);
-  color:#fff;border-radius:22px;padding:26px 24px;
-  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  box-shadow:var(--sh);
-}
-.vip h2{margin:0 0 6px;font-size:22px;font-weight:800}
-.vip p{margin:0;color:rgba(235,244,255,.88);font-size:15px;max-width:620px;line-height:1.5}
+/* Deals */
+.vip{background:var(--sign);border-radius:var(--r);padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.vip h2{margin:0 0 6px;font-size:28px;line-height:1.15;letter-spacing:-.015em}
+.vip p{margin:0;font-size:16.5px;max-width:38em;line-height:1.5}
 
 /* FAQ */
-.faq{display:flex;flex-direction:column;gap:10px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
-.faq summary{font-weight:700;font-size:15.5px;color:var(--navy);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq details{border-bottom:1px solid #A9B3BE;padding:4px 0}
+.faq summary{font-weight:600;font-size:18.5px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';font-size:20px;color:var(--pri);font-weight:700;flex:0 0 auto}
+.faq summary::after{content:'+';font-size:28px;font-weight:400;flex:0 0 auto}
 .faq details[open] summary::after{content:'−'}
-.faq details p{margin:10px 0 2px;font-size:14.5px;color:var(--mute);line-height:1.6}
+.faq details p{margin:0 0 16px;font-size:16.5px;color:var(--mute);line-height:1.6;max-width:44em}
 
 /* Dialog */
 dialog{
-  border:0;border-radius:20px;padding:0;max-width:min(540px,94vw);width:100%;
+  border:0;border-radius:12px;padding:0;max-width:min(560px,94vw);width:100%;
   max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;
   box-shadow:0 30px 80px -20px rgba(8,20,38,.55);
 }
-dialog::backdrop{background:rgba(5,16,36,.6);backdrop-filter:blur(3px)}
+dialog::backdrop{background:rgba(27,33,41,.72)}
 dialog form{padding:22px;display:flex;flex-direction:column;gap:11px}
-dialog h2{margin:0;font-size:20px;color:var(--navy)}
-.sum{background:#F2F7FD;border:1px solid #D9E6F7;border-radius:12px;padding:11px 13px;font-size:14px;color:#223B5E;line-height:1.5}
-.x{position:absolute;top:12px;inset-inline-end:12px;border:0;background:#EEF3FA;border-radius:999px;width:40px;height:40px;cursor:pointer;font-size:17px;z-index:1;color:var(--navy)}
+dialog h2{margin:0;font-size:27px;line-height:1.15;letter-spacing:-.015em}dialog h2:focus{outline:none}
+.sum{background:var(--sign);border-radius:8px;padding:14px 16px;font-size:16px;line-height:1.5}.sum .was{color:inherit}
+.x{position:absolute;top:12px;inset-inline-end:12px;border:0;background:#fff;border-radius:6px;width:44px;height:44px;cursor:pointer;font-size:17px;z-index:1;color:var(--navy)}
 .err{color:var(--bad);font-size:14px;margin:0;font-weight:600}
-.okmsg{text-align:center;padding:28px 22px}
-.more{align-self:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 22px;min-height:44px;font-weight:700;cursor:pointer;color:var(--ink)}
+.okmsg{padding:26px 26px 22px;font-size:17px;line-height:1.55}.okmsg h2{padding-inline-end:44px;font-size:32px}.okmsg p{margin:12px 0}
+/* where the order is now */
+.track{list-style:none;margin:20px 0 6px;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;font-size:15px;line-height:1.3;color:var(--mute)}
+.track li{border-top:7px solid var(--line);padding-top:8px}
+.track li.did{border-color:var(--navy);color:var(--ink)}.track li.now{border-color:var(--sign);color:var(--ink);font-weight:700}
+@media(prefers-reduced-motion:no-preference){.track li.now.busy{animation:now 1.1s ease-in-out infinite alternate}}
+@keyframes now{to{border-color:#FFE48F}}
+.more{align-self:center;border:1.5px solid var(--ink);background:none;border-radius:6px;padding:10px 24px;min-height:48px;margin:16px auto 0;font-weight:700;cursor:pointer;color:var(--ink)}
 .lnk{border:0;background:none;padding:0;color:var(--pri);text-decoration:underline;cursor:pointer;font:inherit;font-weight:600}
 
 /* Sticky Mobile Bar */
-.mob-bar{
-  display:none;position:fixed;bottom:0;inset-inline:0;z-index:25;
-  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
-  border-top:1px solid var(--line);padding:8px 12px max(8px,env(safe-area-inset-bottom));
-  gap:8px;
-}
-.mob-bar a,.mob-bar button{
-  flex:1;min-height:42px;border-radius:11px;font-size:13px;font-weight:700;
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;cursor:pointer;
-}
-.mob-bar .mb-diy{border:1px solid var(--gold-line);background:var(--gold-bg);color:#8A5A00}
-.mob-bar .mb-match{border:1px solid var(--line);background:#F2F6FC;color:var(--navy)}
-.mob-bar .mb-wa{border:0;background:var(--wa);color:#fff}
-@media(max-width:720px){.mob-bar{display:flex}footer{padding-bottom:84px}}
+.mob-bar{display:none;position:fixed;bottom:0;inset-inline:0;z-index:25;background:var(--navy);padding:8px 10px max(8px,env(safe-area-inset-bottom));gap:8px}
+.mob-bar a,.mob-bar button{flex:1;min-height:46px;border-radius:6px;font-size:15.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border:0;background:none;color:#fff}
+.mob-bar .mb-diy{background:var(--sign);color:var(--ink)}
+@media(max-width:720px){.mob-bar{display:flex}footer{padding-bottom:92px!important}}
 
-footer{
-  text-align:center;color:var(--mute);font-size:13px;line-height:1.75;
-  padding:16px 16px max(42px,calc(env(safe-area-inset-bottom) + 26px));
-  border-top:1px solid var(--line);background:#fff;
-}
-footer a{color:var(--pri);text-decoration:none;font-weight:600}
-footer a:hover{text-decoration:underline}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation-duration:3s}.dcard:hover,.hbtn:hover{transform:none}}
+footer{background:var(--navy);color:#D5DBE2;font-size:15px;line-height:1.8;padding:34px max(20px,calc((100vw - 1120px)/2)) max(42px,calc(env(safe-area-inset-bottom) + 26px))}
+footer b{font-size:19px;color:#fff}footer p{margin:0 0 10px;max-width:52em}
+footer a{color:var(--sign);text-decoration:none}footer a:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation-duration:3s}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Travel">
 </head>
@@ -482,23 +374,18 @@ footer a:hover{text-decoration:underline}
 
 <header class="top">
   <a class="brand" href="/travel/">
-    <span class="brand-mark" aria-hidden="true">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-    </span>
-    <span class="brand-txt">
-      <span class="brand-name" lang="en" dir="ltr">BAR LVOVSKI TRAVEL</span>
-      <span class="brand-sub">מלונות, טיסות וחבילות</span>
-    </span>
+    <span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(-45deg)"><path d="M21.5 15.5v-1.9l-8-5V3.6a1.5 1.5 0 0 0-3 0v5l-8 5v1.9l8-2.5v4.9l-2.2 1.6V21l3.7-1 3.7 1v-1.5l-2.2-1.6V13z"/></svg></span>
+    <span class="brand-name" lang="en" dir="ltr">Bar Lvovski Travel</span>
   </a>
   <nav class="nav" aria-label="ניווט בדף">
-    <a href="#diy" class="nav-gold" id="nav-diy">להזמין לבד</a>
-    <a href="#matcher">התאמת חופשה</a>
-    <a href="#destinations">יעדים מבוקשים</a>
+    <a href="#diy" id="nav-diy">חיפוש</a>
+    <a href="#destinations">יעדים</a>
+    <a href="#matcher">לאן לטוס</a>
     <a href="#why">איך זה עובד</a>
     <a href="#faq">שאלות</a>
   </nav>
   <span class="sp"></span>
-  <span class="live-pill" id="live-pill"><span class="dot" aria-hidden="true"></span><span id="live-pill-t">ייעוץ אישי זמין</span></span>
+  <span class="live-pill" id="live-pill"><span class="dot" aria-hidden="true"></span><span id="live-pill-t">ייעוץ בוואטסאפ</span></span>
   <a class="wa" href="https://wa.me/972556630709?text=%D7%94%D7%99%D7%99%20%D7%91%D7%A8%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20Bar%20Lvovski%20Travel%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%97%D7%95%D7%A4%D7%A9%D7%94" target="_blank" rel="noopener" aria-label="וואטסאפ לבר: 055-6630709">
     <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
     055-6630709
@@ -506,23 +393,12 @@ footer a:hover{text-decoration:underline}
 </header>
 
 <section class="hero">
-  <svg class="hero-art" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path d="M-50 260 Q 320 60 660 170 T 1260 70" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 8"/>
-    <circle cx="320" cy="130" r="140" fill="none" stroke="#fff" stroke-width="1" opacity=".45"/>
-    <circle cx="960" cy="110" r="190" fill="none" stroke="#F8C957" stroke-width="1" opacity=".5"/>
-  </svg>
   <div class="hero-in">
-    <h1>בונים חופשה <em>במקום אחד.</em></h1>
-    <p class="lead">מלונות מזמינים ומשלמים לבד, גם בשתיים בלילה. טיסות, חבילות, רכב, טיולים וכרטיסים מזמינים מכאן, ובר סוגר אותם מול הספק.</p>
-    <div class="hero-actions">
-      <button type="button" class="hbtn gold" id="hero-diy">לבנות חופשה עכשיו</button>
-      <a class="hbtn ghost" href="#matcher">לא יודעים לאן? נעזור לבחור</a>
+    <div>
+      <h1>לאן טסים?</h1>
+      <p class="lead" data-t="lead">מלון מזמינים ומשלמים לבד, גם בשתיים בלילה. טיסות, חבילות, רכב וכרטיסים מזמינים כאן, ובר סוגר אותם מול הספק.</p>
     </div>
-    <div class="trust-row">
-      <span>✓ מלון מזמינים בלי להירשם ובלי לדבר עם אף אחד</span>
-      <span>✓ משלמים ישירות לספק ההזמנות, לא כאן</span>
-      <span>✓ ייעוץ בוואטסאפ חינם, רק אם רוצים</span>
-    </div>
+    <div class="hero-pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(-45deg)"><path d="M21.5 15.5v-1.9l-8-5V3.6a1.5 1.5 0 0 0-3 0v5l-8 5v1.9l8-2.5v4.9l-2.2 1.6V21l3.7-1 3.7 1v-1.5l-2.2-1.6V13z"/></svg></div>
   </div>
 </section>
 
@@ -535,86 +411,45 @@ footer a:hover{text-decoration:underline}
   <p id="live" class="vh" aria-live="polite" aria-atomic="true"></p>
   <section id="out" aria-label="תוצאות החיפוש" tabindex="-1"></section>
 
-  <!-- Smart Vacation Matcher -->
-  <section class="sec" id="matcher" aria-labelledby="matcher-h">
-    <div class="sec-head">
-      <div>
-        <span class="sec-kicker">מנוע התאמה חכם</span>
-        <h2 id="matcher-h">לא יודעים לאן לטוס? נמצא לכם יעד ב-30 שניות</h2>
-        <p>סמנו 4 פרטים קצרים, קבלו 3 יעדים, והזמינו לבד או התייעצו עם בר.</p>
-      </div>
-    </div>
-    <div class="matcher">
-      <div class="m-groups" id="m-groups"></div>
-      <div class="m-out" id="m-out" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- Curated Destinations -->
+  <!-- The departures board -->
   <section class="sec" id="destinations" aria-labelledby="dest-h">
     <div class="sec-head">
-      <div>
-        <span class="sec-kicker">בחירות הסוכנות מישראל</span>
-        <h2 id="dest-h">יעדים שתמיד כיף לטוס אליהם</h2>
-        <p>בוחרים יעד ומזמינים לבד, או מבקשים מבר הצעה אישית.</p>
-      </div>
+      <div><h2 id="dest-h">היעדים שכולם טסים אליהם</h2></div>
       <div class="dest-filters" id="dest-filters" role="group" aria-label="סינון יעדים"></div>
     </div>
-    <div class="dgrid" id="dgrid"></div>
+    <div class="board" id="dgrid"></div>
+  </section>
+
+  <!-- Where to? -->
+  <section class="sec" id="matcher" aria-labelledby="matcher-h">
+    <div class="sec-head"><div><h2 id="matcher-h">עוד לא בחרתם יעד?</h2><p>ארבע שאלות, ושלושה יעדים שמתאימים לכם.</p></div></div>
+    <div class="matcher">
+      <div class="m-groups" id="m-groups"></div>
+      <div class="board m-out" id="m-out" aria-live="polite"></div>
+    </div>
   </section>
 
   <!-- How it works + Comparison -->
   <section class="sec" id="why" aria-labelledby="why-h">
-    <div class="sec-head">
-      <div>
-        <span class="sec-kicker">שקיפות מלאה</span>
-        <h2 id="why-h">ככה זה עובד</h2>
-        <p>שלושה צעדים.</p>
-      </div>
-    </div>
-    <div class="steps3">
-      <div class="step-card">
-        <div class="step-num">1</div>
-        <h3>ממלאים פעם אחת</h3>
-        <p>יעד, תאריכים ומי נוסע. אפשר גם לחלק את החופשה בין כמה ערים.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">2</div>
-        <h3>מלון</h3>
-        <p>הכפתור פותח את אתר ההזמנות של Bar Lvovski Travel, עם העיר והתאריכים. בוחרים חדר, משלמים, והאישור מגיע למייל.</p>
-      </div>
-      <div class="step-card">
-        <div class="step-num">3</div>
-        <h3>טיסה וכל השאר</h3>
-        <p>מחפשים, בוחרים ושולחים הזמנה עם פרטי הנוסעים. בר סוגר אותה מול הספק וחוזר אליכם עם התשלום.</p>
-      </div>
-    </div>
+    <div class="sec-head"><div><h2 id="why-h">ככה מזמינים</h2></div></div>
+    <ol class="how">
+      <li><h3>מחפשים</h3><p>יעד, תאריכים ומי נוסע. המחיר שאתם רואים הוא המחיר שתשלמו.</p></li>
+      <li><h3>שולחים הזמנה</h3><p>ממלאים שמות כמו בדרכון. תוך כדקה בודקים מול הספק שיש מקום ושהמחיר לא השתנה.</p></li>
+      <li><h3>משלמים</h3><p data-t="step3">במלון משלמים מיד. בכל השאר בר שולח לכם את התשלום. עד אז לא חויבתם בכלום.</p></li>
+    </ol>
     <div class="cmp">
-      <div class="cmp-col bar-col">
-        <h3>מתי שווה להתייעץ עם בר</h3>
-        <ul>
-          <li><span>✓</span><span>מצאתם מלון באתר אחר ורוצים שיבדוק אם יש מחיר סוכן נמוך יותר.</span></li>
-          <li><span>✓</span><span>משפחה גדולה, חדרים מחוברים או יותר מ־9 נוסעים.</span></li>
-          <li><span>✓</span><span>טיסות, חבילות, רכב, טיול מאורגן או כרטיסים למשחק ולהופעה.</span></li>
-          <li><span>✓</span><span>סתם רוצים דעה על המלון או על האזור לפני שמשלמים.</span></li>
-        </ul>
-      </div>
-      <div class="cmp-col">
-        <h3>מה סוגרים לבד</h3>
-        <ul>
-          <li><span>✓</span><span>מלון בכל עיר, עד 4 חדרים, גם עם ילדים.</span></li>
-          <li><span>✓</span><span>כמה ערים בחופשה אחת, עם מלון לכל עיר.</span></li>
-          <li><span>✓</span><span>הכול 24 שעות ביממה, גם בשבת וחג.</span></li>
-        </ul>
-      </div>
+      <div><h3>סוגרים לבד</h3>
+        <ul><li>מלון בכל עיר, עד 4 חדרים, גם עם ילדים.</li><li>כמה ערים בחופשה אחת, עם מלון לכל עיר.</li><li data-t="alone" hidden>טיסה למבוגרים, מהחיפוש ועד התשלום.</li><li>בכל שעה, גם בשבת וחג.</li></ul></div>
+      <div><h3>מדברים עם בר</h3>
+        <ul><li>מצאתם מלון באתר אחר ורוצים שיבדוק מחיר סוכן.</li><li>משפחה גדולה, חדרים מחוברים או יותר מ־9 נוסעים.</li><li>טיול מאורגן, או כרטיסים למשחק ולהופעה.</li><li>רוצים דעה על המלון או על האזור לפני שמשלמים.</li></ul></div>
     </div>
   </section>
 
   <!-- VIP Deals -->
   <section class="vip" aria-labelledby="vip-h">
     <div>
-      <h2 id="vip-h">רוצים לתפוס דילים סיטונאיים לפני כולם?</h2>
-      <p>שלחו לבר הודעה קצרה בוואטסאפ ("היי בר, אשמח להצטרף לדילים") וקבלו מדי שבוע מציאות אמיתיות של מלונות 5★, סופ"שים באירופה וחבילות ספורט.</p>
+      <h2 id="vip-h">דילים בוואטסאפ</h2>
+      <p>שולחים לבר הודעה, והוא מצרף אתכם לרשימה: מלונות, סופי שבוע באירופה וחבילות ספורט.</p>
     </div>
     <a class="wa" style="padding:12px 22px;font-size:15px" href="https://wa.me/972556630709?text=%D7%94%D7%99%D7%99%20%D7%91%D7%A8%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%93%D7%99%D7%9C%D7%99%D7%9D%20%D7%97%D7%9E%D7%99%D7%9D%20%D7%91%D7%95%D7%95%D7%90%D7%98%D7%A1%D7%90%D7%A4" target="_blank" rel="noopener">הצטרפות בוואטסאפ</a>
   </section>
@@ -623,14 +458,13 @@ footer a:hover{text-decoration:underline}
   <section class="sec" id="faq" aria-labelledby="faq-h">
     <div class="sec-head">
       <div>
-        <span class="sec-kicker">שאלות נפוצות</span>
         <h2 id="faq-h">לפני שמזמינים</h2>
       </div>
     </div>
     <div class="faq">
       <details open>
         <summary>מה אפשר להזמין בלי לדבר עם בר?</summary>
-        <p>מלונות. בוחרים עיר ותאריכים, ומזמינים ומשלמים באתר ההזמנות של Bar Lvovski Travel, בלי להירשם. טיסות, חבילות, רכב, טיולים וכרטיסים עוברים כרגע דרך בר.</p>
+        <p data-t="faq1">מלונות. בוחרים עיר ותאריכים, ומזמינים ומשלמים באתר ההזמנות של Bar Lvovski Travel, בלי להירשם. טיסות, חבילות, רכב, טיולים וכרטיסים עוברים כרגע דרך בר.</p>
       </details>
       <details>
         <summary>הזמנתי מלון לבד ויש בעיה. למי פונים?</summary>
@@ -682,9 +516,10 @@ footer a:hover{text-decoration:underline}
 </div>
 
 <footer>
-  <b>Bar Lvovski Travel</b> · המחירים בש"ח, לפי זמן החיפוש · הזמנה נסגרת רק אחרי שבר אישר אותה מול הספק · התשלום נעשה אצל הספק, לא כאן<br>
-  בר לבובסקי, עוסק פטור 326666864, חיים בר לב 19, רמת גן · <a href="tel:+972556630709" dir="ltr">055-663-0709</a> · <a href="mailto:barusik.official@gmail.com">barusik.official@gmail.com</a><br>
-  <a href="/he/terms/">תנאי שימוש</a> · <a href="/he/accessibility/">הצהרת נגישות</a> · <a href="/he/privacy/">מדיניות פרטיות</a> · <a href="/">Barusik Platforms</a>
+  <p><b>Bar Lvovski Travel</b></p>
+  <p data-t="foot">המחירים בשקלים, לפי זמן החיפוש. ההזמנה נסגרת רק אחרי שבר אישר אותה מול הספק. התשלום נעשה אצל הספק, לא כאן.</p>
+  <p>בר לבובסקי, עוסק פטור 326666864, חיים בר לב 19, רמת גן. <a href="tel:+972556630709" dir="ltr">055-663-0709</a>, <a href="mailto:barusik.official@gmail.com">barusik.official@gmail.com</a></p>
+  <p style="display:flex;flex-wrap:wrap;gap:4px 22px"><a href="/he/terms/">תנאי שימוש</a> <a href="/he/accessibility/">הצהרת נגישות</a> <a href="/he/privacy/">מדיניות פרטיות</a> <a href="/">Barusik Platforms</a></p>
 </footer>
 
 <dialog id="dlg" aria-labelledby="dlgh"><div style="position:relative"><button class="x" type="button" aria-label="סגירה" id="dlgx">✕</button><div id="dlgc"></div></div></dialog>
@@ -706,6 +541,7 @@ const say=t=>{const l=$('#live');l.textContent='';setTimeout(()=>{l.textContent=
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const heD=s=>s?new Date(s+'T12:00:00').toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}):'';
 const TODAY=iso(new Date());
+let AUTO=false; // the server also opens flight orders by itself, and the payment page comes to this page
 let ONLINE=null,PC=false,CLOUD=false,SHOWN_MODE=null; // CLOUD: the server that works around the clock. PC: Bar's computer, which can also search hotels
 
 // Destinations people from Israel fly to most. Code | Hebrew | English
@@ -986,7 +822,7 @@ function beatForm(){
   const S=STATE.beat;
   $('#panel').innerHTML=formShell('bf-beat',`
     <div class="beat-banner">
-      <span style="font-size:20px" aria-hidden="true">🔥</span>
+      
       <div><b>שובר מחירים · בדיקת מחיר סוכן חינם:</b> מצאתם מלון באחד מאתרי הנסיעות המובילים בעולם? הדביקו קישור או כתבו שם מלון והמחיר שראיתם. בר יבדוק במערכות הסיטונאים — אם יש לנו מחיר זול יותר, חסכתם כסף. אם לא, נאמר לכם בכנות להזמין שם.</div>
     </div>
     ${field('קישור למלון (מכל אתר נסיעות — לא חובה)',`<input id="burl" type="url" dir="ltr" value="${esc(S.url)}" placeholder="https://..." maxlength="500">`,2)}
@@ -999,7 +835,7 @@ function beatForm(){
     ${field('חדרים',`<select id="brm">${opts([[1,'חדר 1'],[2,'2 חדרים'],[3,'3 חדרים'],[4,'4+ חדרים']],S.rooms)}</select>`)}
     ${field('בסיס אירוח',`<select id="bbrd">${opts([['לינה בלבד','לינה בלבד'],['ארוחת בוקר','ארוחת בוקר'],['חצי פנסיון','חצי פנסיון'],['הכל כלול','הכל כלול']],S.board)}</select>`)}
     ${field('המחיר שראיתם באתר האחר',`<div style="display:flex;gap:6px"><input id="bpr" type="number" min="100" max="200000" value="${esc(S.price)}" placeholder="למשל 4200" style="flex:1"><select id="bcur" style="width:74px;flex:0 0 auto">${opts([['₪','₪'],['$','$'],['€','€']],S.cur)}</select></div>`)}
-    <div class="row2"><label><input type="checkbox" id="bfc" ${S.freeCancel?'checked':''}> חשוב לי ביטול חינם</label></div>`,'בדוק לי מחיר סוכן חינם ←','gold-btn');
+    <div class="row2"><label><input type="checkbox" id="bfc" ${S.freeCancel?'checked':''}> חשוב לי ביטול חינם</label></div>`,'לבדוק לי מחיר סוכן, חינם','gold-btn');
 
   const checkUrl=()=>{
     const p=parseBookingUrl($('#burl').value);
@@ -1033,7 +869,7 @@ function beatForm(){
       S.freeCancel?'דרישה: ביטול חינם':'ביטול: גמיש',
       S.url?`קישור: ${S.url}`:''
     ].filter(Boolean);
-    book({kind:'hotels',title,search,lines,price:null,badge:'🔥 בדיקת שובר מחירים חינם'});
+    book({kind:'hotels',title,search,lines,price:null,badge:'בדיקת שובר מחירים חינם'});
   };
 }
 
@@ -1201,7 +1037,7 @@ const whoText=()=>`${DIY.adults===1?'מבוגר אחד':DIY.adults+' מבוגר�
 function diyForm(){
   const S=DIY,hot=[['ATH','אתונה'],['ROM','רומא'],['PRG','פראג'],['BUD','בודפשט'],['LJU','לובליאנה'],['DXB','דובאי'],['LCA','לרנקה'],['BKK','בנגקוק']];
   $('#panel').innerHTML=formShell('df',`
-    <p class="note diy-lead"><b>ממלאים פעם אחת.</b> את המלון מזמינים ומשלמים לבד, בכל שעה. לטיסה בר שולח מחיר סופי.</p>
+    <p class="note diy-lead"><b>ממלאים פעם אחת.</b> <span data-t="diy">${AUTO?TXT.diy:'את המלון מזמינים ומשלמים לבד, בכל שעה. לטיסה בר שולח מחיר סופי.'}</span></p>
     ${field('מאיפה',`<select id="dfrom">${opts([['TLV','תל אביב'],['ETM','אילת (רמון)']],S.from)}</select>`)}
     ${field('לאן',`<input id="dto" value="${esc(destTitle()||TYPED)}" placeholder="עיר או יעד">`,1)}
     ${field('יציאה',`<input type="date" id="ddep" min="${TODAY}" value="${S.dep}">`)}
@@ -1332,7 +1168,7 @@ function selfForm(){
 // ---------- Concierge Fallback Form (when Bar's PC is offline) ----------
 const RQ={from:'תל אביב',to:'',dep:D21,ret:D26,round:true,pax:2,cls:1,dest:'',cin:D21,cout:D26,guests:2,place:'',cfrom:D21,cto:D26,age:30,pdest:'',pfrom:D21,pto:D26,adults:2,tdest:'',month:TODAY.slice(0,7),what:'',kfrom:iso(add(new Date(),1)),kto:iso(add(new Date(),60))};
 function conciergeBar(){
-  return`<div class="concierge-bar" role="status"><span style="font-size:19px" aria-hidden="true">🧭</span><span style="flex:1"><b>מצב סוכן אישי פעיל:</b> ממלאים את הפרטים ב-20 שניות — בר בודק עבורכם במערכות הסיטונאים וחוזר בוואטסאפ עם ההצעות המשתלמות ביותר.</span><button type="button" class="chip" id="try-beat-btn" style="background:var(--gold-bg);border-color:var(--gold-line);color:#8A5A00">🔥 יש לי לינק למלון</button></div>`;
+  return`<div class="concierge-bar" role="status"><span style="font-size:19px" aria-hidden="true">🧭</span><span style="flex:1"><b>מצב סוכן אישי פעיל:</b> ממלאים את הפרטים ב-20 שניות — בר בודק עבורכם במערכות הסיטונאים וחוזר בוואטסאפ עם ההצעות המשתלמות ביותר.</span><button type="button" class="chip" id="try-beat-btn" style="background:var(--gold-bg);border-color:var(--gold-line);color:#8A5A00">יש לי לינק למלון</button></div>`;
 }
 function requestForm(){
   const S=RQ,dl=`<datalist id="airs">${AIR.map(a=>`<option value="${esc(a.h)}"></option>`).join('')}</datalist>`;
@@ -1399,7 +1235,7 @@ async function job(kind,params,ms){
   }
   throw new Error('timeout');
 }
-async function online(){try{const sb=await client();const{data}=await sb.rpc('travel_status');CLOUD=!!(data&&data.cloud);PC=!!(data&&(data.pc??data.online));return CLOUD||PC}catch{CLOUD=PC=false;return false}}
+async function online(){try{const sb=await client();const{data}=await sb.rpc('travel_status');CLOUD=!!(data&&data.cloud);AUTO=!!(data&&data.auto);PC=!!(data&&(data.pc??data.online));return CLOUD||PC}catch{CLOUD=PC=AUTO=false;return false}}
 const MODE=()=>ONLINE===null?null:`${CLOUD}${PC}`;
 // hotels have a live list only through Bar's computer
 const live=()=>TAB==='hotels'?PC:ONLINE;
@@ -1522,16 +1358,16 @@ function packagesForm(){
   const S=STATE.packages;
   $('#panel').innerHTML=formShell('pf',`
     ${field('יעד',`<input id="pd" value="${esc(S.name)}" placeholder="למשל: אתונה, דובאי, פראג">`,1)}
-    ${field('יציאה',`<select id="pdep" disabled><option value="">קודם בוחרים יעד</option></select>`)}
-    ${field('חזרה',`<select id="pret" disabled><option value="">קודם בוחרים יציאה</option></select>`)}
+    ${field('יציאה',`<select id="pdep" disabled><option value="">קודם יעד</option></select>`)}
+    ${field('חזרה',`<select id="pret" disabled><option value="">קודם יציאה</option></select>`)}
     ${field('נוסעים (חדר אחד)',`<select id="pad">${opts(nums(1,6),S.adults)}</select>`)}
     <p class="note">החבילות כוללות טיסה + מלון. מוצגים רק תאריכים שיש בהם חבילות; ליד כל תאריך — המחיר ההתחלתי לאדם.</p>`,'חיפוש חבילות');
   const fmt=d=>{const t=pd(d.date);return`${t.getDate()}.${t.getMonth()+1} (${'אבגדהוש'[t.getDay()]}׳)${d.price?` · ₪${nf(d.price)}`:''}`};
-  const loadRet=async()=>{const r=$('#pret');if(!S.dep){r.disabled=true;r.innerHTML='<option value="">קודם בוחרים יציאה</option>';return}
+  const loadRet=async()=>{const r=$('#pret');if(!S.dep){r.disabled=true;r.innerHTML='<option value="">קודם יציאה</option>';return}
     r.disabled=true;r.innerHTML='<option>טוען…</option>';let d=[];try{d=(await get('/pkgdates',{code:S.code,dep:S.dep})).data||[]}catch{}d=d.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date));d.sort((x,y)=>x.date<y.date?-1:1);
     if(!$('#pret'))return;r.innerHTML=d.length?d.map(x=>`<option value="${esc(x.date)}" ${x.date===S.ret?'selected':''}>${esc(fmt(x))}</option>`).join(''):'<option value="">אין חזרה זמינה</option>';r.disabled=!d.length;
     S.ret=d.some(x=>x.date===S.ret)?S.ret:(d[0]?.date||'')};
-  const loadDep=async()=>{const s=$('#pdep');if(!S.code){s.disabled=true;s.innerHTML='<option value="">קודם בוחרים יעד</option>';loadRet();return}
+  const loadDep=async()=>{const s=$('#pdep');if(!S.code){s.disabled=true;s.innerHTML='<option value="">קודם יעד</option>';loadRet();return}
     s.disabled=true;s.innerHTML='<option>טוען תאריכים…</option>';let d=[];try{d=(await get('/pkgdates',{code:S.code})).data||[]}catch{}d=d.filter(x=>x&&/^\d{4}-\d\d-\d\d$/.test(x.date));const soon=iso(add(new Date(),2));d=d.filter(x=>x.date>=soon).sort((x,y)=>x.date<y.date?-1:1);
     if(!$('#pdep'))return;s.innerHTML=d.length?d.map(x=>`<option value="${esc(x.date)}" ${x.date===S.dep?'selected':''}>${esc(fmt(x))}</option>`).join(''):'<option value="">אין כרגע חבילות ליעד הזה</option>';s.disabled=!d.length;
     S.dep=d.some(x=>x.date===S.dep)?S.dep:(d[0]?.date||'');loadRet()};
@@ -1598,7 +1434,7 @@ function updateDock(){
   $('#sltxt').innerHTML=`<b>${SAVED.length}</b> ${SAVED.length===1?'אפשרות שמורה':'אפשרויות שמורות'} להשוואה (עד 3)`;
   dock.classList.add('show');
 }
-$('#slclr').onclick=()=>{SAVED=[];updateDock();document.querySelectorAll('.item.saved').forEach(e=>e.classList.remove('saved'));document.querySelectorAll('.save-btn.on').forEach(b=>{b.classList.remove('on');b.textContent='☆ השווה'})};
+$('#slclr').onclick=()=>{SAVED=[];updateDock();document.querySelectorAll('.item.saved').forEach(e=>e.classList.remove('saved'));document.querySelectorAll('.save-btn.on').forEach(b=>{b.classList.remove('on');b.textContent='לשמור להשוואה'})};
 $('#slsend').onclick=()=>{
   if(!SAVED.length||!CUR)return;
   const lines=SAVED.map((s,idx)=>`אפשרות ${idx+1}: ${s.name||'הצעה'} · ₪${nf(off(s.price))} · ${s.lines.slice(0,3).join(' | ')}`);
@@ -1633,7 +1469,7 @@ async function search(params,label,title){
 function renderResultsShell(){
   $('#out').innerHTML=`
     <div class="res-bar">
-      <h2><span id="rcnt">${nf(RAW.length)}</span> תוצאות · <span style="font-weight:500;color:var(--mute)">${esc(CUR.label)}</span></h2>
+      <h2><span id="rcnt">${nf(RAW.length)}</span> תוצאות <span style="display:block;font-weight:400;font-size:17px;color:var(--mute)">${esc(CUR.label)}</span></h2>
       <div class="res-tools">
         <input id="rq" placeholder="סינון לפי שם / חברה…" aria-label="סינון תוצאות">
         <button type="button" class="sort-btn ${RSORT==='orig'?'on':''}" data-s="orig">מומלץ</button>
@@ -1675,6 +1511,12 @@ function view(x){
   return{name,lines,pic,logos:SINGLE[k]?(pic===img?logos:[]).slice(0,1):logos.slice(0,2)};
 }
 
+// "הלוך יום ד׳ 3.2 · יציאה 05:20 מ־TLV · נחיתה 13:05 ב־LJU · עצירה אחת (WAW) · 8:45 שעות · LOT" → a leg with big times; any other line stays as it is
+function legHTML(l){
+  const m=/^(הלוך|חזור) (.+?) · יציאה (\d\d:\d\d) מ־([A-Z]{3}) · נחיתה (\d\d:\d\d) ב־([A-Z]{3})([^·]*)(?: · (.*))?$/.exec(l);if(!m)return'';
+  const rest=(m[8]||'').split(' · ').filter(Boolean),stop=rest.shift()||'';
+  return`<div class="leg"><span class="way">${m[1]} <small>${esc(m[2])}</small></span><span class="stop"><b>${m[3]}</b><small>${esc(airName(m[4]))}</small></span><span class="path">${esc(stop)}<i aria-hidden="true"></i>${esc(rest.join(', '))}</span><span class="stop"><b>${m[5]}</b><small>${esc(airName(m[6])+m[7])}</small></span></div>`;
+}
 function more(){
   const list=$('#list');const part=RES.slice(SHOWN,SHOWN+10);
   list.insertAdjacentHTML('beforeend',part.map((x,j)=>{
@@ -1682,11 +1524,11 @@ function more(){
     return`<article class="item${isSaved?' saved':''}" tabindex="-1" id="r-${i}" aria-label="${esc(v.name||'אפשרות '+(i+1))}">
       ${v.pic?`<img class="pic" src="${esc(v.pic)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}
       ${!v.pic&&v.logos.length?`<div class="logos">${v.logos.map(s=>`<img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>`:''}
-      <div class="body${typeof x.name==='string'&&/flights|packages/.test(CUR.kind)?' rows':''}">${v.name?`<b>${esc(v.name)}</b>`:''}${v.lines.map(l=>`<span>${esc(l)}</span>`).join('<span aria-hidden="true" style="color:#B9C6D8">·</span>')}</div>
+      <div class="body${typeof x.name==='string'&&/flights|packages/.test(CUR.kind)?' rows':''}">${v.name?`<b>${esc(v.name)}</b>`:''}${v.lines.map(legHTML).join('')}${v.lines.filter(l=>!legHTML(l)).map(l=>`<span>${esc(l)}</span>`).join('<span aria-hidden="true" style="color:#8D98A5">·</span>')}</div>
       <div class="buy">
         <div class="price">${priceHTML(+x.price||0)}<small>${PRICE_NOTE[CUR.kind]||''}</small></div>
         <button class="go" data-i="${i}" aria-label="להזמין: ${esc(v.name||'אפשרות '+(i+1))}, ₪${nf(off(+x.price||0))}">להזמין</button>
-        <button type="button" class="save-btn${isSaved?' on':''}" data-sv="${i}">${isSaved?'★ שמור להשוואה':'☆ השווה'}</button>
+        <button type="button" class="save-btn${isSaved?' on':''}" data-sv="${i}">${isSaved?'נשמר להשוואה':'לשמור להשוואה'}</button>
       </div>
     </article>`;
   }).join(''));
@@ -1698,11 +1540,11 @@ function more(){
   list.querySelectorAll('button[data-sv]').forEach(b=>b.onclick=()=>{
     const idx=+b.dataset.sv;const x=RES[idx];const v=view(x);
     const pos=SAVED.findIndex(s=>s._id===x._id);
-    if(pos>=0){SAVED.splice(pos,1);b.classList.remove('on');b.textContent='☆ השווה';$('#r-'+idx)?.classList.remove('saved')}
+    if(pos>=0){SAVED.splice(pos,1);b.classList.remove('on');b.textContent='לשמור להשוואה';$('#r-'+idx)?.classList.remove('saved')}
     else{
       if(SAVED.length>=3){say('אפשר לשמור עד 3 אפשרויות להשוואה');return}
       SAVED.push({_id:x._id,name:v.name||CUR.title,price:+x.price||0,lines:v.lines});
-      b.classList.add('on');b.textContent='★ שמור להשוואה';$('#r-'+idx)?.classList.add('saved');
+      b.classList.add('on');b.textContent='נשמר להשוואה';$('#r-'+idx)?.classList.add('saved');
     }
     updateDock();
   });
@@ -1714,61 +1556,51 @@ function more(){
 const DESTS=[
   {id:'dubai',name:'דובאי',en:'Dubai',air:'DXB',flight:'3.5 שעות',tag:'יוקרה וריזורטים',cat:['luxury','family','kosher'],
     who:['couple','family','friends','group'],vibe:['luxury','beach','kosher','city'],budget:['mid','high','vip'],dur:['short','week'],
-    range:'₪3,200–₪7,500 לאדם',grad:'linear-gradient(135deg,#0B1F3F 0%,#1E4E79 55%,#C78A28 100%)',
-    why:'מלונות 5★ מהטובים בעולם, קניונים, פארקי מים, אוכל כשר בשפע ומזג אוויר מושלם מאוקטובר עד אפריל.',
-    insider:'יתרון הסוכן: בדובאי פערי המחיר בין מערכות הסיטונאים לאתרי הנסיעות הגדולים במלונות 5★ הם מהגבוהים בעולם — שווה במיוחד לבדוק לפני הזמנה.'},
+    range:'₪3,200–₪7,500 לאדם',
+    why:'מלונות 5★ מהטובים בעולם, קניונים, פארקי מים, אוכל כשר בשפע ומזג אוויר מושלם מאוקטובר עד אפריל.'},
   {id:'athens',name:'אתונה',en:'Athens',air:'ATH',flight:'2 שעות',tag:'קרוב וזול',cat:['short','city','kosher'],
     who:['couple','friends','solo','family'],vibe:['city','kosher'],budget:['low','mid'],dur:['short'],
-    range:'₪1,600–₪3,200 לאדם',grad:'linear-gradient(135deg,#0C356A 0%,#1868AE 60%,#4BA3E3 100%)',
-    why:'סופ"ש קצר של טברנות, שווקים, שופינג ומלונות בוטיק במרכז העיר — שעתיים טיסה בלבד.',
-    insider:'יתרון הסוכן: בר מתאים מלונות במיקום מנצח (סינטגמה/מונסטיראקי) וחבילות סופ"ש עם טיסות נוחות.'},
-  {id:'rhodes',name:'רודוס / כרתים',en:'Greece Islands',air:'RHO',flight:'1.5 שעות',tag:'משפחות ובטן-גב',cat:['short','family','luxury'],
+    range:'₪1,600–₪3,200 לאדם',
+    why:'סופ"ש קצר של טברנות, שווקים, שופינג ומלונות בוטיק במרכז העיר — שעתיים טיסה בלבד.'},
+  {id:'rhodes',name:'רודוס וכרתים',en:'Greece Islands',air:'RHO',flight:'1.5 שעות',tag:'משפחות ובטן-גב',cat:['short','family','luxury'],
     who:['family','couple','friends','group'],vibe:['beach','luxury'],budget:['low','mid','high'],dur:['short','week'],
-    range:'₪2,200–₪5,200 לאדם',grad:'linear-gradient(135deg,#0B4F6C 0%,#158A9B 60%,#38BDF8 100%)',
-    why:'ריזורטים "הכל כלול", פארקי מים לילדים וחופים צלולים במרחק טיסה קצרצרה.',
-    insider:'יתרון הסוכן: בחדרי משפחה ו-2 חדרים מחוברים בריזורטים ביוון, מחירי הסיטונאים חוסכים מאות עד אלפי שקלים.'},
+    range:'₪2,200–₪5,200 לאדם',
+    why:'ריזורטים "הכל כלול", פארקי מים לילדים וחופים צלולים במרחק טיסה קצרצרה.'},
   {id:'prague',name:'פראג',en:'Prague',air:'PRG',flight:'4 שעות',tag:'קרוב וזול',cat:['short','city','kosher'],
     who:['couple','friends','solo'],vibe:['city','kosher'],budget:['low','mid'],dur:['short','week'],
-    range:'₪2,000–₪3,800 לאדם',grad:'linear-gradient(135deg,#2C1E4A 0%,#5B3A70 55%,#B86B52 100%)',
-    why:'עיר אירופאית קלאסית, רומנטית, נגישה וזולה במיוחד למסעדות, קניות ובתי מלון מרכזיים.',
-    insider:'יתרון הסוכן: שילוב מלונות 4–5★ במרכז העיר העתיקה במחירים שנדיר למצוא באתרים רגילים.'},
+    range:'₪2,000–₪3,800 לאדם',
+    why:'עיר אירופאית קלאסית, רומנטית, נגישה וזולה במיוחד למסעדות, קניות ובתי מלון מרכזיים.'},
   {id:'budapest',name:'בודפשט',en:'Budapest',air:'BUD',flight:'3.5 שעות',tag:'קרוב וזול',cat:['short','city','kosher'],
     who:['couple','friends','family','solo'],vibe:['city','kosher'],budget:['low','mid'],dur:['short'],
-    range:'₪1,800–₪3,400 לאדם',grad:'linear-gradient(135deg,#1B2845 0%,#3A506B 55%,#C07A38 100%)',
-    why:'מרחצאות חמים, רובע יהודי תוסס עם אוכל כשר מעולה, חיי לילה ומחירים נוחים מאוד.',
-    insider:'יתרון הסוכן: מלונות ספא ובוטיק באזור הרובע היהודי והדנובה במחיר סיטונאי.'},
+    range:'₪1,800–₪3,400 לאדם',
+    why:'מרחצאות חמים, רובע יהודי תוסס עם אוכל כשר מעולה, חיי לילה ומחירים נוחים מאוד.'},
   {id:'rome',name:'רומא',en:'Rome',air:'ROM',flight:'3.5 שעות',tag:'עיר ואוכל',cat:['short','city'],
     who:['couple','family','friends'],vibe:['city','luxury'],budget:['mid','high'],dur:['short','week'],
-    range:'₪2,600–₪5,000 לאדם',grad:'linear-gradient(135deg,#4A1C1C 0%,#8C3B2B 55%,#D4933E 100%)',
-    why:'אוכל איטלקי, היסטוריה בכל פינה ואווירה שאין בשום עיר אחרת באירופה.',
-    insider:'יתרון הסוכן: ברומא חשוב מאוד לבחור שכונה נכונה ומיזוג/מעלית — בר מסנן מלונות בעייתיים מראש.'},
+    range:'₪2,600–₪5,000 לאדם',
+    why:'אוכל איטלקי, היסטוריה בכל פינה ואווירה שאין בשום עיר אחרת באירופה.'},
   {id:'barcelona',name:'ברצלונה ומדריד',en:'Spain & Football',air:'BCN',flight:'4.5 שעות',tag:'ספורט והופעות',cat:['sports','city'],
     who:['friends','couple','family','group'],vibe:['sports','city'],budget:['mid','high'],dur:['short','week'],
-    range:'₪3,200–₪6,800 לאדם',grad:'linear-gradient(135deg,#11204A 0%,#1E40AF 50%,#B91C1C 100%)',
-    why:'כדורגל מהליגה הספרדית וליגת האלופות, הופעות ענק, שופינג וחופים.',
-    insider:'יתרון הסוכן: כרטיסים מאומתים למשחקים והופעות (בלי סיכון לזיופים!) בחבילה אחת עם טיסה ומלון.'},
+    range:'₪3,200–₪6,800 לאדם',
+    why:'כדורגל מהליגה הספרדית וליגת האלופות, הופעות ענק, שופינג וחופים.'},
   {id:'london',name:'לונדון',en:'London',air:'LON',flight:'5 שעות',tag:'ספורט והופעות',cat:['sports','city','luxury'],
     who:['couple','friends','family','solo'],vibe:['sports','city','luxury'],budget:['mid','high','vip'],dur:['short','week'],
-    range:'₪3,800–₪8,000 לאדם',grad:'linear-gradient(135deg,#111827 0%,#1F3A5F 55%,#7C2D12 100%)',
-    why:'פרמייר ליג, מחזות זמר בווסט אנד, שופינג ומסעדות ברמה עולמית.',
-    insider:'יתרון הסוכן: מלונות במרכז לונדון יקרים מאוד באתרי הנסיעות הגדולים — כאן בדיקת מחיר סוכן חוסכת משמעותית.'},
-  {id:'thailand',name:'תאילנד (בנגקוק / פוקט / קוסמוי)',en:'Thailand',air:'BKK',flight:'11 שעות',tag:'רחוק ואקזוטי',cat:['exotic','luxury','family'],
+    range:'₪3,800–₪8,000 לאדם',
+    why:'פרמייר ליג, מחזות זמר בווסט אנד, שופינג ומסעדות ברמה עולמית.'},
+  {id:'thailand',name:'תאילנד',en:'Thailand',air:'BKK',flight:'11 שעות',tag:'רחוק ואקזוטי',cat:['exotic','luxury','family'],
     who:['couple','family','friends','solo'],vibe:['beach','nature','luxury'],budget:['high','vip'],dur:['week','long'],
-    range:'₪6,500–₪13,000 לאדם',grad:'linear-gradient(135deg,#064E3B 0%,#0E7490 55%,#D97706 100%)',
-    why:'איים טרופיים, ריזורטים מפנקים עם בריכה פרטית, אוכל מדהים ותמורה אדירה לכסף.',
-    insider:'יתרון הסוכן: תכנון מסלול מרובה יעדים + ריזורטים 5★ בפוקט וקוסמוי במחירי סיטונאים.'},
-  {id:'alps',name:'וינה / אוסטריה / שווייץ',en:'Alps & Nature',air:'VIE',flight:'3.5 שעות',tag:'טבע וסקי',cat:['family','exotic'],
+    range:'₪6,500–₪13,000 לאדם',
+    why:'איים טרופיים, ריזורטים מפנקים עם בריכה פרטית, אוכל מדהים ותמורה אדירה לכסף.'},
+  {id:'alps',name:'וינה והאלפים',en:'Alps & Nature',air:'VIE',flight:'3.5 שעות',tag:'טבע וסקי',cat:['family','exotic'],
     who:['family','couple','friends','group'],vibe:['nature','luxury'],budget:['mid','high','vip'],dur:['week','long'],
-    range:'₪3,600–₪8,500 לאדם',grad:'linear-gradient(135deg,#0F2942 0%,#1E5277 55%,#64A6BD 100%)',
-    why:'אגמים, הרים, סקי בחורף, פארקי טבע בקיץ וטיולי רכב משפחתיים חלומיים.',
-    insider:'יתרון הסוכן: סגירת רכב משפחתי גדול + מלונות אלפיניים מבוקשים בלי להיתקע בלי זמינות.'}
+    range:'₪3,600–₪8,500 לאדם',
+    why:'אגמים, הרים, סקי בחורף, פארקי טבע בקיץ וטיולי רכב משפחתיים חלומיים.'}
 ];
 
 const M_CFG=[
-  {k:'who',t:'1. מי טס?',opts:[['couple','💑 זוג'],['family','👨‍👩‍👧‍👦 משפחה'],['friends','🎉 חברים'],['solo','🎒 סולו'],['group','👥 קבוצה / עבודה']]},
-  {k:'vibe',t:'2. מה הסגנון?',opts:[['beach','🏖️ בטן-גב וריזורט'],['city','🛍️ עיר ואוכל'],['luxury','✨ יוקרה ופינוק'],['sports','⚽ ספורט והופעות'],['nature','🏔️ טבע והרפתקה'],['kosher','✡️ כשר / מסורת']]},
-  {k:'budget',t:'3. תקציב משוער לאדם?',opts:[['low','עד ₪2,500'],['mid','₪2,500–₪4,500'],['high','₪4,500–₪8,000'],['vip','₪8,000+ פרימיום']]},
-  {k:'dur',t:'4. משך החופשה?',opts:[['short','סופ"ש (3–4 לילות)'],['week','שבוע (5–7 לילות)'],['long','ארוך (10+ ימים)']]}
+  {k:'who',t:'מי טס?',opts:[['couple','זוג'],['family','משפחה'],['friends','חברים'],['solo','סולו'],['group','קבוצה / עבודה']]},
+  {k:'vibe',t:'איזו חופשה?',opts:[['beach','בטן-גב וריזורט'],['city','עיר ואוכל'],['luxury','יוקרה ופינוק'],['sports','ספורט והופעות'],['nature','טבע והרפתקה'],['kosher','כשר / מסורת']]},
+  {k:'budget',t:'תקציב לאדם',opts:[['low','עד ₪2,500'],['mid','₪2,500–₪4,500'],['high','₪4,500–₪8,000'],['vip','₪8,000 ומעלה']]},
+  {k:'dur',t:'לכמה זמן?',opts:[['short','סופ"ש (3–4 לילות)'],['week','שבוע (5–7 לילות)'],['long','ארוך (10+ ימים)']]}
 ];
 const M_STATE={who:'couple',vibe:'luxury',budget:'mid',dur:'short'};
 
@@ -1790,23 +1622,18 @@ function renderMatcher(){
     return{d,s:Math.min(99,s)};
   }).sort((a,b)=>b.s-a.s).slice(0,3);
 
-  const lbl=(k,v)=>(M_CFG.find(x=>x.k===k).opts.find(o=>o[0]===v)||['',v])[1].replace(/^[^\s]+\s/,'');
+  const lbl=(k,v)=>(M_CFG.find(x=>x.k===k).opts.find(o=>o[0]===v)||['',v])[1];
   const summary=`${lbl('who',M_STATE.who)} · ${lbl('vibe',M_STATE.vibe)} · ${lbl('budget',M_STATE.budget)} · ${lbl('dur',M_STATE.dur)}`;
-  $('#m-out').innerHTML=`
-    <div class="m-out-head"><b>✦ 3 ההמלצות המובילות עבורכם</b><small>${esc(summary)}</small></div>
-    ${scored.map(({d,s})=>`
+  $('#m-out').innerHTML=scored.map(({d})=>`
       <div class="m-card">
-        <div class="m-card-top"><b>${esc(d.name)}</b><span class="m-badge">התאמה ${s}%</span></div>
-        <div class="m-meta">✈️ ${esc(d.flight)} מנתב"ג · טווח משוער: ${esc(d.range)}</div>
-        <div class="m-tip">${esc(d.insider)}</div>
-        <div class="m-card-act">
-          <button type="button" class="m-pri" data-ms="${d.id}">להזמין לבד</button>
-          <button type="button" class="m-sec" data-mq="${d.id}">להתייעץ עם בר</button>
-        </div>
-      </div>`).join('')}`;
+        <h3>${esc(d.name)}</h3>
+        <p class="m-meta">${esc(d.flight)} טיסה, בערך ${esc(d.range)}</p>
+        <p>${esc(d.why)}</p>
+        <div class="dact"><button type="button" class="b1" data-ms="${d.id}">לתכנן</button><button type="button" class="b2" data-mq="${d.id}">לשאול את בר</button></div>
+      </div>`).join('');
   $('#m-out').querySelectorAll('[data-mq]').forEach(b=>b.onclick=()=>{
     const d=DESTS.find(x=>x.id===b.dataset.mq);
-    book({kind:'packages',title:`חופשה מותאמת ל${d.name}`,search:summary,lines:[`יעד מומלץ: ${d.name}`,`פרופיל: ${summary}`,`טווח תקציב: ${d.range}`],price:null,badge:'🧭 בקשה מהתאמת החופשה'});
+    book({kind:'packages',title:`חופשה מותאמת ל${d.name}`,search:summary,lines:[`יעד מומלץ: ${d.name}`,`פרופיל: ${summary}`,`טווח תקציב: ${d.range}`],price:null,badge:'בקשה לבר'});
   });
   $('#m-out').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>jumpDest(b.dataset.ms));
 }
@@ -1819,19 +1646,12 @@ function renderDests(){
   $('#dest-filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{DF=b.dataset.df;renderDests()});
   const list=DF==='all'?DESTS:DESTS.filter(d=>d.cat.includes(DF));
   $('#dgrid').innerHTML=list.map(d=>`
-    <article class="dcard">
-      <div class="dcard-top" style="background:${d.grad}">
-        <span class="dtag">${esc(d.tag)}</span>
-        <h3><span>${esc(d.name)}</span><small>✈️ ${esc(d.flight)}</small></h3>
-      </div>
-      <div class="dcard-body">
-        <p class="dcard-why">${esc(d.why)}</p>
-        <div class="dcard-insider">${esc(d.insider)}</div>
-        <div class="dcard-foot">
-          <button type="button" class="b1" data-ds="${d.id}">להזמין לבד</button>
-          <button type="button" class="b2" data-dq="${d.id}">להתייעץ עם בר</button>
-        </div>
-      </div>
+    <article class="drow">
+      <h3>${esc(d.name)}</h3>
+      <span class="fl">${esc(d.flight)}</span>
+      <p>${esc(d.why)}</p>
+      <span class="rg">${esc(d.range.replace(' לאדם',''))}<small>לאדם, בערך</small></span>
+      <div class="dact"><button type="button" class="b1" data-ds="${d.id}" aria-label="לתכנן חופשה: ${esc(d.name)}">לתכנן</button><button type="button" class="b2" data-dq="${d.id}" aria-label="לשאול את בר על ${esc(d.name)}">לשאול את בר</button></div>
     </article>`).join('');
   $('#dgrid').querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{
     const d=DESTS.find(x=>x.id===b.dataset.dq);
@@ -1856,7 +1676,9 @@ function orderText(o,x){
   if(o.status==='quoted'&&!o.pay)return['ההזמנה מחכה לתשלום',`פרטי התשלום נשלחו אליכם${to}. ${free}`];
   if(o.status==='paid')return['ההזמנה שולמה','בר סוגר את הפרטים האחרונים מול הספק.'];
   if(o.status==='closed')return['ההזמנה סגורה','הכול מסודר. נסיעה טובה!'];
-  if(o.pay)return['ההזמנה מוכנה לתשלום',`המחיר הוא ${nis(o.price)}. התשלום נעשה בדף המאובטח של BeAgent.`];
+  if(o.pay)return['נשאר רק לשלם',`המחיר הוא ${nis(o.price)}. משלמים בדף המאובטח של BeAgent, ספק ההזמנות.`];
+  if(o.open==='opening')return['מזמינים את הטיסה',`יש מקום, והמחיר הוא ${nis(o.price)}.${was} עכשיו רושמים את הנוסעים אצל הספק. זה לוקח עד דקה, ואז מופיע כאן התשלום.`];
+  if(o.open==='held')return['ההזמנה מחכה לבר',`יש מקום, והמחיר הוא ${nis(o.price)}.${was} את ההזמנה הזאת בר מאשר בעצמו. כתבו לו בוואטסאפ, ההודעה כבר מוכנה.`,free];
   switch(o.state){
     case'run':return['בודקים את ההזמנה',`היא כבר נשמרה. עכשיו בודקים מול הספק שיש מקום ושהמחיר לא השתנה. זה לוקח ${o.kind==='tickets'?'עד שתי דקות':'עד דקה'}.`];
     case'ok':return['ההזמנה אושרה',`בדקנו מול הספק: יש מקום, והמחיר הוא ${nis(o.price)}.${was}`+(o.supplier?' הספק עוד צריך לאשר אצלו, וזה לוקח עד 3 ימי עסקים.':''),`נשאר התשלום. בר פותח אותו אצל הספק ושולח אליכם${to}. ${free} אם המחיר ישתנה עד התשלום, נשאל אתכם קודם.`];
@@ -1866,14 +1688,21 @@ function orderText(o,x){
     default:return['ההזמנה אצל בר',`הוא סוגר אותה מול הספק ושולח אליכם את התשלום${to}. ${free}`];
   }
 }
+// sent → checked with the supplier → (flights in the automatic mode: booked) → payment
+function trackHTML(o,run){
+  if(o.status==='cancelled'||o.state==='gone')return'';
+  const book=o.open==='opening'||(AUTO&&o.kind==='flights'&&o.open!=='held'),L=['ההזמנה נשלחה','בדיקה מול הספק',...(book?['הזמנת הטיסה']:[]),'תשלום'],last=L.length-1;
+  const at=o.status==='closed'?last+1:o.pay||o.status==='quoted'||o.status==='paid'?last:o.open==='opening'?2:o.state==='ok'||o.state==='seen'?last:1;
+  return`<ol class="track">${L.map((t,i)=>`<li class="${i<at?'did':i===at?'now'+(run?' busy':''):''}"${i===at?' aria-current="step"':''}>${t}</li>`).join('')}</ol>`;
+}
 function drawOrder(id,o,x){
-  const[h,...ps]=orderText(o,x),run=o.state==='run'&&o.status!=='cancelled',ask=o.state==='price'&&o.status==='new',gone=o.state==='gone'&&o.status==='new';
+  const[h,...ps]=orderText(o,x),opening=o.open==='opening'&&!o.pay,run=(o.state==='run'||opening)&&o.status!=='cancelled',ask=o.state==='price'&&o.status==='new',gone=o.state==='gone'&&o.status==='new';
   const wa=x.wa||`https://wa.me/${WA}?text=${encodeURIComponent(`היי בר, יש לי שאלה על ההזמנה שלי באתר:\n${o.title||''}\n${orderLink(id)}`)}`;
-  $('#dlgc').innerHTML=`<div class="okmsg">${run?'<div class="spin" aria-hidden="true"></div>':''}<h2 id="dlgh" tabindex="-1">${h}</h2>
+  $('#dlgc').innerHTML=`<div class="okmsg"><h2 id="dlgh" tabindex="-1">${h}</h2>${trackHTML(o,run)}
     ${o.title?`<p class="note">${esc(o.title)}${o.search?`<br>${esc(o.search)}`:''}</p>`:''}
     ${ps.map(p=>`<p>${p}</p>`).join('')}
     ${ask?`<p class="err" id="oerr" role="alert"></p><p><button type="button" class="go" id="oyes">להזמין ב־₪${nf(o.new)}</button></p><p><button type="button" class="lnk" id="ono">לבטל את ההזמנה</button></p>`:''}
-    ${/^https:\/\//.test(o.pay||'')?`<p><a class="go" style="display:inline-block;text-decoration:none" href="${esc(o.pay)}" rel="noopener">לתשלום</a></p>`:''}
+    ${/^https:\/\//.test(o.pay||'')?`<p><a class="go" style="display:block;text-align:center;text-decoration:none" href="${esc(o.pay)}" rel="noopener">לתשלום ₪${nf(o.price)}</a></p>`:''}
     ${gone&&x.again?'<p><button type="button" class="go" id="oagain">לחפש שוב</button></p>':''}
     ${run||ask?'':`<p><a class="wa" href="${wa}" target="_blank" rel="noopener">לשאול את בר בוואטסאפ</a></p>`}
     <p><button type="button" class="lnk" id="olink">העתקת קישור למצב ההזמנה</button></p></div>`;
@@ -1882,7 +1711,7 @@ function drawOrder(id,o,x){
   if(ask){
     const answer=async yes=>{
       $('#oyes').disabled=$('#ono').disabled=true;
-      try{const sb=await client();const{data,error}=await sb.rpc('travel_order_answer',{p_id:id,p_yes:yes,p_price:o.new});if(error||!data)throw error;if(data.state==='again')checkOrder(id);followOrder(id,{...x,sent:data.state==='again'})}
+      try{const sb=await client();const{data,error}=await sb.rpc('travel_order_answer',{p_id:id,p_yes:yes,p_price:o.new});if(error||!data)throw error;const more=data.state==='again'||(AUTO&&data.state==='ok'&&data.kind==='flights');if(more)checkOrder(id);followOrder(id,{...x,sent:more})}
       catch{$('#oyes').disabled=$('#ono').disabled=false;$('#oerr').textContent='זה לא נשלח. נסו שוב.'}
     };
     $('#oyes').onclick=()=>answer(true);$('#ono').onclick=()=>answer(false);
@@ -1891,7 +1720,7 @@ function drawOrder(id,o,x){
 }
 // x: phone, wa (a ready message), again (runs the search again), sent (a check was just asked for)
 async function followOrder(id,x={}){
-  FOLLOW=id;const end=Date.now()+170000;let last='';
+  FOLLOW=id;const t0=Date.now(),end=t0+240000;let last='';
   if(!$('#dlg').open)$('#dlg').showModal();
   while(FOLLOW===id&&$('#dlg').open){
     let o=null,bad=false;
@@ -1900,10 +1729,11 @@ async function followOrder(id,x={}){
     if(!o&&!bad){$('#dlgc').innerHTML=`<div class="okmsg"><h2 id="dlgh" tabindex="-1">לא מצאנו את ההזמנה</h2><p>הקישור לא מלא או ישן מדי. אפשר לשאול את בר: ${waA()}</p></div>`;$('#dlgh').focus();return}
     if(o){
       // nothing yet, or an answer that is being checked again: still waiting, as long as somebody is checking
-      const busy=o.status==='new'&&(o.state==='run'||(x.sent&&(!o.state||o.state==='again')))&&Date.now()<end;
+      const wait=!o.pay&&/new|approved/.test(o.status)&&Date.now()<end,opening=wait&&o.open==='opening';
+      const busy=wait&&!opening&&(o.state==='run'||(x.sent&&(!o.state||o.state==='again'||(o.state==='ok'&&!o.open&&AUTO&&o.kind==='flights'&&Date.now()-t0<8000))));
       const show={...o,state:busy?'run':o.state==='run'||o.state==='again'?'wait':o.state},key=JSON.stringify(show);
       if(key!==last){last=key;drawOrder(id,show,x)}
-      if(!busy)return;
+      if(!busy&&!opening)return;
     }else if(Date.now()>end)return;
     await new Promise(r=>setTimeout(r,1500));
   }
@@ -1929,9 +1759,9 @@ function book(o){
     ${field(order?'שם המזמין/ה':'שם מלא',`<input id="bn" autocomplete="name" required maxlength="80">`)}
     ${field('טלפון (וואטסאפ)',`<input id="bp" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required maxlength="30" placeholder="05X-XXXXXXX">`)}
     ${field(order?'מייל, לשם מגיע אישור ההזמנה':'מייל (לא חובה)',`<input id="be" type="email" dir="ltr" autocomplete="email" maxlength="120">`)}
-    ${field(o.free?'מה מחפשים? (יעד, תאריכים, כמה אנשים, תקציב)':'הערות לבר (לא חובה)',`<textarea id="bt" maxlength="1500" ${o.free?'required':''} placeholder="${o.free?'למשל: זוג לדובאי ביוני, מלון 5 כוכבים, תקציב 7,000₪':'מזוודות, גילאי ילדים, דלת מקשרת, כשרות, שעות טיסה מועדפות…'}"></textarea>`)}
+    ${field(o.free?'מה מחפשים? (יעד, תאריכים, כמה אנשים, תקציב)':order&&AUTO&&k==='flights'?'בקשה מיוחדת (לא חובה). אם תכתבו משהו, ההזמנה תחכה לבר':'הערות לבר (לא חובה)',`<textarea id="bt" maxlength="1500" ${o.free?'required':''} placeholder="${o.free?'למשל: זוג לדובאי ביוני, מלון 5 כוכבים, תקציב 7,000₪':'מזוודות, גילאי ילדים, דלת מקשרת, כשרות, שעות טיסה מועדפות…'}"></textarea>`)}
     ${order?`<label class="tick"><input type="checkbox" id="bok"><span>כל הנוסעים הסכימו שאמסור את הפרטים שלהם, ואני מאשר/ת את <a href="https://barusik.com/he/terms/" target="_blank" rel="noopener">תנאי השימוש</a></span></label>`:''}
-    <p class="note" style="font-size:13.5px">${order&&self?'מיד אחרי השליחה בודקים מול הספק שיש מקום ושהמחיר לא השתנה, והתשובה מגיעה לכאן. אם המחיר עלה, אתם מחליטים. עד התשלום לא מחויבים בכלום.':order?'בר סוגר את ההזמנה מול הספק וחוזר אליכם עם התשלום. עד אז לא מחויבים בכלום. אם המחיר השתנה אצל הספק, תקבלו קודם את המחיר החדש ותחליטו.':o.price?'זו בקשה ולא הזמנה. המחיר נכון לרגע החיפוש ועשוי להשתנות; בר יבדוק זמינות ויחזור אליכם. אם תחליטו להזמין, התשלום נעשה ישירות מול ספק ההזמנות ולא דרך האתר.':'הבדיקה חינם וללא התחייבות. בר יחזור אליכם בוואטסאפ עם הצעות מותאמות. התשלום מתבצע רק אם תאשרו, ישירות מול ספק ההזמנות.'}</p>
+    <p class="note" style="font-size:13.5px">${order&&self&&AUTO&&k==='flights'?'מיד אחרי השליחה בודקים מול הספק, מזמינים את הטיסה, והתשלום מופיע כאן. אם המחיר עלה, אתם מחליטים. עד התשלום לא חויבתם בכלום.':order&&self?'מיד אחרי השליחה בודקים מול הספק שיש מקום ושהמחיר לא השתנה, והתשובה מגיעה לכאן. אם המחיר עלה, אתם מחליטים. עד התשלום לא מחויבים בכלום.':order?'בר סוגר את ההזמנה מול הספק וחוזר אליכם עם התשלום. עד אז לא מחויבים בכלום. אם המחיר השתנה אצל הספק, תקבלו קודם את המחיר החדש ותחליטו.':o.price?'זו בקשה ולא הזמנה. המחיר נכון לרגע החיפוש ועשוי להשתנות; בר יבדוק זמינות ויחזור אליכם. אם תחליטו להזמין, התשלום נעשה ישירות מול ספק ההזמנות ולא דרך האתר.':'הבדיקה חינם וללא התחייבות. בר יחזור אליכם בוואטסאפ עם הצעות מותאמות. התשלום מתבצע רק אם תאשרו, ישירות מול ספק ההזמנות.'}</p>
     <p class="note" style="font-size:12.5px">הפרטים נשלחים לבר רק כדי לטפל ב${order?'הזמנה':'בקשה'}. <a href="https://barusik.com/he/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
     <p class="err" id="bx" role="alert"></p>
     <button class="go">${order?'שליחת ההזמנה':'שליחת הבקשה לבר'}</button>
@@ -1963,7 +1793,7 @@ function book(o){
     }
     $('#dlgc').innerHTML=error
       ?`<div class="okmsg"><h2 id="dlgh" tabindex="-1">משהו השתבש בשליחה</h2><p>${order?'ההזמנה':'הבקשה'} לא נשמרה. אפשר לשלוח אותה לבר ישירות בוואטסאפ, הכול כבר כתוב:</p><a class="wa" href="${waL}" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>`
-      :`<div class="okmsg"><div style="font-size:44px" aria-hidden="true">✈️</div><h2 id="dlgh" tabindex="-1">${order?'ההזמנה אצל בר':'הבקשה נשלחה לבר!'}</h2><p>${order?`הוא סוגר אותה מול הספק וחוזר למספר <span dir="ltr" style="white-space:nowrap">${esc(phone)}</span> עם התשלום. עד אז לא חויבתם בכלום.`:`בר בודק עבורכם במערכות הסוכנים ויחזור למספר <span dir="ltr" style="white-space:nowrap">${esc(phone)}</span>. שום דבר אינו מחויב.`}<br>רוצים לקבל תשובה מהר יותר? שלחו לו הודעה מוכנה:</p><a class="wa" href="${waL}" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>`;
+      :`<div class="okmsg"><h2 id="dlgh" tabindex="-1">${order?'ההזמנה אצל בר':'הבקשה נשלחה לבר!'}</h2><p>${order?`הוא סוגר אותה מול הספק וחוזר למספר <span dir="ltr" style="white-space:nowrap">${esc(phone)}</span> עם התשלום. עד אז לא חויבתם בכלום.`:`בר בודק עבורכם במערכות הסוכנים ויחזור למספר <span dir="ltr" style="white-space:nowrap">${esc(phone)}</span>. שום דבר אינו מחויב.`}<br>רוצים לקבל תשובה מהר יותר? שלחו לו הודעה מוכנה:</p><a class="wa" href="${waL}" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>`;
     $('#dlgh').focus();
   };
 }
@@ -1971,15 +1801,17 @@ $('#dlgx').onclick=()=>$('#dlg').close();
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 
 // Hero & Nav shortcuts
-$('#hero-diy').onclick=$('#mb-diy').onclick=()=>goTab('diy',true);
+$('#mb-diy').onclick=()=>goTab('diy',true);
 $('#nav-diy').onclick=e=>{e.preventDefault();goTab('diy',true)};
 
 // ---------- Live Server Health ----------
-function updatePill(){
+const TXT={diy:'את המלון ואת הטיסה מזמינים ומשלמים לבד, בכל שעה.',lead:'מלון וטיסה מזמינים ומשלמים לבד, גם בשתיים בלילה. חבילות, רכב וכרטיסים מזמינים כאן, ובר סוגר אותם מול הספק.',step3:'במלון ובטיסה משלמים מיד. בכל השאר בר שולח לכם את התשלום. עד אז לא חויבתם בכלום.',alone:'טיסה למבוגרים, מהחיפוש ועד התשלום.',foot:'המחירים בשקלים, לפי זמן החיפוש. התשלום נעשה אצל הספק, לא כאן.',faq1:'מלונות וטיסות. מחפשים, ממלאים פרטים, וההזמנה נבדקת מול הספק ונפתחת לתשלום. חבילות, רכב, טיולים וכרטיסים עוברים דרך בר, והוא חוזר עם התשלום.'};
+function autoText(){document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;if(e.dataset.was===undefined)e.dataset.was=e.innerHTML;if(k==='alone')e.hidden=!AUTO;else if(AUTO)e.textContent=TXT[k];else if(e.innerHTML!==e.dataset.was)e.innerHTML=e.dataset.was})}
+function updatePill(){autoText();
   const p=$('#live-pill'),t=$('#live-pill-t');
   if(!p||!t)return;
-  if(ONLINE){p.classList.add('on');t.textContent='חיפוש חי פעיל'}
-  else{p.classList.remove('on');t.textContent='ייעוץ אישי זמין'}
+  if(ONLINE){p.classList.add('on');t.textContent='מחירים בזמן אמת'}
+  else{p.classList.remove('on');t.textContent='ייעוץ בוואטסאפ'}
 }
 async function health(){
   ONLINE=await online();updatePill();
@@ -1992,7 +1824,7 @@ const OID=(new URLSearchParams(location.search).get('order')||'').toLowerCase();
 if(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(OID))followOrder(OID);
 })();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2.6.0').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=3.0.0').catch(()=>{}));</script>
 <script src="/lib/app.js?v=1" data-app="tr" defer></script>
 </body>
 </html>

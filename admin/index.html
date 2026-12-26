@@ -20,6 +20,9 @@ button:disabled{opacity:.55;cursor:wait}
 .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .go{background:var(--ok);color:#04261A}.warnb{background:var(--warn);color:#2B1B00}
 input,select,textarea{font:inherit;background:#0B0E28;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:9px 12px;min-width:0}
+button.sw{flex:0 0 auto;width:76px;height:42px;padding:0;border:2px solid var(--mute);background:#0B0E28;position:relative;transition:background .15s,border-color .15s}
+button.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:30px;height:30px;border-radius:50%;background:var(--mute);transition:inset-inline-start .15s,background .15s}
+button.sw[aria-checked=true]{background:var(--ok);border-color:var(--ok)}button.sw[aria-checked=true]::after{inset-inline-start:38px;background:#04261A}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--ok)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
@@ -203,9 +206,10 @@ function appsHTML(){
   <section><h2>עדכונים</h2><div class="panel"><p style="line-height:1.7">כל פרסום חדש מגיע ללקוחות לבד: אפליקציה פתוחה בודקת אם יש גרסה חדשה כשחוזרים אליה ובכל 5 דקות, ומתעדכנת כשהלקוח לא באמצע הקלדה. אפליקציה שלא השתנתה לא מתרעננת סתם.</p></div></section>`;
 }
 async function loadSrv(){try{const{data}=await sb.rpc('travel_status');SRV=data||{online:false}}catch{SRV={online:false}}}
-let MUSE=null,MKEY='';
+let MUSE=null,MKEY='',AUTO=null,AASK=false;
+async function loadAuto(){try{const{data,error}=await sb.rpc('travel_auto_admin');AUTO=error?null:data}catch{AUTO=null}}
 async function loadMuse(){try{const{data}=await sb.rpc('travel_muse_admin');MUSE=data}catch{MUSE=null}}
-async function loadTravel(){if(!MUSE)await loadMuse();const{data,error}=await sb.from('travel_requests').select('*').order('created_at',{ascending:false}).limit(300);TRQ=error?null:(data||[])}
+async function loadTravel(){await Promise.all([MUSE?0:loadMuse(),loadAuto()]);const{data,error}=await sb.from('travel_requests').select('*').order('created_at',{ascending:false}).limit(300);TRQ=error?null:(data||[])}
 async function loadReports(){try{const{data,error}=await sb.from('pk_reports').select('*').order('created_at',{ascending:false}).limit(100);REP=error?null:(data||[])}catch{REP=null}}
 async function loadPenina(){PNERR='';try{const[{data,error},sp]=await Promise.all([sb.rpc('pn_admin_list'),sb.rpc('pn_admin_spend')]);if(error)PNERR=error.message||'';PNR=error?null:(data||[]);PNS=sp.error?null:sp.data}catch(e){PNR=null;PNERR=String(e&&e.message||e)}}
 const callFn=async(name,body)=>{const{data:{session}}=await sb.auth.getSession();const r=await fetch(`${SB_URL}/functions/v1/${name}`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${session.access_token}`,apikey:'sb_publishable_vEUqQPQSE0EG7YRnwNeAbg_PzViDO1a'},body:JSON.stringify(body)});return r.json()};
@@ -264,6 +268,15 @@ function homeHTML(){
 }
 const MURL=SB_URL+'/functions/v1/travel/mcp';
 const MTXT=`Create a Custom Connector and connect to it:\n- Name: Bar Lvovski Travel\n- Transport: remote streamable HTTP\n- URL: ${MURL}\n- Auth: API key sent in the x-api-key header\nWhen a flight order waits, show it to me in Hebrew and ask me. Open an order only after I approve that specific order, never automatically.`;
+// the automatic mode: Bar's switch. It turns on only after he confirms that BeAgent allowed it.
+const HOLD={price:'מעל הסכום שמותר לשרת להזמין לבד',notes:'הלקוח כתב הערה, צריך לקרוא אותה',names:'אותו שם מופיע פעמיים',again:'כבר הוזמנה טיסה לאותו טלפון או מייל ב־24 השעות האחרונות',many:'השרת הגיע למכסת ההזמנות ל־24 שעות',unclear:'הזמנה קודמת נשלחה בלי תשובה ברורה. בודקים אותה ב־BeAgent ומשנים לה את הסטטוס, ואז השרת ממשיך'};
+function autoHTML(){if(!AUTO)return'';const on=AUTO.on;return`<section id="auto"><h2>מצב אוטומטי <span class="pill ${on?'y':'m'}">${on?'דלוק':'כבוי'}</span></h2><div class="panel" style="line-height:1.75">
+  <div style="display:flex;gap:16px;align-items:center"><button class="sw" role="switch" aria-checked="${on}" aria-label="מצב אוטומטי" data-a="autosw"></button>
+    <div><b>${on?'השרת מזמין טיסות לבד':'כל טיסה מחכה ללחיצה שלך'}</b><br><span class="mute small">${on?`${n(AUTO.today)} הזמנות ב־24 השעות האחרונות. ${AUTO.show_pay?'הלקוח מקבל את דף התשלום לבד.':'את דף התשלום אתה שולח ללקוח, מההזמנה כאן למטה.'}`:'כשהוא דלוק: הלקוח מזמין, השרת בודק מחיר ומקום ופותח את ההזמנה ב־BeAgent.'}</span></div></div>
+  ${AASK&&!on?`<div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="aok" style="flex:0 0 auto;margin-top:4px"><span>יש לי אישור בכתב מ־BeAgent שמותר לאוטומציה להזמין ללקוחות במשתמש שלי בלי אישור שלי לכל הזמנה.</span></label>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px"><input type="checkbox" id="apay" ${AUTO.show_pay?'checked':''} style="flex:0 0 auto;margin-top:4px"><span>להראות ללקוח את דף התשלום לבד. <span class="mute small">${AUTO.opened?'רק אם ראית שהוא נפתח בחלון פרטי בלי התחברות ולא מראה את המחיר שלך.':'עוד לא נפתחה אף הזמנה אמיתית, אז לא בדקנו שהדף נפתח בלי התחברות ולא מראה את המחיר שלך. עדיף להתחיל בלי.'}</span></span></label>
+    <p style="margin-top:12px"><button class="go" data-a="autoon">להדליק</button> <button class="ghost" data-a="autosw">ביטול</button></p></div>`:''}
+  <p class="mute small" style="margin-top:12px">גם כשהוא דלוק, הזמנה מחכה לך אם היא מעל ₪${n(AUTO.max_price)}, אם הלקוח כתב הערה, אם אותו לקוח כבר הזמין ביממה האחרונה, או אחרי ${n(AUTO.max_day)} הזמנות ב־24 שעות. הלקוח מקבל אז הודעה לפנות אליך בוואטסאפ. עובד על טיסות. כיבוי נכנס לתוקף מיד.</p></div></section>`}
 function museHTML(){if(!MUSE)return'';return`<section id="muse"><h2>Muse <span class="pill ${MUSE.on?'y':'n'}">${MUSE.on?MUSE.used_at?'מחובר':'מחכה לחיבור':'לא מחובר'}</span></h2><div class="panel" style="line-height:1.8">
   <p>Muse מראה לך כל טיסה שמחכה, ופותח אותה ב־BeAgent אחרי שאישרת אותה.</p>
   ${MKEY?`<p><b>1.</b> <button class="ghost" data-a="musecopy" data-w="txt">העתקת ההודעה ל־Muse</button> ושולחים אותה בצ׳אט שלו.</p><p><b>2.</b> <button class="go" data-a="musecopy" data-w="key">העתקת המפתח</button> ומדביקים אותו רק בחלון המפתח ש־Muse פותח. הוא מוצג פעם אחת.</p>`:`<button class="go" data-a="muse" data-k="key">${MUSE.on?'מפתח חדש (הישן יפסיק לעבוד)':'חיבור Muse'}</button>`}
@@ -284,10 +297,10 @@ function travelHTML(){
       :`${bs==='failed'?`<br><span class="err small">${esc(WHY[b.why]||'לא הצליח')}</span>`:''}<br><button class="go" data-a="tropen" data-id="${esc(r.id)}">לפתוח את ההזמנה ב־BeAgent</button><br><span class="mute small">בלחיצה אתה מאשר שהשמות כמו בדרכון ומסכים לתנאי ההזמנה של BeAgent. התשלום נעשה אחר כך, בדף שלהם.</span>`;
     if(bs&&bs!=='failed')return book;
     const link=`https://barusik.com/travel/?order=${r.id}`,ask=`${wa(r.phone)}?text=${encodeURIComponent(`היי ${r.name}, המחיר של ${x.title||'ההזמנה'} עלה ל־₪${n(a.price)}. כאן מאשרים או מבטלים: ${link}`)}`;
-    return`<br><span class="pill ${c}">${t}</span> <span class="mute small">${at.slice(3)}</span> ${a.state==='run'?'':`<button class="ghost small" data-a="trcheck" data-id="${esc(r.id)}">לבדוק שוב</button>`}${a.state==='price'?` <a class="okc small" href="${ask}" target="_blank" rel="noopener">לשלוח ללקוח את המחיר החדש</a>`:''}${book}`};
+    return`<br><span class="pill ${c}">${t}</span> <span class="mute small">${at.slice(3)}</span> ${a.state==='run'?'':`<button class="ghost small" data-a="trcheck" data-id="${esc(r.id)}">לבדוק שוב</button>`}${a.state==='price'?` <a class="okc small" href="${ask}" target="_blank" rel="noopener">לשלוח ללקוח את המחיר החדש</a>`:''}${a.hold&&r.status==='approved'&&bs!=='open'?`<br><span class="pill w">מחכה לך</span> <span class="small">${HOLD[a.hold]||''}</span>`:''}${book}`};
   const det=r=>{const x=r.details&&typeof r.details==='object'?r.details:{};const lines=(Array.isArray(x.lines)?x.lines:[]).slice(0,14).map(esc).join(' · ');const cp=Number(x.customer_price)||0;
     return`${x.title?`<b>${esc(x.title)}</b><br>`:''}${x.search?`<span class="mute">${esc(x.search)}</span><br>`:''}${lines?`<span class="small">${lines}</span><br>`:''}${Number(x.final_price)>0?`<b>ללקוח: ₪${n(x.final_price)}</b>${Number(x.discount)>0?` <s class="mute small">₪${n(x.list_price)}</s>`:''} <span class="mute small">${Number(x.net)>0?`המחיר שלך ₪${n(x.net)} · הרווח ₪${n(Number(x.final_price)-Number(x.net))}`:''}</span><br>`:cp>0?`<b>מחיר שהלקוח ראה: ₪${n(cp)}</b> <span class="mute small">(לפי מה שהדפדפן שלו שלח)</span><br>`:''}${x.coupon?`<span class="pill ${x.coupon_ok?'y':'n'}">קופון ${esc(x.coupon)} ${x.coupon_ok?`· ${n(x.discount)}%`:'· לא תקף'}</span> `:''}${x.commission!=null?`<span class="small">עמלה להקליד ב־BeAgent: <b dir="ltr">${esc(x.commission)}%</b></span>`:''}${x.qty?`<br><span class="small">כמות: ${n(x.qty)}</span>`:''}${Array.isArray(x.travelers)&&x.travelers.length?`<br>${x.travelers.slice(0,9).map(t=>`<span class="small" dir="ltr" style="display:inline-block">${esc(t.first)} ${esc(t.last)} · ${esc(String(t.dob||'').split('-').reverse().join('/'))} · ${esc(t.sex)}</span>`).join('<br>')}`:''}${/^https:\/\/([a-z0-9-]+\.)*beagent\.online\//i.test(x.link||'')?`<br><a href="${esc(x.link)}" target="_blank" rel="noopener">פתיחת החיפוש ב־BeAgent ←</a>`:''}`};
-  return`${lampHTML()}
+  return`${lampHTML()}${autoHTML()}
   <section><h2>הזמנות Bar Lvovski Travel ${open.length?`<span class="pill n">${open.length} לטיפול</span>`:''}<span class="sp"></span><span class="tabs">${[['open','פתוחות'],['all','הכל']].map(([k,l])=>`<button data-a="trf" data-k="${k}" aria-selected="${TRF===k}">${l}</button>`).join('')}</span></h2>
   <div class="panel rows">${list.map(r=>`<div class="rowx" style="align-items:flex-start">
     <small>${d(r.created_at)}</small><span class="pill y">${KIND[r.kind]||esc(r.kind)}</span>
@@ -654,6 +667,14 @@ const ACT={
   // the answer comes back by itself through the live update of travel_requests; the reload is for when it doesn't
   trcheck:async el=>{el.disabled=true;el.textContent='בודק…';try{const r=await callFn('travel',{order:el.dataset.id});if(!r||r.status!=='checking')throw 0}catch{toast('השרת לא ענה',4000);el.disabled=false;return}
     for(let i=0;i<40;i++){await new Promise(z=>setTimeout(z,3000));await loadTravel();const r=(TRQ||[]).find(x=>x.id===el.dataset.id);if(!r||!r.auto||r.auto.state!=='run'){break}}if(VIEW==='travel')draw()},
+  autosw:async el=>{
+    if(!AUTO.on){AASK=!AASK;draw();return}
+    el.disabled=true;const{data,error}=await sb.rpc('travel_auto_admin',{p_action:'off'});if(error){toast('הכיבוי לא נשמר: '+error.message,6000);el.disabled=false;return}
+    AUTO=data;AASK=false;toast('המצב האוטומטי כבוי');draw()},
+  autoon:async el=>{
+    if(!document.getElementById('aok').checked){toast('קודם מסמנים שיש אישור בכתב מ־BeAgent',4000);return}
+    el.disabled=true;const{data,error}=await sb.rpc('travel_auto_admin',{p_action:'on',p_confirm:true,p_pay:document.getElementById('apay').checked});if(error){toast('שגיאה: '+error.message,6000);el.disabled=false;return}
+    AUTO=data;AASK=false;if(MUSE)MUSE.show_pay=data.show_pay;toast('המצב האוטומטי דלוק');draw()},
   muse:async el=>{el.disabled=true;const{data,error}=await sb.rpc('travel_muse_admin',{p_action:el.dataset.k});if(error){toast('שגיאה: '+error.message,5000);el.disabled=false;return}MUSE=data;MKEY=data.key||(el.dataset.k==='off'?'':MKEY);draw()},
   musecopy:async el=>{try{await navigator.clipboard.writeText(el.dataset.w==='key'?MKEY:MTXT);toast('הועתק')}catch{toast('ההעתקה לא הצליחה',4000)}},
   tropen:async el=>{el.disabled=true;el.textContent='פותח…';try{const r=await callFn('travel',{open:el.dataset.id});if(!r||r.status!=='opening')throw 0}catch{toast('השרת לא ענה. שום הזמנה לא נפתחה',5000);el.disabled=false;return}
