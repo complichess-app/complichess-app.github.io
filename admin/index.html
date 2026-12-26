@@ -104,7 +104,7 @@ const PROV={
   grow:{name:'Grow',open:'https://grow.business/join-us/',keys:'<b dir="ltr">GROW_USER_ID, GROW_PAGE_CODE</b>, ואם נתנו לך גם <b dir="ltr">GROW_API_KEY</b>. כש־Grow מאשרים מעבר לייצור, מוסיפים <b dir="ltr">GROW_ENV</b> עם הערך <b dir="ltr">live</b>.'},
   hyp:{name:'Hyp',open:'https://hyp.co.il/online-payments/',keys:'<b dir="ltr">HYP_MASOF, HYP_KEY, HYP_PASSP</b>. בהגדרות המסוף ב־Hyp מגדירים דף הצלחה וכישלון: <span dir="ltr">https://barusik.com/pay/</span>'},
 };
-const ST={new:['ממתין לאישור','n'],quoted:['אושר · נשלחה הצעה','y'],paid:['שולם','y'],closed:['הושלם','y'],cancelled:['בוטל','n']};
+const ST={new:['ממתין לאישור','n'],approved:['אושר לבד, לסגור ב־BeAgent','y'],quoted:['נשלח תשלום ללקוח','y'],paid:['שולם','y'],closed:['הושלם','y'],cancelled:['בוטל','n']};
 const PN_LANG={he:'עברית',en:'אנגלית',ar:'ערבית',ru:'רוסית',es:'ספרדית',fr:'צרפתית'};
 const PN_MODEL={sonnet:['סונט כותב · אופוס מתכנן','כ־$1–2 לדוח'],opus:['אופוס כותב ומתכנן','כ־$1.5–3.5 לדוח'],fable:['פייבל כותב · אופוס מתכנן','כ־$3.5–8 לדוח']};
 const PN_ST={pending:['מחכה','n'],approved:['אושר, עוד לא נוצל','y'],used:['הדוח נכתב','y'],declined:['נדחה','m']};
@@ -217,7 +217,9 @@ async function loadPay(){
   }catch(e){PAY={err:String(e&&e.message||e)}}
 }
 // ---------- what's new, for the badges and the home page ----------
-const counts=()=>({pn:(PNR||[]).filter(r=>r.status==='pending').length,tr:(TRQ||[]).filter(r=>r.status==='new').length,pk:(REP||[]).filter(r=>r.status==='open').length});
+// a travel order that needs Bar: approved and has to be closed on BeAgent, or one the server couldn't decide alone
+const trOpen=r=>r.status==='approved'||(r.status==='new'&&!['run','price','gone','again'].includes(r.auto&&r.auto.state));
+const counts=()=>({pn:(PNR||[]).filter(r=>r.status==='pending').length,tr:(TRQ||[]).filter(trOpen).length,pk:(REP||[]).filter(r=>r.status==='open').length});
 const thisMonth=x=>{const t=new Date(x),m=new Date();return t.getFullYear()===m.getFullYear()&&t.getMonth()===m.getMonth()};
 const money=()=>{const orders=(PAY&&PAY.orders||[]).filter(o=>o.status==='paid'&&o.paid_at);const inM=orders.filter(o=>thisMonth(o.paid_at));
   const cost=(PNR||[]).filter(r=>r.created_at&&thisMonth(r.created_at)).reduce((a,r)=>a+Number(r.cost_usd||0),0);
@@ -233,7 +235,7 @@ function homeHTML(){
   const c=counts(),m=money(),T=DATA.totals,p=PAY&&!PAY.err?PAY.s:null;
   const todo=[];
   if(c.pn)todo.push([c.pn,'בקשות לדוח של פנינה מחכות לאישור','penina']);
-  if(c.tr)todo.push([c.tr,'הזמנות נסיעה מחכות לאישור','travel']);
+  if(c.tr)todo.push([c.tr,'הזמנות נסיעה לסגור ב־BeAgent','travel']);
   if(c.pk)todo.push([c.pk,'דיווחים פתוחים בפלטפורמיקה','pk']);
   if(LL&&!LL.err&&LL.open)todo.push([LL.open,'הערות חדשות מ־LearnLume (מתמטיקה בכיף)','ll']);
   if(CG&&CG.missing)todo.push(['!','הקלאנים והפרסומות של קומפליצס עוד לא הותקנו ב־Supabase','cx']);else if(cgOpen())todo.push([cgOpen(),'דיווחים על הודעות בצ׳אט של קלאנים בקומפליצס','cx']);
@@ -260,16 +262,21 @@ function homeHTML(){
 }
 function travelHTML(){
   if(TRQ===null)return`${lampHTML()}<section class="panel"><p class="err">לא הצלחתי לטעון את ההזמנות.</p></section>`;
-  const open=TRQ.filter(r=>r.status==='new'),list=TRF==='open'?open:TRQ;
+  const open=TRQ.filter(trOpen),list=TRF==='open'?TRQ.filter(r=>r.status==='new'||r.status==='approved'):TRQ;
+  // what the server found when it checked the order by itself
+  const auto=r=>{const a=r.auto||{},x=r.details||{},at=a.at?` · נבדק ${d(a.at)}`:'';if(!r.pick||!['new','approved'].includes(r.status))return'';
+    const[t,c]={run:['בודק מול הספק…','w'],ok:['יש מקום, המחיר בתוקף','y'],seen:[r.kind==='tours'?'פתוח, המחיר בתוקף. לסגור חדרים':'יש כרטיסים, המחיר בתוקף. לסגור מקומות','y'],price:[`המחיר עלה ל־₪${n(a.price)}, מחכים לתשובת הלקוח`,'w'],gone:['נגמר אצל הספק, הלקוח קיבל הודעה','n'],again:['הלקוח הסכים למחיר, צריך לבדוק שוב','w']}[a.state]||['עוד לא נבדק מול הספק','n'];
+    const link=`https://barusik.com/travel/?order=${r.id}`,ask=`${wa(r.phone)}?text=${encodeURIComponent(`היי ${r.name}, המחיר של ${x.title||'ההזמנה'} עלה ל־₪${n(a.price)}. כאן מאשרים או מבטלים: ${link}`)}`;
+    return`<br><span class="pill ${c}">${t}</span> <span class="mute small">${at.slice(3)}</span> ${a.state==='run'?'':`<button class="ghost small" data-a="trcheck" data-id="${esc(r.id)}">לבדוק שוב</button>`}${a.state==='price'?` <a class="okc small" href="${ask}" target="_blank" rel="noopener">לשלוח ללקוח את המחיר החדש</a>`:''}`};
   const det=r=>{const x=r.details&&typeof r.details==='object'?r.details:{};const lines=(Array.isArray(x.lines)?x.lines:[]).slice(0,14).map(esc).join(' · ');const cp=Number(x.customer_price)||0;
     return`${x.title?`<b>${esc(x.title)}</b><br>`:''}${x.search?`<span class="mute">${esc(x.search)}</span><br>`:''}${lines?`<span class="small">${lines}</span><br>`:''}${Number(x.final_price)>0?`<b>ללקוח: ₪${n(x.final_price)}</b>${Number(x.discount)>0?` <s class="mute small">₪${n(x.list_price)}</s>`:''} <span class="mute small">${Number(x.net)>0?`המחיר שלך ₪${n(x.net)} · הרווח ₪${n(Number(x.final_price)-Number(x.net))}`:''}</span><br>`:cp>0?`<b>מחיר שהלקוח ראה: ₪${n(cp)}</b> <span class="mute small">(לפי מה שהדפדפן שלו שלח)</span><br>`:''}${x.coupon?`<span class="pill ${x.coupon_ok?'y':'n'}">קופון ${esc(x.coupon)} ${x.coupon_ok?`· ${n(x.discount)}%`:'· לא תקף'}</span> `:''}${x.commission!=null?`<span class="small">עמלה להקליד ב־BeAgent: <b dir="ltr">${esc(x.commission)}%</b></span>`:''}${x.qty?`<br><span class="small">כמות: ${n(x.qty)}</span>`:''}${Array.isArray(x.travelers)&&x.travelers.length?`<br>${x.travelers.slice(0,9).map(t=>`<span class="small" dir="ltr" style="display:inline-block">${esc(t.first)} ${esc(t.last)} · ${esc(String(t.dob||'').split('-').reverse().join('/'))} · ${esc(t.sex)}</span>`).join('<br>')}`:''}${/^https:\/\/([a-z0-9-]+\.)*beagent\.online\//i.test(x.link||'')?`<br><a href="${esc(x.link)}" target="_blank" rel="noopener">פתיחת החיפוש ב־BeAgent ←</a>`:''}`};
   return`${lampHTML()}
-  <section><h2>הזמנות Bar Lvovski Travel ${open.length?`<span class="pill n">${open.length} ממתינות</span>`:''}<span class="sp"></span><span class="tabs">${[['open','ממתינות'],['all','הכל']].map(([k,l])=>`<button data-a="trf" data-k="${k}" aria-selected="${TRF===k}">${l}</button>`).join('')}</span></h2>
+  <section><h2>הזמנות Bar Lvovski Travel ${open.length?`<span class="pill n">${open.length} לטיפול</span>`:''}<span class="sp"></span><span class="tabs">${[['open','פתוחות'],['all','הכל']].map(([k,l])=>`<button data-a="trf" data-k="${k}" aria-selected="${TRF===k}">${l}</button>`).join('')}</span></h2>
   <div class="panel rows">${list.map(r=>`<div class="rowx" style="align-items:flex-start">
     <small>${d(r.created_at)}</small><span class="pill y">${KIND[r.kind]||esc(r.kind)}</span>
-    <div class="grow">${det(r)}${r.notes?`<br><span class="mute">הערות הלקוח:</span> ${esc(r.notes)}`:''}</div>
+    <div class="grow">${det(r)}${auto(r)}${r.notes?`<br><span class="mute">הערות הלקוח:</span> ${esc(r.notes)}`:''}</div>
     <div style="display:flex;flex-direction:column;gap:6px;min-width:200px"><b>${esc(r.name)}</b><a class="okc" href="${wa(r.phone)}" target="_blank" rel="noopener" dir="ltr" style="text-align:right">${esc(r.phone)} · וואטסאפ</a>${r.email?`<a class="mute" href="mailto:${esc(r.email)}" dir="ltr" style="text-align:right">${esc(r.email)}</a>`:''}
-      <select data-st="${esc(r.id)}">${Object.entries(ST).map(([k,[l]])=>`<option value="${k}" ${r.status===k?'selected':''}>${l}</option>`).join('')}</select></div></div>`).join('')||`<p class="mute">${TRF==='open'?'אין הזמנות שממתינות לאישור':'עוד אין הזמנות'}</p>`}</div></section>`;
+      <select data-st="${esc(r.id)}">${Object.entries(ST).map(([k,[l]])=>`<option value="${k}" ${r.status===k?'selected':''}>${l}</option>`).join('')}</select></div></div>`).join('')||`<p class="mute">${TRF==='open'?'אין הזמנות פתוחות':'עוד אין הזמנות'}</p>`}</div></section>`;
 }
 const pnCost=r=>{if(r.cost_usd==null)return'';const k=x=>n(Math.round(Number(x||0)/1000))+'K';
   return` · ${r.cost_partial?'לפחות ':'עלה '}${usd(r.cost_usd)}${r.tokens_in?` · טוקנים: ${k(r.tokens_in)} נכנסו, ${k(r.tokens_out)} יצאו`:''}${r.calls?` · ${n(r.calls)} קריאות${r.calls_bad?`, ${n(r.calls_bad)} נקטעו`:''}`:''}${r.cost_partial?' · נספר חלקית':''}`};
@@ -627,6 +634,9 @@ const ACT={
   cgchatx:()=>{CG.chat=null;draw()},
   cgmsg:async el=>{el.disabled=true;if(await after(()=>sb.rpc('cg_admin_msg',{p_id:Number(el.dataset.id),p_hide:el.dataset.hide==='1'}))){const{data}=await sb.rpc('cg_admin_clan_chat',{p_clan:CG.chat.id});CG.chat.msgs=data||[];draw()}else el.disabled=false},
   cgdel:async el=>{if(!confirm('למחוק את הקלאן '+el.dataset.name+'? כל החברים יוצאו ממנו, והצ׳אט וההיסטוריה שלו יימחקו. אין דרך חזרה.'))return;if(await after(()=>sb.rpc('cg_admin_clan_delete',{p_clan:el.dataset.id}),'הקלאן נמחק')){if(CG.chat&&CG.chat.id===el.dataset.id)CG.chat=null;await loadCg();draw()}},
+  // the answer comes back by itself through the live update of travel_requests; the reload is for when it doesn't
+  trcheck:async el=>{el.disabled=true;el.textContent='בודק…';try{const r=await callFn('travel',{order:el.dataset.id});if(!r||r.status!=='checking')throw 0}catch{toast('השרת לא ענה',4000);el.disabled=false;return}
+    for(let i=0;i<40;i++){await new Promise(z=>setTimeout(z,3000));await loadTravel();const r=(TRQ||[]).find(x=>x.id===el.dataset.id);if(!r||!r.auto||r.auto.state!=='run'){break}}if(VIEW==='travel')draw()},
   cggift:async el=>{const c=prompt('כמה מטבעות לשלוח ל־'+el.dataset.name+'?','100');if(c===null)return;const coins=parseInt(c,10);if(!(coins>0&&coins<=100000)){toast('מספר בין 1 ל־100,000',4000);return}
     const note=prompt('הודעה שהשחקן יראה (לא חובה):','')||'';if(await after(()=>sb.rpc('cg_admin_gift',{p_uid:el.dataset.uid,p_coins:coins,p_note:note}),'נשלח. השחקן יקבל את המטבעות כשיפתח את המשחק')){await loadCg();draw()}},
   ostat:async el=>{if(el.dataset.s==='paid'&&!confirm('לסמן את ההזמנה כשולמה? הלקוח יקבל מיד את מה ששילם עליו. רק אחרי שראית את הכסף בחשבון.'))return;if(el.dataset.s==='refunded'&&!confirm('לסמן כהוחזר? מה שהתשלום פתח ייסגר (אם עוד אפשר).'))return;el.disabled=true;if(await after(()=>sb.rpc('pay_admin_set_status',{p_id:el.dataset.id,p_status:el.dataset.s}),'עודכן')){await Promise.all([loadPay(),loadPenina(),loadTravel()]);draw()}else el.disabled=false},

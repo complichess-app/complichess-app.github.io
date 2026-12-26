@@ -1842,6 +1842,71 @@ function renderDests(){
 
 function jumpDest(id){const d=DESTS.find(x=>x.id===id);if(d)startDiy(d.air)}
 
+// ---------- An order, after it was sent ----------
+// The server looks for the same offer again and the order is approved without Bar; only a higher price comes back to the customer.
+const newId=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const checkOrder=id=>fetch(SB+'/functions/v1/travel',{method:'POST',keepalive:true,headers:{'content-type':'application/json',apikey:KEY},body:JSON.stringify({order:id})}).catch(()=>{});
+const orderLink=id=>'https://barusik.com/travel/?order='+id;
+let FOLLOW='';
+function orderText(o,x){
+  const each=o.kind==='tours'?' לאדם':o.kind==='tickets'?' לכרטיס':'',nis=p=>`<b style="white-space:nowrap">₪${nf(p)}</b>`;
+  const to=x.phone?` למספר <span dir="ltr" style="white-space:nowrap">${esc(x.phone)}</span>`:'',free='עד אז לא חויבתם בכלום.';
+  const was=o.was?` הוא ירד מ־₪${nf(o.was)}.`:'';
+  if(o.status==='cancelled')return['ההזמנה בוטלה','לא חויבתם בכלום.'];
+  if(o.status==='quoted')return['ההזמנה מחכה לתשלום',`פרטי התשלום נשלחו אליכם${to}. ${free}`];
+  if(o.status==='paid')return['ההזמנה שולמה','בר סוגר את הפרטים האחרונים מול הספק.'];
+  if(o.status==='closed')return['ההזמנה סגורה','הכול מסודר. נסיעה טובה!'];
+  switch(o.state){
+    case'run':return['בודקים את ההזמנה',`היא כבר נשמרה. עכשיו בודקים מול הספק שיש מקום ושהמחיר לא השתנה. זה לוקח ${o.kind==='tickets'?'עד שתי דקות':'עד דקה'}.`];
+    case'ok':return['ההזמנה אושרה',`בדקנו מול הספק: יש מקום, והמחיר הוא ${nis(o.price)}.${was}`+(o.supplier?' הספק עוד צריך לאשר אצלו, וזה לוקח עד 3 ימי עסקים.':''),`נשאר התשלום. בר פותח אותו אצל הספק ושולח אליכם${to}. ${free} אם המחיר ישתנה עד התשלום, נשאל אתכם קודם.`];
+    case'seen':return['ההזמנה התקבלה',`בדקנו מול הספק: ${o.kind==='tours'?'הטיול פתוח':'יש כרטיסים'}, והמחיר הוא ${nis(o.price)}${each}.${was}`,`בר סוגר את ${o.kind==='tours'?'חלוקת החדרים':'המקומות'} ושולח אליכם את הסכום הסופי${to}. ${free}`];
+    case'price':return['המחיר עלה',`אצל הספק המחיר עלה מ־₪${nf(o.was)} ל־${nis(o.new)}${each}. להזמין במחיר החדש?`];
+    case'gone':return['נגמר המקום','מה שבחרתם כבר לא זמין אצל הספק. לא חויבתם בכלום.'];
+    default:return['ההזמנה אצל בר',`הוא סוגר אותה מול הספק ושולח אליכם את התשלום${to}. ${free}`];
+  }
+}
+function drawOrder(id,o,x){
+  const[h,...ps]=orderText(o,x),run=o.state==='run'&&o.status!=='cancelled',ask=o.state==='price'&&o.status==='new',gone=o.state==='gone'&&o.status==='new';
+  const wa=x.wa||`https://wa.me/${WA}?text=${encodeURIComponent(`היי בר, יש לי שאלה על ההזמנה שלי באתר:\n${o.title||''}\n${orderLink(id)}`)}`;
+  $('#dlgc').innerHTML=`<div class="okmsg">${run?'<div class="spin" aria-hidden="true"></div>':''}<h2 id="dlgh" tabindex="-1">${h}</h2>
+    ${o.title?`<p class="note">${esc(o.title)}${o.search?`<br>${esc(o.search)}`:''}</p>`:''}
+    ${ps.map(p=>`<p>${p}</p>`).join('')}
+    ${ask?`<p class="err" id="oerr" role="alert"></p><p><button type="button" class="go" id="oyes">להזמין ב־₪${nf(o.new)}</button></p><p><button type="button" class="lnk" id="ono">לבטל את ההזמנה</button></p>`:''}
+    ${gone&&x.again?'<p><button type="button" class="go" id="oagain">לחפש שוב</button></p>':''}
+    ${run||ask?'':`<p><a class="wa" href="${wa}" target="_blank" rel="noopener">לשאול את בר בוואטסאפ</a></p>`}
+    <p><button type="button" class="lnk" id="olink">העתקת קישור למצב ההזמנה</button></p></div>`;
+  $('#dlgh').focus();
+  $('#olink').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(orderLink(id));b.textContent='הקישור הועתק'}catch{b.outerHTML=`<span dir="ltr" class="note" style="word-break:break-all">${orderLink(id)}</span>`}};
+  if(ask){
+    const answer=async yes=>{
+      $('#oyes').disabled=$('#ono').disabled=true;
+      try{const sb=await client();const{data,error}=await sb.rpc('travel_order_answer',{p_id:id,p_yes:yes,p_price:o.new});if(error||!data)throw error;if(data.state==='again')checkOrder(id);followOrder(id,{...x,sent:data.state==='again'})}
+      catch{$('#oyes').disabled=$('#ono').disabled=false;$('#oerr').textContent='זה לא נשלח. נסו שוב.'}
+    };
+    $('#oyes').onclick=()=>answer(true);$('#ono').onclick=()=>answer(false);
+  }
+  if(gone&&x.again)$('#oagain').onclick=()=>{$('#dlg').close();x.again()};
+}
+// x: phone, wa (a ready message), again (runs the search again), sent (a check was just asked for)
+async function followOrder(id,x={}){
+  FOLLOW=id;const end=Date.now()+170000;let last='';
+  if(!$('#dlg').open)$('#dlg').showModal();
+  while(FOLLOW===id&&$('#dlg').open){
+    let o=null,bad=false;
+    try{const sb=await client();const r=await sb.rpc('travel_order',{p_id:id});o=r.data;bad=!!r.error}catch{bad=true}
+    if(FOLLOW!==id||!$('#dlg').open)return;
+    if(!o&&!bad){$('#dlgc').innerHTML=`<div class="okmsg"><h2 id="dlgh" tabindex="-1">לא מצאנו את ההזמנה</h2><p>הקישור לא מלא או ישן מדי. אפשר לשאול את בר: ${waA()}</p></div>`;$('#dlgh').focus();return}
+    if(o){
+      // nothing yet, or an answer that is being checked again: still waiting, as long as somebody is checking
+      const busy=o.status==='new'&&(o.state==='run'||(x.sent&&(!o.state||o.state==='again')))&&Date.now()<end;
+      const show={...o,state:busy?'run':o.state==='run'||o.state==='again'?'wait':o.state},key=JSON.stringify(show);
+      if(key!==last){last=key;drawOrder(id,show,x)}
+      if(!busy)return;
+    }else if(Date.now()>end)return;
+    await new Promise(r=>setTimeout(r,1500));
+  }
+}
+
 // ---------- Booking Dialog ----------
 // An offer with a price is an order (with the travellers' details), anything else is a request for a price.
 const EN=/^[A-Za-z][A-Za-z' -]{0,39}$/;
@@ -1849,7 +1914,7 @@ const personHTML=(i,title)=>`<fieldset class="per"><legend>${title}</legend>
   ${field('שם פרטי באנגלית',`<input data-p="${i}" data-f="first" dir="ltr" autocomplete="off" maxlength="40">`)}${field('שם משפחה באנגלית',`<input data-p="${i}" data-f="last" dir="ltr" autocomplete="off" maxlength="40">`)}
   ${field('תאריך לידה',`<input data-p="${i}" data-f="dob" type="date" min="1920-01-01" max="${TODAY}">`)}${field('מין בדרכון',`<select data-p="${i}" data-f="sex"><option value="">בחירה</option><option value="F">נקבה</option><option value="M">זכר</option></select>`)}</fieldset>`;
 function book(o){
-  const dlg=$('#dlg'),k=o.kind==='beat'?'hotels':o.kind,order=!!o.price&&o.idx!==undefined;
+  const dlg=$('#dlg'),k=o.kind==='beat'?'hotels':o.kind,order=!!o.price&&o.idx!==undefined,self=order&&CLOUD&&k!=='hotels';FOLLOW='';
   const people=!order?0:k==='flights'||k==='packages'?Math.min(9,+(o.params&&o.params.adults)||1):k==='cars'?1:0;
   const count=order&&(k==='tours'||k==='tickets');
   const sum=()=>o.free?'':`<div class="sum"><b>${esc(o.pick||o.title)}</b>${o.search?`<br>${esc(o.search)}`:''}${o.price?`<br><b style="font-size:18px">${priceHTML(o.price)}</b> <small>${esc(PRICE_NOTE[k]||'')}</small>`:''}</div>`;
@@ -1864,7 +1929,7 @@ function book(o){
     ${field(order?'מייל, לשם מגיע אישור ההזמנה':'מייל (לא חובה)',`<input id="be" type="email" dir="ltr" autocomplete="email" maxlength="120">`)}
     ${field(o.free?'מה מחפשים? (יעד, תאריכים, כמה אנשים, תקציב)':'הערות לבר (לא חובה)',`<textarea id="bt" maxlength="1500" ${o.free?'required':''} placeholder="${o.free?'למשל: זוג לדובאי ביוני, מלון 5 כוכבים, תקציב 7,000₪':'מזוודות, גילאי ילדים, דלת מקשרת, כשרות, שעות טיסה מועדפות…'}"></textarea>`)}
     ${order?`<label class="tick"><input type="checkbox" id="bok"><span>כל הנוסעים הסכימו שאמסור את הפרטים שלהם, ואני מאשר/ת את <a href="https://barusik.com/he/terms/" target="_blank" rel="noopener">תנאי השימוש</a></span></label>`:''}
-    <p class="note" style="font-size:13.5px">${order?'בר סוגר את ההזמנה מול הספק וחוזר אליכם עם התשלום. עד אז לא מחויבים בכלום. אם המחיר השתנה אצל הספק, תקבלו קודם את המחיר החדש ותחליטו.':o.price?'זו בקשה ולא הזמנה. המחיר נכון לרגע החיפוש ועשוי להשתנות; בר יבדוק זמינות ויחזור אליכם. אם תחליטו להזמין, התשלום נעשה ישירות מול ספק ההזמנות ולא דרך האתר.':'הבדיקה חינם וללא התחייבות. בר יחזור אליכם בוואטסאפ עם הצעות מותאמות. התשלום מתבצע רק אם תאשרו, ישירות מול ספק ההזמנות.'}</p>
+    <p class="note" style="font-size:13.5px">${order&&self?'מיד אחרי השליחה בודקים מול הספק שיש מקום ושהמחיר לא השתנה, והתשובה מגיעה לכאן. אם המחיר עלה, אתם מחליטים. עד התשלום לא מחויבים בכלום.':order?'בר סוגר את ההזמנה מול הספק וחוזר אליכם עם התשלום. עד אז לא מחויבים בכלום. אם המחיר השתנה אצל הספק, תקבלו קודם את המחיר החדש ותחליטו.':o.price?'זו בקשה ולא הזמנה. המחיר נכון לרגע החיפוש ועשוי להשתנות; בר יבדוק זמינות ויחזור אליכם. אם תחליטו להזמין, התשלום נעשה ישירות מול ספק ההזמנות ולא דרך האתר.':'הבדיקה חינם וללא התחייבות. בר יחזור אליכם בוואטסאפ עם הצעות מותאמות. התשלום מתבצע רק אם תאשרו, ישירות מול ספק ההזמנות.'}</p>
     <p class="note" style="font-size:12.5px">הפרטים נשלחים לבר רק כדי לטפל ב${order?'הזמנה':'בקשה'}. <a href="https://barusik.com/he/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
     <p class="err" id="bx" role="alert"></p>
     <button class="go">${order?'שליחת ההזמנה':'שליחת הבקשה לבר'}</button>
@@ -1886,10 +1951,14 @@ function book(o){
     const btn=e.target.querySelector('.go');btn.disabled=true;btn.textContent='שולח…';
     const details={title:o.pick?`${o.pick} · ${o.title}`:o.title,search:o.search,lines:(o.lines||[]).slice(0,24).map(l=>String(l).slice(0,160)),customer_price:o.price?off(o.price):null,
       ...(o.job?{job:o.job}:{}),...(o.idx!==undefined?{idx:o.idx}:{}),...(CP?{coupon:CP.code}:{}),...(people?{travelers:P}:{}),...(count?{qty:+$('#bq').value}:{}),...(order?{order:true}:{})};
-    let error=null;
-    try{const sb=await client();({error}=await sb.from('travel_requests').insert({kind:k,details,name,phone,email:email||null,notes:notes||null,lang:'he'}))}catch(x){error=x}
-    const msg=`היי בר, שלחתי באתר ${order?'הזמנה':'בקשה'}:\n${details.title}${o.search?'\n'+o.search:''}${o.price?`\nמחיר: ₪${nf(off(o.price))}`:''}${CP?`\nקופון: ${CP.code}`:''}${(o.lines&&o.lines.length&&!o.price)?'\n'+o.lines.slice(0,4).join('\n'):''}${notes?'\nהערות: '+notes:''}\nשם: ${name}`;
+    let error=null;const id=newId();
+    try{const sb=await client();({error}=await sb.from('travel_requests').insert({id,kind:k,details,name,phone,email:email||null,notes:notes||null,lang:'he'}))}catch(x){error=x}
+    const msg=`היי בר, שלחתי באתר ${order?'הזמנה':'בקשה'}:\n${details.title}${o.search?'\n'+o.search:''}${o.price?`\nמחיר: ₪${nf(off(o.price))}`:''}${CP?`\nקופון: ${CP.code}`:''}${(o.lines&&o.lines.length&&!o.price)?'\n'+o.lines.slice(0,4).join('\n'):''}${notes?'\nהערות: '+notes:''}\nשם: ${name}${order&&!error?'\n'+orderLink(id):''}`;
     const waL=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    if(!error&&self){
+      checkOrder(id);const c=CUR&&CUR.job===o.job?CUR:null;
+      followOrder(id,{phone,wa:waL,sent:true,...(c?{again:()=>search(c.params,c.label,c.title)}:{})});return;
+    }
     $('#dlgc').innerHTML=error
       ?`<div class="okmsg"><h2 id="dlgh" tabindex="-1">משהו השתבש בשליחה</h2><p>${order?'ההזמנה':'הבקשה'} לא נשמרה. אפשר לשלוח אותה לבר ישירות בוואטסאפ, הכול כבר כתוב:</p><a class="wa" href="${waL}" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>`
       :`<div class="okmsg"><div style="font-size:44px" aria-hidden="true">✈️</div><h2 id="dlgh" tabindex="-1">${order?'ההזמנה אצל בר':'הבקשה נשלחה לבר!'}</h2><p>${order?`הוא סוגר אותה מול הספק וחוזר למספר <span dir="ltr" style="white-space:nowrap">${esc(phone)}</span> עם התשלום. עד אז לא חויבתם בכלום.`:`בר בודק עבורכם במערכות הסוכנים ויחזור למספר <span dir="ltr" style="white-space:nowrap">${esc(phone)}</span>. שום דבר אינו מחויב.`}<br>רוצים לקבל תשובה מהר יותר? שלחו לו הודעה מוכנה:</p><a class="wa" href="${waL}" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>`;
@@ -1917,9 +1986,11 @@ async function health(){
   setTimeout(health,ONLINE?60000:15000);
 }
 loadPlan();tabs();panel();if(TAB==='diy')renderPlan();renderMatcher();renderDests();health();
+const OID=(new URLSearchParams(location.search).get('order')||'').toLowerCase();
+if(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(OID))followOrder(OID);
 })();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2.4.1').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2.5.0').catch(()=>{}));</script>
 <script src="/lib/app.js?v=1" data-app="tr" defer></script>
 </body>
 </html>
