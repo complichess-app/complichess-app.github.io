@@ -334,6 +334,16 @@ textarea{min-height:84px;resize:vertical}
 .faq details[open] summary::after{content:'−'}
 .faq details p{margin:0 0 16px;font-size:16.5px;color:var(--mute);line-height:1.6;max-width:44em}
 
+/* A ready package */
+.packed #search-box,.packed .hero-pic,.packed main>.sec,.packed main>.vip,.packed .mob-bar,.packed .nav{display:none}
+.packed .hero{padding-bottom:140px}
+.pack{display:flex;flex-direction:column;gap:14px}
+.pack h2{margin:26px 0 0;font-size:28px;letter-spacing:-.015em}
+.pack-sum{background:var(--navy);color:#fff;border-radius:var(--r);padding:24px 26px}
+.pack-sum b{display:block;font-size:clamp(36px,7vw,56px);line-height:1.05;color:var(--sign);letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.pack-sum span{display:block;margin-top:8px;font-size:17px}
+.pack .buy a.go{display:flex;align-items:center;justify-content:center;color:#fff}
+
 /* Dialog */
 dialog{
   border:0;border-radius:12px;padding:0;max-width:min(560px,94vw);width:100%;
@@ -885,6 +895,7 @@ DXB|דובאי|25.2048493|55.2707828|ChIJRcbZaklDXz4RYlEphFBu5r0|50000
 AUH|אבו דאבי|24.453884|54.3773438|ChIJufI-cg9EXj4RCBGXQZMuzMc|40000
 ATH|אתונה|37.9838|23.7275|ChIJ8UNwBh-9oRQR3Y1mdkU1Nic|15000
 SKG|סלוניקי|40.6401|22.9444|ChIJ7eAoFPQ4qBQRqXTVuBXnugk|15000
+TIA|טירנה|41.3275459|19.8186982|ChIJ28X6cAQxUBMRIDdlEK-SAAQ|15000
 RHO|רודוס|36.4340533|28.2176379|ChIJrU-bLvkKlRQRVNRb-BTQ7ic|50000
 HER|הרקליון (כרתים)|35.3386746|25.1421291|ChIJP-Fo0GtYmhQR8La54iy9AAQ|40000
 JTR|סנטוריני|36.4182677|25.4323206|ChIJ6bzjBc7NmRQR26Hvu5LB9Ak|20000
@@ -1552,6 +1563,52 @@ function more(){
   if(SHOWN<RES.length){list.insertAdjacentHTML('afterend',`<button class="more" id="moreb">עוד תוצאות (${nf(RES.length-SHOWN)})</button>`);$('#moreb').onclick=()=>{const n=SHOWN;more();const a=$('#r-'+n);a&&a.focus()}}
 }
 
+// ---------- A package Bar put together, on one link: /travel/?pack=<name> ----------
+// The flight is searched live and ordered here; the hotel is booked and paid on Bar's customer site. Two orders.
+const PACKS={
+  tirana:{city:'טירנה',who:'4 מבוגרים, 5 לילות',seen:'26.12',params:{kind:'flights',from:'TLV',to:'TIA',dep:'2027-02-26',ret:'2027-03-03',adults:4,cls:1},
+    want:['יציאה 05:20 מ־TLV · נחיתה 09:05 ב־TIA','יציאה 18:55 מ־TIA · נחיתה 02:55 ב־TLV'],
+    hotel:{id:'al/11913794',name:'Hotel Boka',price:2362,facts:['4 כוכבים, ציון 8.6 מתוך 10 ב־436 ביקורות','565 מטר ממרכז העיר','שני חדרים זוגיים, עם ארוחת בוקר','ביטול חינם עד 19.2']}}
+};
+let PACKF=null;
+function packShell(P){
+  document.body.classList.add('packed');
+  $('.hero h1').textContent=P.city;$('.hero .lead').removeAttribute('data-t');
+  $('.hero .lead').textContent=`${heD(P.params.dep)} עד ${heD(P.params.ret)}. ${P.who}, טיסה ומלון.`;
+  const u=`${HOTELS}/place/${P.hotel.id}?fid=${FID}&check_in=${P.params.dep}&check_out=${P.params.ret}&guests=a,a%7Ca,a&country=IL&currency=ILS`;
+  $('#out').innerHTML=`<div class="pack">
+    <div class="pack-sum"><div><b id="ptot">מחשבים מחיר</b><span id="pper">המחיר של הטיסה נבדק עכשיו אצל הספק. עד דקה.</span></div></div>
+    <h2>1. מזמינים את הטיסה</h2><div id="pfl"></div>
+    <p class="note">שולחים את השמות כמו בדרכון. בודקים שוב שיש מקום ושהמחיר לא השתנה, ואז מקבלים תשלום. עד אז לא חויבתם בכלום.</p>
+    <h2>2. מזמינים את המלון</h2>
+    <article class="item"><div class="body rows"><b dir="ltr" style="text-align:right">${esc(P.hotel.name)}</b>${P.hotel.facts.map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+      <div class="buy"><div class="price">₪${nf(P.hotel.price)}<small>לכולם, 5 לילות. נבדק ב־${P.seen}</small></div><a class="go" style="text-decoration:none" href="${esc(u)}" target="_blank" rel="noopener">לחדר ולתשלום</a></div></article>
+    <p class="note">נפתח עמוד המלון עם התאריכים ושני החדרים. בוחרים את ההצעה הראשונה עם ארוחת בוקר וביטול, ומשלמים שם. המחיר בעמוד הוא הקובע.</p>
+    <p class="plan-tip"><b>הטיסה והמלון הם שתי הזמנות.</b> ביטול של אחת לא מבטל את השנייה, ולכן כדאי לקחת חדר עם ביטול חינם. בודקים שהדרכונים בתוקף ושיש ביטוח נסיעות.</p>
+    <p class="note">שאלה? ${waA()}. <a href="/travel/">לחיפוש אחר</a></p></div>`;
+}
+async function packFlight(P){
+  const box=$('#pfl');box.innerHTML='<div class="box status" role="status"><div class="spin" aria-hidden="true"></div>בודקים את הטיסה אצל הספק</div>';
+  try{
+    if(ONLINE===null)ONLINE=await online();if(!CLOUD)throw new Error('off');
+    const d=await job('search',P.params,115000),all=(d.results||[]).map((x,i)=>({...x,_id:i})).filter(x=>+x.price>0);
+    const hit=all.filter(x=>P.want.every(w=>(x.lines||[]).some(l=>l.includes(w)))).sort((a,b)=>a.price-b.price)[0],x=hit||all.sort((a,b)=>a.price-b.price)[0];
+    if(!x)throw new Error('none');
+    const label=`${heD(P.params.dep)}–${heD(P.params.ret)} · ${P.params.adults} נוסעים`,title=`${airName(P.params.from)} ← ${airName(P.params.to)}`,L=x.lines||[];
+    CUR={params:P.params,label,title,kind:'flights',job:d.job};
+    PACKF=()=>{const pr=off(+x.price);
+      box.innerHTML=`${hit?'':'<p class="note">הטיסה שבחרנו נגמרה. זו הזולה ביותר שיש עכשיו.</p>'}<article class="item"><div class="body rows">${L.map(legHTML).join('')}${L.filter(l=>!legHTML(l)).map(l=>`<span>${esc(l)}</span>`).join('')}</div>
+        <div class="buy"><div class="price">${priceHTML(+x.price)}<small>לכל הנוסעים</small></div><button type="button" class="go" id="pgo">להזמין</button><button type="button" class="save-btn" id="pother">טיסות אחרות</button></div></article>`;
+      const t=pr+P.hotel.price;$('#ptot').textContent=`₪${nf(t)} לכולם`;$('#pper').textContent=`₪${nf(Math.round(t/P.params.adults))} לאדם, טיסה ומלון עם ארוחת בוקר.`;
+      $('#pgo').onclick=()=>book({kind:'flights',title,search:label,lines:L,price:+x.price,job:d.job,idx:x._id,params:P.params,pick:null});
+      $('#pother').onclick=()=>{document.body.classList.remove('packed');Object.assign(STATE.flights,{from:P.params.from,fromT:'',to:P.params.to,toT:`${airName(P.params.to)} (${P.params.to})`,dep:P.params.dep,ret:P.params.ret,round:true,pax:P.params.adults,cls:1});goTab('flights');search(P.params,`${title} · ${label}`,title)};};
+    PACKF();
+  }catch(e){
+    $('#ptot').textContent=`מלון: ₪${nf(P.hotel.price)} לכולם`;$('#pper').textContent='את מחיר הטיסה לא הצלחנו לבדוק עכשיו.';
+    box.innerHTML='<div class="box status">הבדיקה לא הצליחה הפעם. <button type="button" class="lnk" id="pretry">לנסות שוב</button></div>';$('#pretry').onclick=()=>packFlight(P);
+  }
+}
+
 // ---------- Curated Destinations & Smart Matcher Engine ----------
 const DESTS=[
   {id:'dubai',name:'דובאי',en:'Dubai',air:'DXB',flight:'3.5 שעות',tag:'יוקרה וריזורטים',cat:['luxury','family','kosher'],
@@ -1766,7 +1823,7 @@ function book(o){
     <p class="err" id="bx" role="alert"></p>
     <button class="go">${order?'שליחת ההזמנה':'שליחת הבקשה לבר'}</button>
   </form>`;
-  const redo=()=>{$('#bsum').innerHTML=sum();$('#bcp').innerHTML=couponHTML();wireCoupon($('#bcp'),redo);if($('#cpr')){renderResultsShell();applyResultFilter()}};
+  const redo=()=>{$('#bsum').innerHTML=sum();$('#bcp').innerHTML=couponHTML();wireCoupon($('#bcp'),redo);if($('#cpr')){renderResultsShell();applyResultFilter()}else if(PACKF&&$('.pack'))PACKF()};
   wireCoupon($('#bcp'),redo);
   dlg.showModal();setTimeout(()=>($('#bf [data-p]')||$('#bn')).focus(),30);
   $('#bf').onsubmit=async e=>{
@@ -1819,12 +1876,14 @@ async function health(){
   if(MODE()!==SHOWN_MODE&&!typing&&TAB!=='diy'&&TAB!=='beat'&&(TAB!=='hotels'||WITHBAR))panel();
   setTimeout(health,ONLINE?60000:15000);
 }
-loadPlan();tabs();panel();if(TAB==='diy')renderPlan();renderMatcher();renderDests();health();
+loadPlan();tabs();panel();const PK=PACKS[new URLSearchParams(location.search).get('pack')||''];
+if(PK&&PK.params.dep>TODAY){renderMatcher();renderDests();packShell(PK);health();packFlight(PK)}
+else{if(TAB==='diy')renderPlan();renderMatcher();renderDests();health()}
 const OID=(new URLSearchParams(location.search).get('order')||'').toLowerCase();
 if(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(OID))followOrder(OID);
 })();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=3.0.0').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=3.1.0').catch(()=>{}));</script>
 <script src="/lib/app.js?v=1" data-app="tr" defer></script>
 </body>
 </html>
