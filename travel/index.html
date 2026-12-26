@@ -1853,9 +1853,10 @@ function orderText(o,x){
   const to=x.phone?` למספר <span dir="ltr" style="white-space:nowrap">${esc(x.phone)}</span>`:'',free='עד אז לא חויבתם בכלום.';
   const was=o.was?` הוא ירד מ־₪${nf(o.was)}.`:'';
   if(o.status==='cancelled')return['ההזמנה בוטלה','לא חויבתם בכלום.'];
-  if(o.status==='quoted')return['ההזמנה מחכה לתשלום',`פרטי התשלום נשלחו אליכם${to}. ${free}`];
+  if(o.status==='quoted'&&!o.pay)return['ההזמנה מחכה לתשלום',`פרטי התשלום נשלחו אליכם${to}. ${free}`];
   if(o.status==='paid')return['ההזמנה שולמה','בר סוגר את הפרטים האחרונים מול הספק.'];
   if(o.status==='closed')return['ההזמנה סגורה','הכול מסודר. נסיעה טובה!'];
+  if(o.pay)return['ההזמנה מוכנה לתשלום',`המחיר הוא ${nis(o.price)}. התשלום נעשה בדף המאובטח של BeAgent.`];
   switch(o.state){
     case'run':return['בודקים את ההזמנה',`היא כבר נשמרה. עכשיו בודקים מול הספק שיש מקום ושהמחיר לא השתנה. זה לוקח ${o.kind==='tickets'?'עד שתי דקות':'עד דקה'}.`];
     case'ok':return['ההזמנה אושרה',`בדקנו מול הספק: יש מקום, והמחיר הוא ${nis(o.price)}.${was}`+(o.supplier?' הספק עוד צריך לאשר אצלו, וזה לוקח עד 3 ימי עסקים.':''),`נשאר התשלום. בר פותח אותו אצל הספק ושולח אליכם${to}. ${free} אם המחיר ישתנה עד התשלום, נשאל אתכם קודם.`];
@@ -1872,6 +1873,7 @@ function drawOrder(id,o,x){
     ${o.title?`<p class="note">${esc(o.title)}${o.search?`<br>${esc(o.search)}`:''}</p>`:''}
     ${ps.map(p=>`<p>${p}</p>`).join('')}
     ${ask?`<p class="err" id="oerr" role="alert"></p><p><button type="button" class="go" id="oyes">להזמין ב־₪${nf(o.new)}</button></p><p><button type="button" class="lnk" id="ono">לבטל את ההזמנה</button></p>`:''}
+    ${/^https:\/\//.test(o.pay||'')?`<p><a class="go" style="display:inline-block;text-decoration:none" href="${esc(o.pay)}" rel="noopener">לתשלום</a></p>`:''}
     ${gone&&x.again?'<p><button type="button" class="go" id="oagain">לחפש שוב</button></p>':''}
     ${run||ask?'':`<p><a class="wa" href="${wa}" target="_blank" rel="noopener">לשאול את בר בוואטסאפ</a></p>`}
     <p><button type="button" class="lnk" id="olink">העתקת קישור למצב ההזמנה</button></p></div>`;
@@ -1990,7 +1992,7 @@ const OID=(new URLSearchParams(location.search).get('order')||'').toLowerCase();
 if(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(OID))followOrder(OID);
 })();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2.5.0').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2.6.0').catch(()=>{}));</script>
 <script src="/lib/app.js?v=1" data-app="tr" defer></script>
 </body>
 </html>
