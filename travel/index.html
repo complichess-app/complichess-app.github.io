@@ -5,14 +5,14 @@
 <meta name="color-scheme" content="only light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://iktmyrfbejtjsiehcrar.supabase.co wss://iktmyrfbejtjsiehcrar.supabase.co https://nominatim.openstreetmap.org https://cloudflareinsights.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bar Lvovski Travel · מלונות, טיסות וחבילות במחיר של סוכן</title>
-<meta name="description" content="מלונות בכל העולם: מזמינים ומשלמים לבד, 24 שעות. טיסות, חבילות, רכב, טיולים וכרטיסים: בר בודק במערכת הסוכנים וחוזר עם מחיר סופי.">
+<title>Bar Lvovski Travel · מלונות, טיסות, חבילות ורכב</title>
+<meta name="description" content="מלונות בכל העולם: מזמינים ומשלמים לבד, 24 שעות. טיסות, חבילות, רכב, טיולים וכרטיסים: מזמינים מכאן, ובר סוגר מול הספק.">
 <link rel="canonical" href="https://barusik.com/travel/">
 <meta name="theme-color" content="#081426">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Barusik Platforms"><meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://barusik.com/travel/">
-<meta property="og:title" content="Bar Lvovski Travel · בונים חופשה במחיר של סוכן">
-<meta property="og:description" content="מלונות מזמינים ומשלמים לבד בכל שעה. לטיסות ולכל השאר, בר חוזר עם מחיר סופי.">
+<meta property="og:title" content="Bar Lvovski Travel · בונים חופשה במקום אחד">
+<meta property="og:description" content="מלונות מזמינים ומשלמים לבד בכל שעה. את כל השאר מזמינים מכאן, ובר סוגר מול הספק.">
 <meta property="og:image" content="https://barusik.com/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
 <link rel="stylesheet" href="/fonts/rubik.css">
@@ -259,6 +259,14 @@ textarea{min-height:84px;resize:vertical}
 .sug li[aria-selected=true],.sug li:hover{background:#EAF2FC}
 .sug small{color:var(--mute)}
 
+/* Coupon */
+.cpn{margin:0 0 12px;font-size:14.5px}.cpn summary{cursor:pointer;color:var(--pri);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.cpn.on{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:var(--ok-bg);color:#065F46;border-radius:12px;padding:10px 14px}
+.cprow{display:flex;gap:8px;max-width:360px;margin-top:6px}.cprow input{flex:1;min-width:0;text-transform:uppercase}.cprow .chip{min-height:44px;padding:8px 18px}
+.was{font-size:.62em;font-weight:500;color:var(--mute);text-decoration:line-through}
+.per{border:1px solid var(--line);border-radius:14px;padding:10px 14px 14px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}.per legend{font-weight:700;color:var(--navy);padding:0 6px}
+.per input[type=date]{min-width:0;width:100%;padding-inline:8px}@media(max-width:640px){.per{padding:8px 10px 12px}.per input[type=date]{font-size:14px;padding-inline:6px}}
+#dlgc .tick{flex-direction:row;font-size:14px}#dlgc .tick input{flex:0 0 auto}
 /* Results */
 .status{color:var(--mute);text-align:center;padding:24px}
 .spin{width:34px;height:34px;border:4px solid #CFE0F6;border-top-color:var(--pri);border-radius:50%;animation:r 1s linear infinite;margin:0 auto 10px}
@@ -281,7 +289,7 @@ textarea{min-height:84px;resize:vertical}
 .item .pic{width:210px;flex:0 0 auto;border-radius:12px;object-fit:cover;background:#E5EEF8;min-height:140px}
 .item .logos{display:flex;gap:6px;flex-direction:column}.item .logos img{width:40px;height:40px;object-fit:contain}
 .item .body{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px 10px;align-content:flex-start;font-size:14.5px;line-height:1.5}
-.item .body span{overflow-wrap:anywhere}.item .body b{width:100%;font-size:17px;color:var(--navy)}
+.item .body.rows>span{width:100%}.item .body.rows>[aria-hidden]{display:none}.item .body span{overflow-wrap:anywhere}.item .body b{width:100%;font-size:17px;color:var(--navy)}
 .item .buy{
   display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:7px;
   min-width:170px;border-inline-start:1px solid var(--line);padding-inline-start:14px;text-align:center;
@@ -504,8 +512,8 @@ footer a:hover{text-decoration:underline}
     <circle cx="960" cy="110" r="190" fill="none" stroke="#F8C957" stroke-width="1" opacity=".5"/>
   </svg>
   <div class="hero-in">
-    <h1>בונים חופשה, <em>במחיר של סוכן.</em></h1>
-    <p class="lead">מלונות מזמינים ומשלמים לבד, גם בשתיים בלילה. לטיסות, חבילות, רכב, טיולים וכרטיסים מקבלים מבר מחיר סופי.</p>
+    <h1>בונים חופשה <em>במקום אחד.</em></h1>
+    <p class="lead">מלונות מזמינים ומשלמים לבד, גם בשתיים בלילה. טיסות, חבילות, רכב, טיולים וכרטיסים מזמינים מכאן, ובר סוגר אותם מול הספק.</p>
     <div class="hero-actions">
       <button type="button" class="hbtn gold" id="hero-diy">לבנות חופשה עכשיו</button>
       <a class="hbtn ghost" href="#matcher">לא יודעים לאן? נעזור לבחור</a>
@@ -578,7 +586,7 @@ footer a:hover{text-decoration:underline}
       <div class="step-card">
         <div class="step-num">3</div>
         <h3>טיסה וכל השאר</h3>
-        <p>שולחים בקשה בלחיצה אחת. בר בודק במערכת הסוכנים וחוזר עם מחיר סופי בשקלים.</p>
+        <p>מחפשים, בוחרים ושולחים הזמנה עם פרטי הנוסעים. בר סוגר אותה מול הספק וחוזר אליכם עם התשלום.</p>
       </div>
     </div>
     <div class="cmp">
@@ -630,7 +638,7 @@ footer a:hover{text-decoration:underline}
       </details>
       <details>
         <summary>בר מרוויח מההזמנה שלי?</summary>
-        <p>על הזמנת מלון דרך אתר ההזמנות שלו בר מקבל עמלה, והיא כבר כלולה במחיר שאתם רואים. הייעוץ בוואטסאפ חינם.</p>
+        <p>כן. על כל הזמנה בר מקבל עמלה, והיא כבר כלולה במחיר שאתם רואים. הייעוץ בוואטסאפ חינם.</p>
       </details>
       <details>
         <summary>האם להזמין דרך סוכן עולה יותר מאתרי הנסיעות המובילים בעולם?</summary>
@@ -685,7 +693,8 @@ footer a:hover{text-decoration:underline}
 const WA='972556630709';
 const WAT='055-6630709';
 const $=s=>document.querySelector(s);
-const SBP=new Promise(res=>{let done=false;const ok=()=>{if(done)return;done=true;try{res(window.supabase?window.supabase.createClient('https://iktmyrfbejtjsiehcrar.supabase.co','sb_publishable_vEUqQPQSE0EG7YRnwNeAbg_PzViDO1a',{auth:{persistSession:false,autoRefreshToken:false,storageKey:'bar-travel-anon'}}):null)}catch{res(null)}};
+const SB='https://iktmyrfbejtjsiehcrar.supabase.co',KEY='sb_publishable_vEUqQPQSE0EG7YRnwNeAbg_PzViDO1a';
+const SBP=new Promise(res=>{let done=false;const ok=()=>{if(done)return;done=true;try{res(window.supabase?window.supabase.createClient(SB,KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:'bar-travel-anon'}}):null)}catch{res(null)}};
   if(window.supabase)ok();else{const t=$('#sbjs');t&&t.addEventListener('load',ok);t&&t.addEventListener('error',ok);addEventListener('DOMContentLoaded',ok)}});
 const client=async()=>{const c=await SBP;if(!c)throw new Error('nosb');return c};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -696,7 +705,7 @@ const say=t=>{const l=$('#live');l.textContent='';setTimeout(()=>{l.textContent=
 const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const heD=s=>s?new Date(s+'T12:00:00').toLocaleDateString('he-IL',{day:'numeric',month:'numeric'}):'';
 const TODAY=iso(new Date());
-let ONLINE=null,SHOWN_MODE=null;
+let ONLINE=null,PC=false,CLOUD=false,SHOWN_MODE=null; // CLOUD: the server that works around the clock. PC: Bar's computer, which can also search hotels
 
 // Destinations people from Israel fly to most. Code | Hebrew | English
 const AIR=`TLV|תל אביב · נתב"ג|Tel Aviv Ben Gurion
@@ -917,12 +926,12 @@ function tabs(){
 }
 
 function panel(){
-  SHOWN_MODE=ONLINE;
+  SHOWN_MODE=MODE();
   if(TAB==='diy'){diyForm();return}
   if(TAB==='beat'){beatForm();return}
   if(TAB==='hotels'&&!WITHBAR){selfForm();return}
   if(ONLINE===null){$('#panel').innerHTML='<div class="status" role="status"><div class="spin" aria-hidden="true"></div>בודק חיבור למערכת הסוכנים…</div>';return}
-  if(ONLINE===false){requestForm();aloneBar();return}
+  if(!live()){requestForm();aloneBar();return}
   ({flights:flightsForm,hotels:hotelsForm,cars:carsForm,packages:packagesForm,tours:toursForm,tickets:ticketsForm})[TAB]();
   aloneBar();
   const ask=document.createElement('p');ask.className='note';ask.style.cssText='padding:0 20px 18px;margin:0';
@@ -1296,7 +1305,7 @@ function selfForm(){
   const date=(id,v)=>`<input type="date" id="${id}" min="${today}" value="${v}">`;
   const lead=t=>`<p class="note diy-lead">${t}</p>`;
   const chips=(l,arr)=>`<div class="chips"><small>${l}</small>${arr.map(([v,t])=>`<button type="button" class="chip" data-pick="${esc(v)}">${esc(t)}</button>`).join('')}</div>`;
-  const foot=`<p class="note self-foot">מעדיפים שבר יבדוק בשבילכם? <button type="button" class="lnk" id="tobar">לשלוח לו בקשה</button></p>`;
+  const foot=`<p class="note self-foot">יש לכם קוד קופון? באתר המלונות אין לו מקום, אז <button type="button" class="lnk" id="tobar">שולחים את המלון לבר</button> והוא חוזר עם המחיר אחרי ההנחה.</p>`;
   const put=(html,btn)=>{$('#panel').innerHTML=formShell('sf',html,btn,'gold-btn')+foot;$('#tobar').onclick=()=>{WITHBAR=true;panel()}};
   const picks=f=>$('#panel').querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>f(b.dataset.pick));
   const onSend=f=>{$('#sf').onsubmit=e=>{e.preventDefault();const r=f();if(guard('sf',r.err))sendOff(r.url,r.where,r.tip)}};
@@ -1379,16 +1388,20 @@ async function job(kind,params,ms){
   const sb=await client();
   const{data:id,error}=await sb.rpc('travel_submit',{p_kind:kind,p_params:strs(params)});
   if(error||!id)throw new Error(/busy/.test(error&&error.message||'')?'busy':'submit');
+  if(CLOUD)fetch(SB+'/functions/v1/travel',{method:'POST',headers:{'content-type':'application/json',apikey:KEY},body:JSON.stringify({id})}).catch(()=>{});
   const end=Date.now()+ms;let wait=350;
   while(Date.now()<end){
     const{data}=await sb.rpc('travel_job',{p_id:id});
-    if(data&&data.status==='done')return data.result;
+    if(data&&data.status==='done')return kind==='search'?{...data.result,job:id}:data.result;
     if(data&&data.status==='failed')throw new Error(data.error||'failed');
     await new Promise(r=>setTimeout(r,wait));wait=Math.min(1500,wait+150);
   }
   throw new Error('timeout');
 }
-async function online(){try{const sb=await client();const{data}=await sb.rpc('travel_status');return!!(data&&data.online)}catch{return false}}
+async function online(){try{const sb=await client();const{data}=await sb.rpc('travel_status');CLOUD=!!(data&&data.cloud);PC=!!(data&&(data.pc??data.online));return CLOUD||PC}catch{CLOUD=PC=false;return false}}
+const MODE=()=>ONLINE===null?null:`${CLOUD}${PC}`;
+// hotels have a live list only through Bar's computer
+const live=()=>TAB==='hotels'?PC:ONLINE;
 const sug=async(kind,q,extra={})=>{if(ONLINE===false)return[];try{return((await job('suggest',{kind,q,...extra},15000))||{}).data||[]}catch{return[]}};
 const get=async(path,params)=>({data:((await job('pkgdates',params,25000))||{}).data||[]});
 
@@ -1440,7 +1453,7 @@ function flightsForm(){
   $('#ff').onsubmit=e=>{e.preventDefault();Object.assign(S,{dep:$('#dep').value,ret:$('#ret').value,pax:+$('#pax').value,cls:+$('#cls').value});
     if(!guard('ff',!S.from?'בחרו מאיפה טסים (מהרשימה)':!S.to?'בחרו לאן טסים (מהרשימה)':S.from===S.to?'המוצא והיעד זהים':!S.dep||S.dep<TODAY?'בחרו תאריך הלוך':S.round&&(!S.ret||S.ret<S.dep)?'תאריך החזור לפני ההלוך':''))return;
     const p={kind:'flights',from:S.from,to:S.to,dep:S.dep,adults:S.pax,cls:S.cls};if(S.round)p.ret=S.ret;
-    const nm=t=>t.replace(/\s*\([A-Z]{3}\)$/,'');const title=`${nm(S.fromT||S.from)} ← ${nm(S.toT||S.to)}`;
+    const nm=t=>t.replace(/\s*\([A-Z]{3}\)$/,'');const title=`${nm(S.fromT||airName(S.from))} ← ${nm(S.toT||airName(S.to))}`;
     search(p,`${title} · ${heD(S.dep)}${S.round?'–'+heD(S.ret):' (כיוון אחד)'} · ${S.pax} נוסעים`,title)};
 }
 
@@ -1555,6 +1568,24 @@ function ticketsForm(){
     search({kind:'tickets',target:S.target,from:S.from,to:S.to},`${S.name}${S.sub?' ('+S.sub+')':''} · ${heD(S.from)}–${heD(S.to)}`,`כרטיסים · ${S.name}`)};
 }
 
+// ---------- The coupon: checked by the database, never written here. The discount is on the whole price ----------
+let CP=null;try{CP=JSON.parse(sessionStorage.getItem('bar-travel-coupon'))}catch{}
+if(!(CP&&typeof CP.code==='string'&&CP.percent>0&&CP.percent<100))CP=null;
+const off=p=>CP?Math.round(p*(100-CP.percent)/100):p;
+const priceHTML=p=>CP?`<s class="was"><span class="vh">מחיר מלא </span>₪${nf(p)}</s> ₪${nf(off(p))}`:`₪${nf(p)}`;
+const couponHTML=()=>CP?`<div class="cpn on"><span>✓ קופון <b dir="ltr">${esc(CP.code)}</b>: ${nf(CP.percent)}% הנחה על כל המחיר</span><button type="button" class="lnk" data-cpx>הסרה</button></div>`
+  :`<details class="cpn"><summary>יש לכם קוד קופון?</summary><div class="cprow"><input data-cpi dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" aria-label="קוד קופון"><button type="button" class="chip" data-cpb>הפעלה</button></div><p class="err" data-cpe role="alert"></p></details>`;
+function wireCoupon(box,after){
+  const set=c=>{CP=c;try{c?sessionStorage.setItem('bar-travel-coupon',JSON.stringify(c)):sessionStorage.removeItem('bar-travel-coupon')}catch{}after()};
+  const q=x=>box.querySelector(x);
+  if(q('[data-cpx]'))q('[data-cpx]').onclick=()=>{set(null);say('הקופון הוסר')};
+  const go=async()=>{const i=q('[data-cpi]'),b=q('[data-cpb]'),e=q('[data-cpe]'),v=i.value.trim();if(!v){e.textContent='כתבו את הקוד';return}
+    b.disabled=true;e.textContent='';let d=null;try{d=(await(await client()).rpc('travel_coupon',{p_code:v})).data}catch{}
+    if(d&&d.ok){set({code:d.code,percent:+d.percent});say(`הקופון הופעל, ${nf(+d.percent)}% הנחה`)}
+    else{b.disabled=false;e.textContent=!d?'לא הצלחנו לבדוק את הקוד. נסו שוב עוד רגע.':d.reason==='busy'?'היו הרבה ניסיונות. נסו שוב בעוד כמה דקות.':'הקוד לא תקף.'}};
+  if(q('[data-cpb]')){q('[data-cpb]').onclick=go;q('[data-cpi]').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}
+}
+
 // ---------- Live Results + Sort/Filter + Shortlist ----------
 const PRICE_NOTE={flights:'סה"כ לכל הנוסעים',hotels:'החל מ־ · לכל השהייה',cars:'לכל תקופת ההשכרה',packages:'מחיר החבילה',tours:'החל מ־ · לאדם בחדר זוגי',tickets:'לכרטיס'};
 const SINGLE={flights:false,hotels:true,cars:true,packages:true,tours:true,tickets:true};
@@ -1569,8 +1600,8 @@ function updateDock(){
 $('#slclr').onclick=()=>{SAVED=[];updateDock();document.querySelectorAll('.item.saved').forEach(e=>e.classList.remove('saved'));document.querySelectorAll('.save-btn.on').forEach(b=>{b.classList.remove('on');b.textContent='☆ השווה'})};
 $('#slsend').onclick=()=>{
   if(!SAVED.length||!CUR)return;
-  const lines=SAVED.map((s,idx)=>`אפשרות ${idx+1}: ${s.name||'הצעה'} · ₪${nf(s.price)} · ${s.lines.slice(0,3).join(' | ')}`);
-  book({kind:CUR.kind,title:`השוואת ${SAVED.length} אפשרויות · ${CUR.title}`,search:CUR.label,lines,price:null,link:CUR.link,badge:'★ השוואת אפשרויות שמורות'});
+  const lines=SAVED.map((s,idx)=>`אפשרות ${idx+1}: ${s.name||'הצעה'} · ₪${nf(off(s.price))} · ${s.lines.slice(0,3).join(' | ')}`);
+  book({kind:CUR.kind,title:`השוואת ${SAVED.length} אפשרויות · ${CUR.title}`,search:CUR.label,lines,price:null,job:CUR.job,badge:'★ השוואת אפשרויות שמורות'});
 };
 
 async function search(params,label,title){
@@ -1586,8 +1617,8 @@ async function search(params,label,title){
     catch(e){
       if(e.message==='busy'){out.innerHTML=`<div class="box status">היו הרבה חיפושים בדקות האחרונות. חכו כמה דקות ונסו שוב, או שלחו לבר בוואטסאפ: ${waA()}</div>`;say('היו הרבה חיפושים בדקות האחרונות.');return}
       if(!(await online())||/no-login|expired/.test(e.message))throw e;
-      out.innerHTML=`<div class="box status">החיפוש לא הצליח הפעם. נסו שוב, או שלחו לבר בוואטסאפ: ${waA()}</div>`;say('החיפוש לא הצליח הפעם.');return}
-    d=d||{};CUR={params,label,title,kind:params.kind,link:d.link};
+      out.innerHTML=`<div class="box status">החיפוש לא הצליח הפעם. ${params.kind==='tickets'?'נסו טווח תאריכים קצר יותר':'נסו שוב'}, או שלחו לבר בוואטסאפ: ${waA()}</div>`;say('החיפוש לא הצליח הפעם.');return}
+    d=d||{};CUR={params,label,title,kind:params.kind,job:d.job};
     RAW=(Array.isArray(d.results)?d.results:[]).filter(x=>x&&typeof x==='object').map((x,idx)=>({...x,_id:idx}));
     if(!RAW.length){
       out.innerHTML=`<div class="box status">לא נמצאו תוצאות לחיפוש הזה. נסו תאריכים אחרים או <button type="button" class="lnk" id="askbar2">שלחו לבר בקשה אישית</button>.</div>`;
@@ -1604,14 +1635,16 @@ function renderResultsShell(){
       <h2><span id="rcnt">${nf(RAW.length)}</span> תוצאות · <span style="font-weight:500;color:var(--mute)">${esc(CUR.label)}</span></h2>
       <div class="res-tools">
         <input id="rq" placeholder="סינון לפי שם / חברה…" aria-label="סינון תוצאות">
-        <button type="button" class="sort-btn on" data-s="orig">מומלץ</button>
-        <button type="button" class="sort-btn" data-s="asc">הזול ביותר</button>
-        <button type="button" class="sort-btn" data-s="desc">היקר ביותר</button>
+        <button type="button" class="sort-btn ${RSORT==='orig'?'on':''}" data-s="orig">מומלץ</button>
+        <button type="button" class="sort-btn ${RSORT==='asc'?'on':''}" data-s="asc">הזול ביותר</button>
+        <button type="button" class="sort-btn ${RSORT==='desc'?'on':''}" data-s="desc">היקר ביותר</button>
       </div>
     </div>
-    <p class="note" style="margin:0 0 12px">המחירים לפי רגע החיפוש. אפשר לבחור אפשרות או לסמן עד 3 אפשרויות להשוואה ולשלוח לבר ביחד.</p>
+    <p class="note" style="margin:0 0 12px">זה המחיר שתשלמו, אלא אם הוא ישתנה אצל הספק עד שההזמנה נסגרת. אפשר גם לסמן עד 3 אפשרויות להשוואה ולשלוח לבר ביחד.</p>
+    <div id="cpr">${couponHTML()}</div>
     <div class="res" id="list"></div>`;
-  $('#rq').oninput=e=>{RQRY=e.target.value.trim().toLowerCase();applyResultFilter()};
+  wireCoupon($('#cpr'),()=>{renderResultsShell();applyResultFilter()});
+  $('#rq').value=RQRY;$('#rq').oninput=e=>{RQRY=e.target.value.trim().toLowerCase();applyResultFilter()};
   $('#out').querySelectorAll('.sort-btn').forEach(b=>b.onclick=()=>{
     RSORT=b.dataset.s;$('#out').querySelectorAll('.sort-btn').forEach(x=>x.classList.toggle('on',x===b));applyResultFilter();
   });
@@ -1634,7 +1667,7 @@ function applyResultFilter(){
 function view(x){
   const k=CUR.kind;const head=(Array.isArray(x.head)?x.head:[]).map(String);const xl=(Array.isArray(x.lines)?x.lines:[]).map(String);
   const NOTNAME=/^(מעולה|מצוין|טוב|טוב מאד|נהדר|כמעט|מחיר|החל|טיסה|יום|יציאה|חזרה|לא |אישור|נדרש|ביטול|\d)/;
-  const name=SINGLE[k]?([...head,...xl].find(l=>l.length>3&&!/₪/.test(l)&&!/\d+\s?(מ'|ק"מ)/.test(l)&&!NOTNAME.test(l))||head[0]||''):'';
+  const name=typeof x.name==='string'?x.name:SINGLE[k]?([...head,...xl].find(l=>l.length>3&&!/₪/.test(l)&&!/\d+\s?(מ'|ק"מ)/.test(l)&&!NOTNAME.test(l))||head[0]||''):'';
   const lines=[...head.filter(l=>l!==name),...xl].filter(l=>!/^₪[\d,]+$/.test(l)&&!/^(סה.?כ לתשלום|החל מ-?)$/.test(l));
   const url=u=>typeof u==='string'&&/^https:\/\//i.test(u)?u:null;const logos=(Array.isArray(x.logos)?x.logos:[]).map(url).filter(Boolean);const img=url(x.img);
   const pic=SINGLE[k]?(img||((k==='hotels')&&logos[0])||null):null;
@@ -1648,10 +1681,10 @@ function more(){
     return`<article class="item${isSaved?' saved':''}" tabindex="-1" id="r-${i}" aria-label="${esc(v.name||'אפשרות '+(i+1))}">
       ${v.pic?`<img class="pic" src="${esc(v.pic)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}
       ${!v.pic&&v.logos.length?`<div class="logos">${v.logos.map(s=>`<img src="${esc(s)}" alt="" loading="lazy" referrerpolicy="no-referrer">`).join('')}</div>`:''}
-      <div class="body">${v.name?`<b>${esc(v.name)}</b>`:''}${v.lines.map(l=>`<span>${esc(l)}</span>`).join('<span aria-hidden="true" style="color:#B9C6D8">·</span>')}</div>
+      <div class="body${typeof x.name==='string'&&/flights|packages/.test(CUR.kind)?' rows':''}">${v.name?`<b>${esc(v.name)}</b>`:''}${v.lines.map(l=>`<span>${esc(l)}</span>`).join('<span aria-hidden="true" style="color:#B9C6D8">·</span>')}</div>
       <div class="buy">
-        <div class="price">₪${nf(+x.price||0)}<small>${PRICE_NOTE[CUR.kind]||''}</small></div>
-        <button class="go" data-i="${i}" aria-label="שליחת בקשה לבר: ${esc(v.name||'אפשרות '+(i+1))}, ₪${nf(+x.price||0)}">שליחת בקשה</button>
+        <div class="price">${priceHTML(+x.price||0)}<small>${PRICE_NOTE[CUR.kind]||''}</small></div>
+        <button class="go" data-i="${i}" aria-label="להזמין: ${esc(v.name||'אפשרות '+(i+1))}, ₪${nf(off(+x.price||0))}">להזמין</button>
         <button type="button" class="save-btn${isSaved?' on':''}" data-sv="${i}">${isSaved?'★ שמור להשוואה':'☆ השווה'}</button>
       </div>
     </article>`;
@@ -1659,7 +1692,7 @@ function more(){
   SHOWN+=part.length;
   list.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{
     const x=RES[+b.dataset.i];const v=view(x);
-    book({kind:CUR.kind,title:CUR.title,search:CUR.label,lines:[...(Array.isArray(x.head)?x.head:[]),...(x.lines||[])],price:+x.price||null,link:CUR.link,pick:v.name||null});
+    book({kind:CUR.kind,title:CUR.title,search:CUR.label,lines:[...(Array.isArray(x.head)?x.head:[]),...(x.lines||[])],price:+x.price||null,job:CUR.job,idx:x._id,params:CUR.params,pick:v.name||null});
   });
   list.querySelectorAll('button[data-sv]').forEach(b=>b.onclick=()=>{
     const idx=+b.dataset.sv;const x=RES[idx];const v=view(x);
@@ -1809,36 +1842,56 @@ function renderDests(){
 function jumpDest(id){const d=DESTS.find(x=>x.id===id);if(d)startDiy(d.air)}
 
 // ---------- Booking Dialog ----------
+// An offer with a price is an order (with the travellers' details), anything else is a request for a price.
+const EN=/^[A-Za-z][A-Za-z' -]{0,39}$/;
+const personHTML=(i,title)=>`<fieldset class="per"><legend>${title}</legend>
+  ${field('שם פרטי באנגלית',`<input data-p="${i}" data-f="first" dir="ltr" autocomplete="off" maxlength="40">`)}${field('שם משפחה באנגלית',`<input data-p="${i}" data-f="last" dir="ltr" autocomplete="off" maxlength="40">`)}
+  ${field('תאריך לידה',`<input data-p="${i}" data-f="dob" type="date" min="1920-01-01" max="${TODAY}">`)}${field('מין בדרכון',`<select data-p="${i}" data-f="sex"><option value="">בחירה</option><option value="F">נקבה</option><option value="M">זכר</option></select>`)}</fieldset>`;
 function book(o){
-  const dlg=$('#dlg');
-  const k=o.kind==='beat'?'hotels':o.kind;
+  const dlg=$('#dlg'),k=o.kind==='beat'?'hotels':o.kind,order=!!o.price&&o.idx!==undefined;
+  const people=!order?0:k==='flights'||k==='packages'?Math.min(9,+(o.params&&o.params.adults)||1):k==='cars'?1:0;
+  const count=order&&(k==='tours'||k==='tickets');
+  const sum=()=>o.free?'':`<div class="sum"><b>${esc(o.pick||o.title)}</b>${o.search?`<br>${esc(o.search)}`:''}${o.price?`<br><b style="font-size:18px">${priceHTML(o.price)}</b> <small>${esc(PRICE_NOTE[k]||'')}</small>`:''}</div>`;
   $('#dlgc').innerHTML=`<form id="bf" novalidate>
-    <h2 id="dlgh">${o.badge?esc(o.badge):(o.price?'בקשה להזמנה':'בקשת הצעת מחיר')}</h2>
-    ${o.free?'':`<div class="sum"><b>${esc(o.pick||o.title)}</b>${o.search?`<br>${esc(o.search)}`:''}${o.price?`<br><b style="font-size:18px">₪${nf(o.price)}</b> <small>${esc(PRICE_NOTE[k]||'')}</small>`:''}</div>`}
-    ${field('שם מלא',`<input id="bn" autocomplete="name" required maxlength="80">`)}
+    <h2 id="dlgh">${o.badge?esc(o.badge):order?'הזמנה':(o.price?'בקשה להזמנה':'בקשת הצעת מחיר')}</h2>
+    <div id="bsum">${sum()}</div>
+    <div id="bcp">${couponHTML()}</div>
+    ${people?`<p class="note">שמות בדיוק כמו בדרכון${k==='cars'?', של מי שינהג':''}.</p>`+Array.from({length:people},(_,i)=>personHTML(i,k==='cars'?'הנהג/ת':people>1?`נוסע/ת ${i+1}`:'הנוסע/ת')).join(''):''}
+    ${count?field(k==='tickets'?'כמה כרטיסים':'כמה אנשים',`<select id="bq">${opts(nums(1,9),2)}</select>`):''}
+    ${field(order?'שם המזמין/ה':'שם מלא',`<input id="bn" autocomplete="name" required maxlength="80">`)}
     ${field('טלפון (וואטסאפ)',`<input id="bp" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required maxlength="30" placeholder="05X-XXXXXXX">`)}
-    ${field('מייל (לא חובה)',`<input id="be" type="email" dir="ltr" autocomplete="email" maxlength="120">`)}
+    ${field(order?'מייל, לשם מגיע אישור ההזמנה':'מייל (לא חובה)',`<input id="be" type="email" dir="ltr" autocomplete="email" maxlength="120">`)}
     ${field(o.free?'מה מחפשים? (יעד, תאריכים, כמה אנשים, תקציב)':'הערות לבר (לא חובה)',`<textarea id="bt" maxlength="1500" ${o.free?'required':''} placeholder="${o.free?'למשל: זוג לדובאי ביוני, מלון 5 כוכבים, תקציב 7,000₪':'מזוודות, גילאי ילדים, דלת מקשרת, כשרות, שעות טיסה מועדפות…'}"></textarea>`)}
-    <p class="note" style="font-size:13.5px">${o.price?'זו בקשה ולא הזמנה. המחיר נכון לרגע החיפוש ועשוי להשתנות; בר יבדוק זמינות ויחזור אליכם. אם תחליטו להזמין, התשלום נעשה ישירות מול ספק ההזמנות ולא דרך האתר.':'הבדיקה חינם וללא התחייבות. בר יחזור אליכם בוואטסאפ עם הצעות מותאמות. התשלום מתבצע רק אם תאשרו, ישירות מול ספק ההזמנות.'}</p>
-    <p class="note" style="font-size:12.5px">הפרטים נשלחים לבר רק כדי לטפל בבקשה. <a href="https://barusik.com/he/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
+    ${order?`<label class="tick"><input type="checkbox" id="bok"><span>כל הנוסעים הסכימו שאמסור את הפרטים שלהם, ואני מאשר/ת את <a href="https://barusik.com/he/terms/" target="_blank" rel="noopener">תנאי השימוש</a></span></label>`:''}
+    <p class="note" style="font-size:13.5px">${order?'בר סוגר את ההזמנה מול הספק וחוזר אליכם עם התשלום. עד אז לא מחויבים בכלום. אם המחיר השתנה אצל הספק, תקבלו קודם את המחיר החדש ותחליטו.':o.price?'זו בקשה ולא הזמנה. המחיר נכון לרגע החיפוש ועשוי להשתנות; בר יבדוק זמינות ויחזור אליכם. אם תחליטו להזמין, התשלום נעשה ישירות מול ספק ההזמנות ולא דרך האתר.':'הבדיקה חינם וללא התחייבות. בר יחזור אליכם בוואטסאפ עם הצעות מותאמות. התשלום מתבצע רק אם תאשרו, ישירות מול ספק ההזמנות.'}</p>
+    <p class="note" style="font-size:12.5px">הפרטים נשלחים לבר רק כדי לטפל ב${order?'הזמנה':'בקשה'}. <a href="https://barusik.com/he/privacy/" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
     <p class="err" id="bx" role="alert"></p>
-    <button class="go">שליחת הבקשה לבר</button>
+    <button class="go">${order?'שליחת ההזמנה':'שליחת הבקשה לבר'}</button>
   </form>`;
-  dlg.showModal();setTimeout(()=>$('#bn').focus(),30);
+  const redo=()=>{$('#bsum').innerHTML=sum();$('#bcp').innerHTML=couponHTML();wireCoupon($('#bcp'),redo);if($('#cpr')){renderResultsShell();applyResultFilter()}};
+  wireCoupon($('#bcp'),redo);
+  dlg.showModal();setTimeout(()=>($('#bf [data-p]')||$('#bn')).focus(),30);
   $('#bf').onsubmit=async e=>{
     e.preventDefault();
     const name=$('#bn').value.trim(),phone=$('#bp').value.trim(),email=$('#be').value.trim(),notes=$('#bt').value.trim();
-    const er=name.length<2?'כתבו שם':phone.replace(/\D/g,'').length<9?'כתבו מספר טלפון תקין':email&&!/^\S+@\S+\.\S+$/.test(email)?'המייל לא תקין':o.free&&notes.length<3?'כתבו מה אתם מחפשים':'';
+    const P=Array.from({length:people},(_,i)=>Object.fromEntries(['first','last','dob','sex'].map(f=>[f,$(`#bf [data-p="${i}"][data-f="${f}"]`).value.trim()])));
+    const last=o.params&&(o.params.ret||o.params.to||o.params.dep)||TODAY;
+    const young=d=>{const x=pd(d);x.setFullYear(x.getFullYear()+12);return iso(x)>last};
+    const bad=P.findIndex(x=>!EN.test(x.first)||!EN.test(x.last)||!/^\d{4}-\d\d-\d\d$/.test(x.dob)||x.dob>=TODAY||!x.sex),who=people>1&&bad>=0?` של נוסע/ת ${bad+1}`:'';
+    const er=bad>=0?(!EN.test(P[bad].first)||!EN.test(P[bad].last)?`כתבו את השם${who} באנגלית, כמו בדרכון`:!P[bad].sex?`בחרו מין${who}, כמו בדרכון`:`תאריך הלידה${who} חסר או לא תקין`)
+      :k!=='cars'&&P.some(x=>young(x.dob))?'החיפוש היה למבוגרים בלבד, ולילד מתחת לגיל 12 יש מחיר אחר. שלחו לבר בקשה אישית והוא יבדוק.'
+      :name.length<2?'כתבו שם':phone.replace(/\D/g,'').length<9?'כתבו מספר טלפון תקין':(email||order)&&!/^\S+@\S+\.\S+$/.test(email)?(email?'המייל לא תקין':'כתבו מייל, לשם מגיע אישור ההזמנה'):o.free&&notes.length<3?'כתבו מה אתם מחפשים':order&&!$('#bok').checked?'סמנו שהנוסעים הסכימו ושאישרתם את התנאים':'';
     $('#bx').textContent=er;if(er)return;
     const btn=e.target.querySelector('.go');btn.disabled=true;btn.textContent='שולח…';
-    const details={title:o.pick?`${o.pick} · ${o.title}`:o.title,search:o.search,lines:(o.lines||[]).slice(0,40).map(l=>String(l).slice(0,160)),customer_price:o.price||null,link:o.link||null};
+    const details={title:o.pick?`${o.pick} · ${o.title}`:o.title,search:o.search,lines:(o.lines||[]).slice(0,24).map(l=>String(l).slice(0,160)),customer_price:o.price?off(o.price):null,
+      ...(o.job?{job:o.job}:{}),...(o.idx!==undefined?{idx:o.idx}:{}),...(CP?{coupon:CP.code}:{}),...(people?{travelers:P}:{}),...(count?{qty:+$('#bq').value}:{}),...(order?{order:true}:{})};
     let error=null;
     try{const sb=await client();({error}=await sb.from('travel_requests').insert({kind:k,details,name,phone,email:email||null,notes:notes||null,lang:'he'}))}catch(x){error=x}
-    const msg=`היי בר, שלחתי באתר בקשה:\n${details.title}${o.search?'\n'+o.search:''}${o.price?`\nמחיר: ₪${nf(o.price)}`:''}${(o.lines&&o.lines.length&&!o.price)?'\n'+o.lines.slice(0,4).join('\n'):''}${notes?'\nהערות: '+notes:''}\nשם: ${name}`;
+    const msg=`היי בר, שלחתי באתר ${order?'הזמנה':'בקשה'}:\n${details.title}${o.search?'\n'+o.search:''}${o.price?`\nמחיר: ₪${nf(off(o.price))}`:''}${CP?`\nקופון: ${CP.code}`:''}${(o.lines&&o.lines.length&&!o.price)?'\n'+o.lines.slice(0,4).join('\n'):''}${notes?'\nהערות: '+notes:''}\nשם: ${name}`;
     const waL=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
     $('#dlgc').innerHTML=error
-      ?`<div class="okmsg"><h2 id="dlgh" tabindex="-1">משהו השתבש בשליחה</h2><p>הבקשה לא נשמרה. אפשר לשלוח אותה לבר ישירות בוואטסאפ — הכל כבר כתוב:</p><a class="wa" href="${waL}" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>`
-      :`<div class="okmsg"><div style="font-size:44px" aria-hidden="true">✈️</div><h2 id="dlgh" tabindex="-1">הבקשה נשלחה לבר!</h2><p>בר בודק עבורכם במערכות הסוכנים ויחזור למספר <span dir="ltr" style="white-space:nowrap">${esc(phone)}</span>. שום דבר אינו מחויב.<br>רוצים לקבל תשובה מהר יותר? שלחו לו הודעה מוכנה:</p><a class="wa" href="${waL}" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>`;
+      ?`<div class="okmsg"><h2 id="dlgh" tabindex="-1">משהו השתבש בשליחה</h2><p>${order?'ההזמנה':'הבקשה'} לא נשמרה. אפשר לשלוח אותה לבר ישירות בוואטסאפ, הכול כבר כתוב:</p><a class="wa" href="${waL}" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>`
+      :`<div class="okmsg"><div style="font-size:44px" aria-hidden="true">✈️</div><h2 id="dlgh" tabindex="-1">${order?'ההזמנה אצל בר':'הבקשה נשלחה לבר!'}</h2><p>${order?`הוא סוגר אותה מול הספק וחוזר למספר <span dir="ltr" style="white-space:nowrap">${esc(phone)}</span> עם התשלום. עד אז לא חויבתם בכלום.`:`בר בודק עבורכם במערכות הסוכנים ויחזור למספר <span dir="ltr" style="white-space:nowrap">${esc(phone)}</span>. שום דבר אינו מחויב.`}<br>רוצים לקבל תשובה מהר יותר? שלחו לו הודעה מוכנה:</p><a class="wa" href="${waL}" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>`;
     $('#dlgh').focus();
   };
 }
@@ -1859,13 +1912,13 @@ function updatePill(){
 async function health(){
   ONLINE=await online();updatePill();
   const a=document.activeElement,typing=(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&$('#panel').contains(a))||$('#dlg').open;
-  if(ONLINE!==SHOWN_MODE&&!typing&&TAB!=='diy'&&TAB!=='beat'&&(TAB!=='hotels'||WITHBAR))panel();
+  if(MODE()!==SHOWN_MODE&&!typing&&TAB!=='diy'&&TAB!=='beat'&&(TAB!=='hotels'||WITHBAR))panel();
   setTimeout(health,ONLINE?60000:15000);
 }
 loadPlan();tabs();panel();if(TAB==='diy')renderPlan();renderMatcher();renderDests();health();
 })();
 </script>
-<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2.3.0').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2.4.0').catch(()=>{}));</script>
 <script src="/lib/app.js?v=1" data-app="tr" defer></script>
 </body>
 </html>

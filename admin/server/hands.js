@@ -7,9 +7,10 @@
   if (!/(^|\.)beagent\.online$/.test(location.hostname)) { location.href = 'https://travel.beagent.online/he'; return; }
   if (window.__btHands) { window.__btHands.reconnect(); return; }
   const SERVER = 'https://barusik.com';
-  const MARKUP = 1.12;
+  const MARKUP = 1.10;
+  const HOTELS = 1.10 / 1.05; // BeAgent's hotel pages already show Bar's price with 5% on it
   const API = 'https://book-api.travelor.com/api';
-  const VERSION = 3;
+  const VERSION = 4;
   const EXT = !!window.__btExt; // the extension carries the messages; the bookmark talks to the server page's window
 
   // ---- timers that keep running even when this tab is in the background ----
@@ -63,13 +64,20 @@
   });
 
   // ---- BeAgent API (uses this tab's own login) ----
-  function token() {
+  // the login that lasts longest: BeAgent leaves old, expired ones lying around
+  function session() {
+    let best = null;
     for (let i = 0; i < localStorage.length; i++) {
-      const m = (localStorage.getItem(localStorage.key(i)) || '').match(/eyJ[\w-]+\.[\w-]+\.[\w-]+/);
-      if (m) return m[0];
+      for (const t of (localStorage.getItem(localStorage.key(i)) || '').match(/eyJ[\w-]+\.[\w-]+\.[\w-]+/g) || []) {
+        try {
+          const exp = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).exp || 0;
+          if (!best || exp > best.exp) best = { token: t, exp };
+        } catch { /* not a login */ }
+      }
     }
-    return null;
+    return best && best.exp * 1000 > Date.now() ? best : null;
   }
+  const token = () => (session() || {}).token || null;
   const loggedIn = () => !/(login|sign-?in|auth|register)/i.test(location.pathname) && !!token();
   async function api(method, path, body) {
     const t = token(); if (!t) throw new Error('no-login');
@@ -175,9 +183,9 @@
   const PRIVATE = /עמלה|עמלת|commission|נטו|net price|רווח|profit|סוכן|agent|ארנק|wallet|יתרה|balance|קרדיט|credit/i;
   const SKIP = /^(פירוט המחיר|מידע חשוב|בחירת כרטיסים|בחירה כרטיסים|הצג חדרים|בחירת חדרים|לפרטי השכרה|לפרטי טיול|הצג במפה|מדיניות דלק|שעות טיסה|בסיס אירוח|כבודה|\d|₪|\/|-|–)$/;
   const money = (n) => '₪' + Math.round(n).toLocaleString('en-US');
-  const markup = (line) => line
-    .replace(/₪\s?([\d,]+(?:\.\d+)?)/g, (_, v) => money(parseFloat(v.replace(/,/g, '')) * MARKUP))
-    .replace(/([\d,]+(?:\.\d+)?)\s?₪/g, (_, v) => money(parseFloat(v.replace(/,/g, '')) * MARKUP));
+  const markup = (line, by) => line
+    .replace(/₪\s?([\d,]+(?:\.\d+)?)/g, (_, v) => money(parseFloat(v.replace(/,/g, '')) * by))
+    .replace(/([\d,]+(?:\.\d+)?)\s?₪/g, (_, v) => money(parseFloat(v.replace(/,/g, '')) * by));
   function tidy(lines) {
     const out = [];
     for (let i = 0; i < lines.length; i++) {
@@ -275,10 +283,13 @@
       const raw = extract(f.contentDocument, target.cta);
       const results = raw.map((r) => {
         const head = tidy(r.head).filter((l) => !SKIP.test(l) && !PRIVATE.test(l) && !/₪|החל מ/.test(l) && !/^[\d,.\s]+$/.test(l) && l.length < 120);
-        const rows = tidy(r.rows).filter((l) => !SKIP.test(l) && !PRIVATE.test(l) && l.length < 160).map(markup);
+        const by = q.kind === 'hotels' ? HOTELS : MARKUP;
+        const rows = tidy(r.rows).filter((l) => !SKIP.test(l) && !PRIVATE.test(l) && l.length < 160).map((l) => markup(l, by));
         const tot = rows.findIndex((l) => /סה.?כ/.test(l));
         const pm = (tot >= 0 ? rows.slice(tot).join(' ') : rows.join(' ')).match(/₪[\d,]+/);
-        return { head, lines: rows, img: r.img, logos: r.logos, price: pm ? parseInt(pm[0].replace(/\D/g, ''), 10) : null };
+        const price = pm ? parseInt(pm[0].replace(/\D/g, ''), 10) : null;
+        // net is Bar's own price: the server page keeps it apart, customers don't get it
+        return { head, lines: rows, img: r.img, logos: r.logos, price, net: price ? Math.round(price / MARKUP) : null };
       }).filter((r) => r.price);
       return { kind: q.kind, results, link: target.url, at: new Date().toISOString() };
     } finally { f.remove(); free(); }
@@ -286,6 +297,8 @@
 
   async function run(j) {
     if (j.type === 'start') return { loggedIn: loggedIn() };
+    // for the server that works around the clock: Bar's server page passes it to his own database, nobody else gets it
+    if (j.type === 'session') { const s = session(); if (!s) throw new Error('no-login'); return s; }
     if (j.type === 'search') return runSearch(j.params || {});
     if (j.type === 'suggest') return suggest(j.params || {});
     if (j.type === 'pkgdates') return packageDates(j.params || {});
