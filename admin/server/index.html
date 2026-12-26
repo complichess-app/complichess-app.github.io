@@ -91,7 +91,7 @@ async function cloudState(){if(!ADMIN)return;const{data,error}=await sb.rpc('tra
 async function cloudConnect(){
   CLOUDERR='';
   if(!RUN){CLOUDERR='קודם צריך שהשרת כאן יפעל, כי הוא מביא את החיבור מ־BeAgent.';draw();return}
-  let s;try{s=await hands({type:'session'},15000)}catch(e){CLOUDERR=/bad-request/.test(e.message)?'צריך להתקין את הגרסה החדשה של התוסף (1.5.0) וללחוץ שוב.':/no-login/.test(e.message)?'צריך להתחבר ל־BeAgent וללחוץ שוב.':'לשונית BeAgent לא ענתה. רעננו אותה ולחצו שוב.';draw();return}
+  let s;try{s=await hands({type:'session'},15000)}catch(e){CLOUDERR=/bad-request/.test(e.message)?'':/no-login/.test(e.message)?'צריך להתחבר ל־BeAgent וללחוץ שוב.':'לשונית BeAgent לא ענתה. רעננו אותה ולחצו שוב.';draw();return}
   const{data,error}=await sb.rpc('travel_connect',{p_token:s.token});LASTC=Date.now();
   if(error)CLOUDERR='החיבור לא נשמר: '+error.message;
   else{cloudOn(true);if(data&&data.error)CLOUDERR='BeAgent ביטלה את החיבור הזה. התנתקו שם, התחברו מחדש ולחצו שוב.';else log('השרת בענן מחובר')}
@@ -103,8 +103,9 @@ function cloudHTML(){
   const c=CLOUD&&CLOUD.connected,till=CLOUD&&CLOUD.exp?new Date(CLOUD.exp).toLocaleString('he-IL',{weekday:'long',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):'';
   return`<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="row"><span class="dot ${c?'on':''}" style="width:20px;height:20px" role="img" aria-label="${c?'מחובר':'לא מחובר'}"></span><b style="font-size:18px">השרת בענן, 24/7</b></div>
     <div class="mute" style="line-height:1.6">${c?`הלקוחות רואים מחירים ומזמינים גם כשהמחשב הזה כבוי. החיבור ל־BeAgent בתוקף עד ${esc(till)}, ומתחדש לבד כשהדף הזה פתוח אחרי שהתחברת מחדש. היום: ${esc(CLOUD.searches)} חיפושים${CLOUD.failed?`, ${esc(CLOUD.failed)} נכשלו`:''}.`:'לחיצה אחת, והחיפוש עובר לשרת שעובד גם כשהמחשב כבוי. החיבור שלך ל־BeAgent נשמר אצלך ב־Supabase, במקום שרק השרת קורא. אותו מחדשים בערך פעם בשבוע, כש־BeAgent מבקשת להתחבר שוב.'}</div>
+    ${oldExt()?`<div role="alert" style="line-height:1.7">התוסף עוד רץ בגרסה הישנה. הגרסה החדשה כבר בתיקייה שלו במחשב. פותחים <code>chrome://extensions</code>, לוחצים על <b>⟳</b> ליד <b>שרת ברוסיק</b>, והחיבור נעשה לבד.<div class="row" style="margin-top:8px"><button class="ghost" id="cpe">העתקת הכתובת</button><span id="cpeok" class="mute"></span></div></div>`:''}
     ${CLOUDERR?`<div role="alert" style="color:#FCA5A5">${esc(CLOUDERR)}</div>`:''}
-    <div class="row">${c?`<button class="ghost" id="cld">חידוש החיבור</button><button class="ghost" id="clx">ניתוק</button>`:'<button class="go" id="cld">חיבור השרת</button>'}</div></div>`;
+    <div class="row">${c?`<button class="ghost" id="cld">חידוש החיבור</button><button class="ghost" id="clx">ניתוק</button>`:oldExt()?'':'<button class="go" id="cld">חיבור השרת</button>'}</div></div>`;
 }
 
 function draw(){
@@ -139,6 +140,7 @@ function draw(){
   $('cld')&&($('cld').onclick=async()=>{$('cld').disabled=true;await cloudConnect()});$('clx')&&($('clx').onclick=cloudOff);
   const copy=async(text,el)=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{}el.textContent=ok?'✓ הועתק':'ההעתקה נחסמה, נסו שוב'};
   $('cp')&&($('cp').onclick=()=>copy(BOOKMARK,$('cpok')));
+  $('cpe')&&($('cpe').onclick=()=>copy('chrome://extensions',$('cpeok')));
   $('cpx')&&($('cpx').onclick=()=>copy('chrome://extensions',$('cpxok')));
   $('go')&&($('go').onclick=turnOn);$('stop')&&($('stop').onclick=stop);
   $('fb')&&($('fb').onclick=()=>{if(hasExt())bg({type:'focus-hands'});else{const w=window.open(BEAGENT+'/he','bt-hands');w&&w.focus()}});
@@ -151,7 +153,7 @@ async function start(){
   let r;try{r=await hands({type:'start'},20000)}catch(e){STATE='wait';draw();return}
   LOGGED=!!r.loggedIn;
   if(!LOGGED){STATE='login';RUN=false;draw();heartbeat();return}
-  STATE='on';RUN=true;log('השרת הופעל');heartbeat();pickQueued();if(cloudOn())cloudConnect();
+  STATE='on';RUN=true;log('השרת הופעל');heartbeat();pickQueued();if(cloudOn()&&!oldExt())cloudConnect();
   if(!CH)CH=sb.channel('travel-jobs').on('postgres_changes',{event:'INSERT',schema:'public',table:'travel_jobs'},p=>{if(RUN&&p.new&&p.new.status==='queued')take(p.new)}).subscribe();
 }
 async function stop(){setOn(false);power(false);RUN=false;STATE='stopped';send({type:'off'});try{await sb.rpc('travel_heartbeat',{p_on:false,p_logged_in:true,p_version:5})}catch{}log('השרת כובה');draw()}
@@ -160,8 +162,17 @@ every(12000,async()=>{
   if(RUN)heartbeat(); // only the page that's really running reports: an idle one would switch it off
 });
 every(5000,()=>pickQueued());
-every(60000,()=>{cloudState();if(RUN&&cloudOn()&&Date.now()-LASTC>3600000)return cloudConnect()});
+every(60000,()=>{cloudState();if(RUN&&cloudOn()&&!oldExt()&&Date.now()-LASTC>3600000)return cloudConnect()});
 
+const oldExt=()=>hasExt()&&document.documentElement.dataset.btExt.localeCompare('1.5.0',undefined,{numeric:true})<0;
+const refit=(by,p)=>Math.round(p*by/1.12);
+function fixOld(j,res){
+  if(!oldExt()||!res)return res;
+  if(j.kind==='pkgdates')return res.map(d=>({...d,price:d.price?refit(1.10,d.price):d.price}));
+  if(j.kind!=='search')return res;
+  const by=(j.params||{}).kind==='hotels'?1.10/1.05:1.10,line=l=>String(l).replace(/₪([\d,]+)/g,(_,v)=>'₪'+refit(by,+v.replace(/,/g,'')).toLocaleString('en-US'));
+  return{...res,results:(res.results||[]).map(x=>{const price=x.price?refit(by,x.price):x.price;return{...x,lines:(x.lines||[]).map(line),price,net:price?Math.round(price/1.10):null}})};
+}
 const busy=new Set();
 async function pickQueued(){if(!RUN)return;
   const{data}=await sb.from('travel_jobs').select('id,kind,params,status,created_at').eq('status','queued').order('created_at').limit(20);
@@ -175,7 +186,7 @@ async function take(j){
   if(!data||!data.length){busy.delete(j.id);return}
   const p=j.params||{};const label=j.kind==='search'?`חיפוש ${KIND[p.kind]||p.kind}`:j.kind==='pkgdates'?'תאריכי חבילות':'השלמה';
   try{
-    const res=await hands({type:j.kind,params:p},j.kind==='search'?110000:30000);
+    const res=fixOld(j,await hands({type:j.kind,params:p},j.kind==='search'?110000:30000));
     const rows=res&&res.results||[],result=j.kind==='search'?{kind:res.kind,at:res.at,results:rows.map(({net,...x})=>x)}:{data:res};
     const net=j.kind==='search'?{link:res.link,prices:rows.map(x=>x.net??null)}:null;
     await sb.from('travel_jobs').update({status:'done',result,net,updated_at:new Date().toISOString()}).eq('id',j.id);
