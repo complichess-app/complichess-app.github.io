@@ -945,6 +945,37 @@ details.sol.lock > summary::before { content: ""; }
 .subj-note { margin: 6px 0 0; color: var(--ink-2); font-size: .95rem; }
 bdi.en { font-family: "Rubik", "Varela Round", Arial, sans-serif; font-weight: 600; }
 
+/* ---------- word tasks: type a word, pairs, tap what fits, fill the holes ---------- */
+.pword input { font-size: 1.35rem; font-weight: 700; text-align: center; }
+.pmatch .mt-rows { display: grid; gap: 10px; margin-bottom: 12px; }
+.pmatch .mt-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; }
+.pmatch .mt-l { font-size: 1.2rem; font-weight: 800; padding: 10px 12px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); text-align: center; min-height: 52px; display: flex; align-items: center; justify-content: center; }
+.pmatch .slot, .pfill .slot { min-height: 56px; border-radius: 16px; border: 2.5px dashed var(--ink-3); display: flex; align-items: center; justify-content: center; padding: 3px; cursor: pointer; }
+.pmatch .slot.aim { border-color: var(--accent); border-style: solid; }
+.pmatch .slot.good, .pfill .slot.good { border-style: solid; border-color: var(--ok); } .pmatch .slot.bad, .pfill .slot.bad { border-style: solid; border-color: var(--bad); }
+.pmatch .slot .tok, .pfill .slot .tok { box-shadow: none; width: 100%; }
+.mt-pool, .fl-pool { justify-content: center; min-height: 56px; }
+.pmatch .tok, .ppick .tok, .pfill .tok { font-size: 1.1rem; }
+.ppick .pk-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.ppick.flow .pk-row { justify-content: flex-start; gap: 6px 6px; }
+.ppick.flow .tok { min-width: 0; padding: 6px 10px; }
+.pfill .fl-text { font-size: 1.25rem; font-weight: 700; line-height: 2.6; margin: 0 0 10px; }
+.pfill .fl-text .slot { display: inline-flex; min-width: 92px; min-height: 46px; vertical-align: middle; margin: 0 4px; }
+.pfill .slot .tok { min-height: 40px; padding: 2px 10px; }
+/* English words can be heard: tap the word */
+bdi.en.can-say { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.say-btn { font: inherit; font-weight: 800; font-size: 1.15rem; min-height: 52px; padding: 8px 18px; border-radius: 999px; border: 2.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.say-btn:active { transform: translateY(2px); }
+.say-tip { display: flex; gap: 8px; align-items: center; font-weight: 700; padding: 10px 14px; border-radius: 16px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); margin: 0 0 14px; }
+/* picture cards for the language and science lessons */
+.pcards { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pcard { display: grid; justify-items: center; gap: 2px; min-width: 84px; padding: 10px 12px; border-radius: 18px; background: var(--surface); border: 2px solid color-mix(in srgb, var(--ink-3) 55%, transparent); }
+.pcard .pe { font-size: 2.6rem; line-height: 1.1; }
+.pcard .pw { font-weight: 800; font-size: 1rem; }
+.pcard.ask .pw { color: var(--ink-3); }
+.sdiag { max-width: 100%; height: auto; }
+.sdiag text { font-family: inherit; font-weight: 700; fill: currentColor; }
+
 </style></head><body>
 <div id="nojs" style="font-family:Arial,sans-serif;max-width:520px;margin:40px auto;padding:24px;text-align:center;background:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.12);color:#2B2350">
 <div style="font-size:64px">🦉</div><h1 style="margin:8px 0;font-size:26px">מתמטיקה בכיף</h1>
@@ -1117,27 +1148,53 @@ const UNITS = [
 
   // ----- more subjects: [id, grade, minutes, name, tracks (none), subject] -----
   ['c_en_abc', 'c', 8, 'האותיות והצלילים', null, 'en'],
+  ['c_en_greet', 'c', 12, 'Hello! שלום ומה שלומך', null, 'en'],
   ['c_en_words', 'c', 8, 'מילים ראשונות', null, 'en'],
+  ['c_en_numbers', 'c', 12, 'Numbers: מספרים וגיל', null, 'en'],
+  ['c_en_school', 'c', 12, 'My school: בכיתה', null, 'en'],
+  ['c_en_food', 'c', 13, 'Food: אוכל ומה אני אוהב', null, 'en'],
   ['d_en_be', 'd', 9, 'I am, you are, he is', null, 'en'],
   ['d_en_have', 'd', 9, 'have / has, משפחה וגוף', null, 'en'],
   ['d_en_class', 'd', 9, 'a / an, רבים, this / that', null, 'en'],
+  ['d_en_can', 'd', 13, 'I can! מה אני יודע לעשות', null, 'en'],
+  ['d_en_days', 'd', 12, 'ימים ומזג אוויר', null, 'en'],
+  ['d_en_my', 'd', 14, 'my, your, his, her ובגדים', null, 'en'],
   ['e_en_simple', 'e', 10, 'Present Simple: כל יום', null, 'en'],
   ['e_en_now', 'e', 10, 'Present Progressive: עכשיו', null, 'en'],
   ['e_en_where', 'e', 8, 'There is / There are ומילות יחס', null, 'en'],
+  ['e_en_time', 'e', 15, 'שעון וסדר יום', null, 'en'],
+  ['e_en_adj', 'e', 14, 'bigger, the biggest: משווים', null, 'en'],
+  ['e_en_some', 'e', 15, 'some, any, How many?', null, 'en'],
   ['f_en_past', 'f', 11, 'Past Simple: מה היה אתמול', null, 'en'],
   ['f_en_wh', 'f', 10, 'שאלות Wh', null, 'en'],
+  ['f_en_future', 'f', 14, 'Future: מה יהיה מחר', null, 'en'],
+  ['f_en_must', 'f', 14, 'must, have to, should', null, 'en'],
   ['f_en_read', 'f', 11, 'קוראים סיפור קצר', null, 'en'],
+  ['f_en_write', 'f', 14, 'כותבים פסקה', null, 'en'],
   ['a_sci_senses', 'a', 7, 'חמשת החושים', null, 'sci'],
   ['a_sci_living', 'a', 7, 'חי, צומח ודומם', null, 'sci'],
+  ['a_sci_animals', 'a', 12, 'בעלי חיים סביבנו', null, 'sci'],
+  ['a_sci_body', 'a', 12, 'הגוף שלי ובריאות', null, 'sci'],
   ['b_sci_weather', 'b', 7, 'עונות השנה ומזג האוויר', null, 'sci'],
   ['b_sci_materials', 'b', 7, 'חומרים ותכונותיהם', null, 'sci'],
+  ['b_sci_life', 'b', 12, 'מחזור חיים: מביצה לפרפר', null, 'sci'],
+  ['b_sci_light', 'b', 12, 'אור וצל', null, 'sci'],
   ['c_sci_water', 'c', 9, 'מצבי צבירה ומחזור המים', null, 'sci'],
   ['c_sci_plants', 'c', 8, 'צמחים: חלקים ותפקידים', null, 'sci'],
+  ['c_sci_animals', 'c', 13, 'ממיינים בעלי חיים', null, 'sci'],
+  ['c_sci_force', 'c', 12, 'כוחות, חיכוך ומגנטים', null, 'sci'],
   ['d_sci_body', 'd', 9, 'מערכות בגוף האדם', null, 'sci'],
   ['d_sci_electric', 'd', 8, 'אנרגיה ומעגל חשמלי', null, 'sci'],
+  ['d_sci_mix', 'd', 14, 'תערובות, תמיסות והפרדה', null, 'sci'],
+  ['d_sci_earth', 'd', 12, 'סלעים, קרקע ומשאבי טבע', null, 'sci'],
   ['e_sci_eco', 'e', 9, 'שרשרת מזון ומארג מזון', null, 'sci'],
   ['e_sci_space', 'e', 9, 'כדור הארץ, השמש והירח', null, 'sci'],
+  ['e_sci_energy', 'e', 15, 'אנרגיה: צורות והמרות', null, 'sci'],
+  ['e_sci_repro', 'e', 14, 'רבייה בצמחים: מפרח לפרי', null, 'sci'],
   ['f_sci_cells', 'f', 9, 'התא: אבן הבניין של החיים', null, 'sci'],
+  ['f_sci_micro', 'f', 15, 'חיידקים, נגיפים וחיסונים', null, 'sci'],
+  ['f_sci_tech', 'f', 15, 'מכונות פשוטות ותהליך התיכון', null, 'sci'],
+  ['f_sci_env', 'f', 14, 'האדם והסביבה', null, 'sci'],
   ['b_he_punct', 'b', 7, 'סימני פיסוק', null, 'he'],
   ['b_he_gender', 'b', 8, 'זכר ונקבה, יחיד ורבים', null, 'he'],
   ['c_he_root', 'c', 9, 'שורש ומשפחת מילים', null, 'he'],
@@ -1306,7 +1363,7 @@ function quizHTML(qs, key) {
     const id = key + ':' + i, perm = qPerm(q0.opts.length, q0.q), q = Object.assign({}, q0, { opts: perm.map(k => q0.opts[k]), a: [].concat(q0.a).map(x => perm.indexOf(x)) });
     const pl = q0.play || (window.autoPlay && autoPlay(q0)), qtext = (q0.play && q0.play.q) || q.q;
     const picH = q.pic ? `<div class="qpic">${typeof q.pic === 'function' ? q.pic() : q.pic}</div>` : '';
-    const pic = q.pic && (q.hidePic || (pl && !/תמונה|ציור|לפי|כאן|בשעון|הצורה|המבנה|במלבן|טבלה|גרף|בקופסה|📚/.test(qtext))) ? `<details class="hintpic"><summary>💡 רמז בציור</summary>${picH}</details>` : picH;
+    const pic = q.pic && !q.showPic && (q.hidePic || (pl && !/תמונה|ציור|לפי|כאן|בשעון|הצורה|המבנה|במלבן|טבלה|גרף|בקופסה|📚/.test(qtext))) ? `<details class="hintpic"><summary>💡 רמז בציור</summary>${picH}</details>` : picH;
     const optsH = `<div class="opts">${q.opts.map((o, j) => `<button class="opt" data-j="${j}"><span class="k">${'אבגדהוזח'[j]}</span><span>${o}</span></button>`).join('')}</div>`;
     return `<div class="q${pl ? ' has-play' : ''}" data-q="${esc(id)}" data-a="${q.a.join(',')}" data-a0="${[].concat(q0.a)[0]}" data-perm="${perm.join(',')}">
       <div class="qt"><span class="qn">${i + 1}</span>${qtext}</div>${pic}
@@ -1592,7 +1649,7 @@ page('exams', {
     const id = getP('exam:open', null);
     const e = EXAMS.find(x => x.id === id);
     if (e) return renderExam(el, e);
-    const list = EXAMS.slice().filter(x => !document.body.dataset.world || (x.area === document.body.dataset.world && (!x.lv || x.lv === LV()))).sort((a, b) => (b.order || 0) - (a.order || 0));
+    const list = EXAMS.slice().filter(x => (x.subj || 'math') === SUBJ()).filter(x => !document.body.dataset.world || (x.area === document.body.dataset.world && (!x.lv || x.lv === LV()))).sort((a, b) => (b.order || 0) - (a.order || 0));
     el.innerHTML = `<div class="page"><div class="head"><div class="eyebrow">תרגול לפני מבחן</div><h1>📝 מבחנים לדוגמה</h1>
       <p class="lead">מבחן אחד לכל כיתה, בדיוק כמו בבית הספר. כותבים את התשובות, לוחצים "בדיקה" ומקבלים ציון אמיתי. לא הבנתם? לוחצים על "עדיין לא הבנתי".</p></div>
       ${COURSE.examStructure ? blk('exam', 'מבנה הבחינה', COURSE.examStructure) : ''}
@@ -1645,7 +1702,7 @@ const box = (a, title, body, lv) => `<section class="sh-box" data-a="${a}"${lv ?
 page('sheet', {
   title: 'דף סיכום', render(el) {
     el.innerHTML = `<div class="page sheet-page"><div class="head no-print"><div class="eyebrow">להדפסה</div><h1>📄 דף סיכום: כל הכללים במקום אחד</h1><p class="lead">כל מה שצריך לזכור מכיתה א׳ עד יב׳, מסודר לפי כיתות. אפשר להדפיס ולחזור עליו ערב לפני מבחן.</p><button class="btn" onclick="window.print()" style="align-self:flex-start">🖨️ הדפסה / שמירה כ-PDF</button></div>
-    <div class="sh-cols">${SHEET.html || '<p class="muted">בהכנה.</p>'}</div></div>`;
+    <div class="sh-cols">${(typeof sheetHTML === 'function' ? sheetHTML() : SHEET.html) || '<p class="muted">בהכנה.</p>'}</div></div>`;
     const W = document.body.dataset.world; if (W) { $('h1', el).textContent = `📄 דף הסיכום של ${AREAS[W].name}`; $$('.sh-box', el).forEach(b => { if ((b.dataset.a !== W && !b.querySelector('table')) || (b.dataset.lv && !b.dataset.lv.split(',').includes(String(LV())))) b.remove(); }); }
   }
 });
@@ -2427,6 +2484,95 @@ P.choice = {
   },
 };
 
+/* ---------- words: the types the language and science lessons use ---------- */
+const dirOf = (x) => hasHeb(x) ? 'rtl' : 'ltr';
+// what a child types → letters only, so "Cat ", "cat." and "CAT" are the same answer (Hebrew: without nikud)
+const normW = (x) => String(x == null ? '' : x).normalize('NFC').replace(/[\u0591-\u05C7]/g, '').replace(/[.,!?;:"'׳״`´’\-–]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+// type a word or a short sentence. s.a: one answer or a list of accepted answers
+P.word = {
+  html: (s) => `<div class="pnum pword"><label class="pin">${s.l ? `<span class="pl">${s.l}</span>` : ''}<input dir="${dirOf([].concat(s.a)[0])}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="${s.ph || '?'}" aria-label="התשובה" style="min-width:${Math.max(5, Math.min(18, String([].concat(s.a)[0]).length + 2))}ch"></label></div>`,
+  bind(el, s) {
+    const inp = el.querySelector('input'), want = [].concat(s.a).map(normW);
+    const good = () => want.includes(normW(inp.value));
+    return {
+      ready: () => inp.value.trim() !== '',
+      ok: () => { const g = good(); inp.classList.toggle('bad', !g); return g; },
+      show: () => { if (!good()) { inp.value = [].concat(s.a)[0]; inp.classList.add('shown'); } inp.classList.remove('bad'); },
+      lock: () => { inp.readOnly = true; },
+    };
+  },
+};
+
+// pairs: every card on the left gets the card that belongs to it. s.pairs: [[left, right], ...]
+P.match = {
+  html: (s, id) => { const pool = sshuf(s.pairs.map((_, i) => i), id + 'm');
+    return `<div class="pmatch"><div class="mt-rows">${s.pairs.map((p, i) => `<div class="mt-row"><span class="mt-l" dir="${dirOf(p[0])}">${p[0]}</span><span class="slot" data-s="${i}"></span></div>`).join('')}</div>
+      <div class="ord-pool mt-pool">${pool.map(i => `<button type="button" class="tok" data-v="${i}" dir="${dirOf(s.pairs[i][1])}">${s.pairs[i][1]}</button>`).join('')}</div>
+      <p class="phelp">${s.help || 'הקישו על כרטיס והוא ייכנס למקום הפנוי הראשון. טעיתם? הקישו עליו שוב והוא יחזור.'}</p></div>`; },
+  bind(el, s) {
+    const slots = [...el.querySelectorAll('.slot')], pool = el.querySelector('.mt-pool'); let locked = false, aim = null;
+    // two right-hand cards with the same words are the same answer
+    const same = (i, j) => i === j || normW(s.pairs[i][1]) === normW(s.pairs[j][1]);
+    el.addEventListener('click', (e) => { if (locked) return;
+      const t = e.target.closest('.tok'), sl = e.target.closest('.slot');
+      if (t) { kSound('tick');
+        if (t.parentNode === pool) { const to = aim && !aim.querySelector('.tok') ? aim : slots.find(x => !x.querySelector('.tok')); if (to) to.appendChild(t); }
+        else pool.appendChild(t);
+        aim = null;
+      } else if (sl) { aim = sl; }
+      slots.forEach(x => { x.classList.remove('bad', 'good'); x.classList.toggle('aim', x === aim); }); });
+    const at = (i) => { const t = slots[i].querySelector('.tok'); return t ? +t.dataset.v : -1; };
+    return {
+      ready: () => slots.every((_, i) => at(i) >= 0),
+      ok: () => { let all = true; slots.forEach((x, i) => { const g = at(i) >= 0 && same(at(i), i); x.classList.toggle('bad', !g); x.classList.toggle('good', g); all = all && g; }); return all; },
+      show: () => { slots.forEach((x, i) => { const t = el.querySelector(`.tok[data-v="${i}"]`); if (t) x.appendChild(t); x.classList.remove('bad', 'aim'); x.classList.add('good'); }); },
+      lock: () => { locked = true; },
+      score: () => slots.filter((_, i) => at(i) >= 0 && same(at(i), i)).length / slots.length,
+    };
+  },
+};
+
+// tap every card that fits. s.items: [text, ...], s.a: the indexes that fit. s.flow: the cards are the words of one sentence
+P.pick = {
+  html: (s) => `<div class="ppick${s.flow ? ' flow' : ''}"><div class="pk-row" dir="${s.flow ? dirOf(s.items.join(' ')) : 'auto'}">${s.items.map((x, i) => `<button type="button" class="tok" data-i="${i}" dir="${dirOf(x)}" aria-pressed="false">${x}</button>`).join('')}</div>
+    <p class="phelp">${s.help || 'הקישו על כל מה שמתאים (יכול להיות יותר מאחד). הקשה נוספת מבטלת.'}</p></div>`,
+  bind(el, s) {
+    const bs = [...el.querySelectorAll('.tok')], want = new Set(s.a); let locked = false;
+    bs.forEach(b => b.addEventListener('click', () => { if (locked) return; const on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); bs.forEach(x => x.classList.remove('bad', 'good')); kSound('tick'); }));
+    const right = (b, i) => b.classList.contains('on') === want.has(i);
+    return {
+      ready: () => bs.some(b => b.classList.contains('on')),
+      ok: () => { let all = true; bs.forEach((b, i) => { const g = right(b, i); if (b.classList.contains('on')) { b.classList.toggle('bad', !g); b.classList.toggle('good', g); } all = all && g; }); return all; },
+      show: () => bs.forEach((b, i) => { b.classList.remove('bad'); b.classList.toggle('on', want.has(i)); b.classList.toggle('good', want.has(i)); }),
+      lock: () => { locked = true; },
+      score: () => bs.filter(right).length / bs.length,
+    };
+  },
+};
+
+// a sentence with holes and a bank of words. s.text: '___' marks a hole, s.a: the word of each hole, s.bank: extra words that fit nowhere
+P.fill = {
+  html: (s, id) => { const bank = sshuf([].concat(s.a, s.bank || []).map(String), id + 'f'); let k = 0;
+    return `<div class="pfill"><p class="fl-text" dir="${dirOf(s.text)}">${s.text.split('___').map((x, i, all) => x + (i < all.length - 1 ? `<span class="slot" data-s="${k++}"></span>` : '')).join('')}</p>
+      <div class="ord-pool fl-pool">${bank.map((w, i) => `<button type="button" class="tok" data-w="${w.replace(/"/g, '&quot;')}" dir="${dirOf(w)}">${w}</button>`).join('')}</div>
+      <p class="phelp">${s.help || 'הקישו על מילה כדי להכניס אותה למקום הריק. טעיתם? הקישו עליה שוב.'}</p></div>`; },
+  bind(el, s) {
+    const slots = [...el.querySelectorAll('.slot')], pool = el.querySelector('.fl-pool'), want = [].concat(s.a).map(normW); let locked = false;
+    el.addEventListener('click', (e) => { if (locked) return; const t = e.target.closest('.tok'); if (!t) return; kSound('tick');
+      if (t.parentNode === pool) { const free = slots.find(x => !x.querySelector('.tok')); if (free) free.appendChild(t); } else pool.appendChild(t);
+      slots.forEach(x => x.classList.remove('bad', 'good')); });
+    const at = (i) => { const t = slots[i].querySelector('.tok'); return t ? normW(t.dataset.w) : null; };
+    return {
+      ready: () => slots.every((_, i) => at(i) != null),
+      ok: () => { let all = true; slots.forEach((x, i) => { const g = at(i) === want[i]; x.classList.toggle('bad', !g); x.classList.toggle('good', g); all = all && g; }); return all; },
+      show: () => { [...el.querySelectorAll('.tok')].forEach(t => pool.appendChild(t)); slots.forEach((x, i) => { const t = [...pool.querySelectorAll('.tok')].find(b => normW(b.dataset.w) === want[i]); if (t) x.appendChild(t); x.classList.remove('bad'); x.classList.add('good'); }); },
+      lock: () => { locked = true; },
+      score: () => slots.filter((_, i) => at(i) === want[i]).length / slots.length,
+    };
+  },
+};
+
 /* ---------- the task box ---------- */
 const parts = (spec) => spec.t === 'multi' ? spec.parts : [spec];
 function playHTML(spec, key, mode = 'try') {
@@ -2527,6 +2673,134 @@ try { new MutationObserver(() => bindPlays(document)).observe(document.documentE
 
 </script>
 <script>
+/* ---- d_subjects.js ---- */
+/* ===== What the subjects beside maths share: hearing English, picture cards, science drawings,
+   Hebrew drawings, and the practice machine's exercise banks (SUBJ_GEN). ===== */
+
+/* ---------- hearing English: tap any English word in a lesson, or a 🔊 button ---------- */
+function sayEn(t) {
+  try {
+    const u = new SpeechSynthesisUtterance(String(t).replace(/_+/g, ' ')); u.lang = 'en-US'; u.rate = 0.82;
+    const v = speechSynthesis.getVoices().find(x => /^en[-_]US/i.test(x.lang)) || speechSynthesis.getVoices().find(x => /^en/i.test(x.lang)); if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch (e) { }
+}
+const canSay = () => { try { return 'speechSynthesis' in window; } catch (e) { return false; } };
+const sayBtn = (word, label) => `<button type="button" class="say-btn" data-say="${String(word).replace(/"/g, '&quot;')}">🔊 ${label || 'שמעו'}</button>`;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-say]'); if (b) { e.preventDefault(); sayEn(b.dataset.say); return; }
+  const w = e.target.closest('bdi.en'); if (w && !e.target.closest('button, a, input, summary')) sayEn(w.textContent);
+});
+
+/* ---------- picture cards: pcs(['🐱', 'cat'], ['🐶', 'dog'], ['❓', '', 1]) ---------- */
+const pcs = (...cards) => `<div class="pcards">${cards.map(c => { const [e, w, q] = [].concat(c); return `<span class="pcard${q ? ' ask' : ''}"><span class="pe">${e}</span>${w ? `<span class="pw"${/[A-Za-z]/.test(w) && !/[\u0590-\u05FF]/.test(w) ? ' dir="ltr"' : ''}>${w}</span>` : ''}</span>`; }).join('')}</div>`;
+/* a strip of words with one of them marked: strip('הילד', ['אכל'], 'תפוח') */
+const strip = (...parts) => `<div class="pcards">${parts.map(p => Array.isArray(p) ? `<span class="pcard" style="border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))"><span class="pw" style="font-size:1.25rem">${p[0]}</span>${p[1] ? `<span class="pw" style="font-size:.8rem;opacity:.75">${p[1]}</span>` : ''}</span>` : `<span class="pcard"><span class="pw" style="font-size:1.25rem"${/[A-Za-z]/.test(p) && !/[\u0590-\u05FF]/.test(p) ? ' dir="ltr"' : ''}>${p}</span></span>`).join('')}</div>`;
+
+/* ---------- science drawings ---------- */
+const SV = (() => {
+  const S = (w, h, body, label) => `<svg class="sdiag" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label}" direction="rtl">${body}</svg>`;
+  const T = (x, y, t, o = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="13" ${o}>${t}</text>`;
+  const arrow = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`;
+  let n = 0; const mk = () => 'sv' + (++n);
+  return {
+    /* the water cycle: sea, sun, cloud, rain on the hill, back to the sea */
+    cycle(hide) { const m = mk(), L = (k, t) => hide === k ? '?' : t;
+      return S(320, 210, `${arrow(m)}
+        <rect x="0" y="160" width="320" height="50" fill="#4BA3E3" opacity=".55"/><path d="M190 160 L250 80 L320 160 Z" fill="#8FB573"/><path d="M250 80 L262 96 L240 96 Z" fill="#fff"/>
+        <circle cx="42" cy="38" r="20" fill="#FFC93C"/><g fill="#DDE6F2" stroke="#8FA3BF" stroke-width="1.5"><ellipse cx="170" cy="46" rx="38" ry="17"/><ellipse cx="200" cy="38" rx="26" ry="15"/></g>
+        <path d="M70 150 Q80 100 130 62" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5" marker-end="url(#${m})"/>
+        <path d="M218 62 L236 96" fill="none" stroke="#3B82C4" stroke-width="2.5" stroke-dasharray="2 6" marker-end="url(#${m})"/>
+        <path d="M232 132 Q200 150 150 168" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#${m})"/>
+        ${T(62, 112, L('evap', 'אידוי'))}${T(176, 20, L('cond', 'התעבות'))}${T(270, 60, L('rain', 'משקעים'))}${T(190, 188, L('run', 'זרימה לים'))}`, 'מחזור המים'); },
+    /* a plant with its four parts */
+    plant(hide) { const L = (k, t) => hide === k ? '?' : t;
+      return S(260, 220, `<rect x="0" y="150" width="260" height="70" fill="#B98A5E" opacity=".45"/>
+        <path d="M130 150 L130 60" stroke="#3E9B4F" stroke-width="7" stroke-linecap="round"/><path d="M130 110 Q95 95 82 112 Q104 124 130 114Z" fill="#59B36A"/><path d="M130 92 Q165 76 180 92 Q158 106 130 98Z" fill="#59B36A"/>
+        <g transform="translate(130 46)"><g fill="#F06AA0">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-16" rx="9" ry="14" transform="rotate(${a})"/>`).join('')}</g><circle r="8" fill="#FFC93C"/></g>
+        <g stroke="#7A5230" stroke-width="3" fill="none" stroke-linecap="round"><path d="M130 150 L130 195"/><path d="M130 165 L108 188"/><path d="M130 165 L152 190"/><path d="M130 178 L118 205"/></g>
+        ${T(205, 44, L('flower', 'פרח'))}${T(60, 108, L('leaf', 'עלה'))}${T(190, 132, L('stem', 'גבעול'))}${T(196, 186, L('root', 'שורשים'))}`, 'חלקי הצמח'); },
+    /* a simple circuit: battery, switch, bulb */
+    circuit(closed = true) { return S(280, 170, `<rect x="40" y="35" width="200" height="100" rx="10" fill="none" stroke="currentColor" stroke-width="3"/>
+        <rect x="108" y="20" width="64" height="30" rx="6" fill="var(--surface)" stroke="currentColor" stroke-width="2.5"/>${T(140, 40, '🔋', 'font-size="18"')}
+        <circle cx="140" cy="135" r="20" fill="${closed ? '#FFE066' : 'var(--surface)'}" stroke="currentColor" stroke-width="2.5"/>${T(140, 141, '💡', 'font-size="18"')}
+        <rect x="28" y="72" width="24" height="30" fill="var(--surface)"/><circle cx="40" cy="72" r="4" fill="currentColor"/><circle cx="40" cy="102" r="4" fill="currentColor"/>
+        <path d="M40 102 L${closed ? '40 72' : '20 76'}" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        ${T(74, 92, closed ? 'מפסק סגור' : 'מפסק פתוח', 'font-size="12" text-anchor="start"')}${T(140, 166, closed ? 'הנורה דולקת' : 'הנורה כבויה', 'font-size="12"')}`, closed ? 'מעגל חשמלי סגור' : 'מעגל חשמלי פתוח'); },
+    /* a food chain: who is eaten by whom, left to right in reading order */
+    chain(items) { const m = mk(), w = 60 + items.length * 78;
+      return S(w, 96, `${arrow(m)}${items.map(([e, t], i) => { const x = w - 50 - i * 78; return `${T(x, 44, e, 'font-size="34"')}${T(x, 76, t, 'font-size="12"')}${i < items.length - 1 ? `<path d="M${x - 26} 34 L${x - 50} 34" stroke="currentColor" stroke-width="2.5" marker-end="url(#${m})"/>` : ''}`; }).join('')}`, 'שרשרת מזון'); },
+    /* Sun, Earth and Moon */
+    orbit() { return S(300, 180, `<circle cx="90" cy="90" r="30" fill="#FFC93C"/>${T(90, 95, 'שמש', 'font-size="13" fill="#5B3B00"')}
+        <ellipse cx="90" cy="90" rx="150" ry="70" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 5" opacity=".6"/>
+        <circle cx="236" cy="104" r="14" fill="#4BA3E3"/><path d="M228 100 q6 -8 12 -2 q-2 8 -10 8z" fill="#59B36A"/>${T(236, 138, 'כדור הארץ', 'font-size="12"')}
+        <circle cx="236" cy="104" r="30" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/><circle cx="262" cy="90" r="6" fill="#C9CED6" stroke="currentColor" stroke-width="1"/>${T(276, 78, 'ירח', 'font-size="12"')}`, 'השמש, כדור הארץ והירח'); },
+    /* day and night: the lit half of the Earth */
+    day() { return S(280, 150, `<circle cx="40" cy="75" r="26" fill="#FFC93C"/><g stroke="#FFC93C" stroke-width="3">${[55, 75, 95].map(y => `<path d="M76 ${y} L120 ${y}"/>`).join('')}</g>
+        <circle cx="185" cy="75" r="46" fill="#27364F"/><path d="M185 29 A46 46 0 0 0 185 121 Z" fill="#4BA3E3"/><path d="M160 60 q10 -14 20 -4 q-4 14 -16 14z" fill="#59B36A"/>
+        ${T(160, 140, 'יום', 'font-size="13"')}${T(214, 140, 'לילה', 'font-size="13"')}<path d="M185 18 L185 132" stroke="currentColor" stroke-dasharray="3 4" opacity=".5"/>`, 'יום ולילה'); },
+    /* a cell: membrane, nucleus, and for a plant cell also a wall and chloroplasts */
+    cell(plant) { return S(280, 170, `${plant ? '<rect x="38" y="16" width="204" height="138" rx="14" fill="#CFE8B9" stroke="#3E9B4F" stroke-width="5"/>' : ''}
+        <${plant ? 'rect x="48" y="26" width="184" height="118" rx="10"' : 'ellipse cx="140" cy="85" rx="96" ry="62"'} fill="#FBE6C8" stroke="#C98A3A" stroke-width="2.5"/>
+        <circle cx="${plant ? 100 : 140}" cy="85" r="24" fill="#B58BD6" stroke="#7048A8" stroke-width="2"/>
+        ${plant ? [[170, 55], [196, 92], [160, 118]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="7" fill="#59B36A"/>`).join('') : ''}
+        ${T(plant ? 100 : 140, 90, 'גרעין', 'font-size="12" fill="#fff"')}${T(140, 166, plant ? 'תא צמח: דופן, קרום, גרעין, כלורופלסטים' : 'תא בעל חיים: קרום, גרעין', 'font-size="12"')}`, plant ? 'תא צמח' : 'תא בעל חיים'); },
+    /* particles in a solid, a liquid and a gas */
+    states() { const box = (x, pts, t) => `<rect x="${x}" y="14" width="84" height="84" rx="10" fill="var(--surface)" stroke="currentColor" stroke-width="2"/>${pts.map(([a, b]) => `<circle cx="${x + a}" cy="${14 + b}" r="7" fill="#4BA3E3"/>`).join('')}${T(x + 42, 120, t)}`;
+      const grid = []; for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) grid.push([16 + i * 17, 28 + j * 15]);
+      return S(310, 130, box(210, grid, 'מוצק') + box(113, [[14, 70], [30, 74], [46, 68], [62, 73], [72, 62], [20, 56], [38, 58], [56, 54], [70, 46], [28, 44]], 'נוזל') + box(16, [[16, 18], [60, 26], [34, 50], [70, 66], [18, 72]], 'גז'), 'מצבי צבירה'); },
+    /* a thermometer showing t degrees */
+    thermo(t, lo = -10, hi = 50) { const y = (v) => 150 - (v - lo) / (hi - lo) * 124;
+      return S(130, 190, `<rect x="52" y="18" width="20" height="140" rx="10" fill="var(--surface)" stroke="currentColor" stroke-width="2"/><circle cx="62" cy="164" r="16" fill="#E5484D" stroke="currentColor" stroke-width="2"/>
+        <rect x="57" y="${y(t)}" width="10" height="${150 - y(t) + 6}" fill="#E5484D"/>${[lo, 0, 10, 20, 30, 40, hi].filter((v, i, a) => a.indexOf(v) === i).map(v => `<path d="M72 ${y(v)} L80 ${y(v)}" stroke="currentColor" stroke-width="1.5"/><text x="84" y="${y(v) + 4}" font-size="11" text-anchor="start" direction="ltr">${v}°</text>`).join('')}`, 'מדחום'); },
+    /* two magnets: attract (N facing S) or repel */
+    magnets(attract = true) { const mg = (x, flip) => `<rect x="${x}" y="30" width="46" height="34" fill="${flip ? '#3B82C4' : '#E5484D'}"/><rect x="${x + 46}" y="30" width="46" height="34" fill="${flip ? '#E5484D' : '#3B82C4'}"/><text x="${x + 23}" y="52" font-size="15" fill="#fff" text-anchor="middle">${flip ? 'S' : 'N'}</text><text x="${x + 69}" y="52" font-size="15" fill="#fff" text-anchor="middle">${flip ? 'N' : 'S'}</text>`;
+      return S(300, 96, `${mg(20, false)}${mg(188, !attract)}${T(150, 52, attract ? '→ ←' : '← →', 'font-size="20"')}${T(150, 88, attract ? 'קטבים שונים נמשכים' : 'קטבים זהים נדחים', 'font-size="12"')}`, attract ? 'מגנטים נמשכים' : 'מגנטים נדחים'); },
+    /* a lever: a load, a pivot and a push */
+    lever() { return S(280, 130, `<path d="M30 78 L250 46" stroke="#7A5230" stroke-width="8" stroke-linecap="round"/><path d="M110 104 L134 68 L158 104 Z" fill="#8FA3BF"/>
+        <rect x="34" y="42" width="40" height="34" rx="4" fill="#E0A458"/>${T(54, 64, 'משא', 'font-size="12"')}<path d="M240 10 L240 38" stroke="#E5484D" stroke-width="4" marker-end="none"/><path d="M232 30 L240 42 L248 30 Z" fill="#E5484D"/>
+        ${T(240, 8, 'כוח', 'font-size="12" dominant-baseline="hanging"')}${T(134, 124, 'נקודת משען', 'font-size="12"')}`, 'מנוף'); },
+  };
+})();
+
+/* ---------- Hebrew drawings ---------- */
+const HV = {
+  /* a root and the words that grow from it */
+  root(root, words) { const w = 300, n = words.length;
+    return `<svg class="sdiag" viewBox="0 0 ${w} 150" width="${w}" role="img" aria-label="שורש ומשפחת מילים" direction="rtl">
+      ${words.map((x, i) => { const cx = w - (i + .5) * (w / n); return `<path d="M150 112 Q${(150 + cx) / 2} 70 ${cx} 46" fill="none" stroke="#3E9B4F" stroke-width="3"/><rect x="${cx - 38}" y="16" width="76" height="30" rx="12" fill="#CFE8B9" stroke="#3E9B4F" stroke-width="2"/><text x="${cx}" y="36" text-anchor="middle" font-size="14" fill="#1E4D2B">${x}</text>`; }).join('')}
+      <rect x="100" y="108" width="100" height="34" rx="14" fill="#B98A5E"/><text x="150" y="131" text-anchor="middle" font-size="17" fill="#fff">${root}</text></svg>`; },
+  /* past, present, future on one line */
+  time(mark) { return `<svg class="sdiag" viewBox="0 0 300 84" width="300" role="img" aria-label="עבר, הווה, עתיד" direction="rtl"><path d="M286 40 L20 40" stroke="currentColor" stroke-width="3"/><path d="M28 32 L14 40 L28 48 Z" fill="currentColor"/>
+      ${[['עבר', 'אתמול', 240], ['הווה', 'עכשיו', 150], ['עתיד', 'מחר', 60]].map(([t, s, x], i) => `<circle cx="${x}" cy="40" r="${mark === i ? 11 : 7}" fill="${mark === i ? 'var(--accent)' : 'var(--surface)'}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="20" text-anchor="middle" font-size="14">${t}</text><text x="${x}" y="70" text-anchor="middle" font-size="12" opacity=".75">${s}</text>`).join('')}</svg>`; },
+};
+
+/* ---------- the practice machine for the subjects: SUBJ_GEN[subject][grade] = [[id, name, make], ...] ---------- */
+const SUBJ_GEN = { en: {}, sci: {}, he: {} };
+const sjPick = (a) => a[Math.floor(Math.random() * a.length)];
+const sjShuf = (a) => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+const sjP = (s) => `<p>${s}</p>`;
+/* one exercise out of a bank of rows. q(row) → the question, a(row) → the right option, wrong(row, bank) → other options,
+   steps(row) → the slow explanation, pic(row) → its picture */
+function sjGen(subj, grades, id, name, bank, f) {
+  const make = () => {
+    const row = sjPick(bank), ans = f.a(row);
+    const pool = f.wrong ? f.wrong(row) : bank.map(f.a);
+    const wrongs = [...new Set(sjShuf(pool).filter(x => x !== ans))].slice(0, f.n || 3);
+    const w = subj === 'en' && typeof enWrap === 'function' ? enWrap : (x) => x;
+    return { q: w(f.q(row)), opts: sjShuf([ans, ...wrongs]), ans, pic: f.pic ? f.pic(row) : '', steps: f.steps(row).map(x => w(sjP(x))) };
+  };
+  [...grades].forEach(g => { (SUBJ_GEN[subj][g] = SUBJ_GEN[subj][g] || []).push([subj + '_' + id, name, make]); });
+}
+const subjGens = (a) => SUBJ() === 'math' ? (window.ARCADE_GEN && ARCADE_GEN[a]) || [] : (SUBJ_GEN[SUBJ()] && SUBJ_GEN[SUBJ()][a]) || [];
+const hasArc = (a) => subjGens(a).length > 0;
+const arcKey = (a, t) => 'arc:best:' + (SUBJ() === 'math' ? '' : SUBJ() + ':') + a + ':' + t;
+/* the summary sheet of each subject (content/s_*_more.js fill it) */
+const SHEETS = {};
+const sheetHTML = () => SUBJ() === 'math' ? SHEET.html : SHEETS[SUBJ()] || '';
+
+</script>
+<script>
 /* ---- kids.js ---- */
 /* ===== Kids pages: adventure-map home, parents guide, sticker album, curriculum coverage ===== */
 const EMO = (s) => { const m = String(s || '').match(/\p{Extended_Pictographic}/gu); return m ? m[m.length - 1] : '⭐'; };
@@ -2535,7 +2809,7 @@ function gradePct(a) {
   unitsOf(a).forEach(([id]) => { if (APP.lessons[id]) { const p = lessonProgress(id); n += p.n; d += p.d; } });
   return n ? Math.round(100 * d / n) : 0;
 }
-const examFor = (a) => EXAMS.find(x => x.area === a && (!x.lv || x.lv === LV()));
+const examFor = (a) => EXAMS.find(x => x.area === a && (x.subj || 'math') === SUBJ() && (!x.lv || x.lv === LV()));
 const unitDone = (id) => { const p = APP.lessons[id] ? lessonProgress(id) : { n: 0, d: 0 }; return p.n && p.d === p.n; };
 /* ---------- animal stickers: each world's animals are its stickers ---------- */
 function stickers() {
@@ -2543,12 +2817,12 @@ function stickers() {
   Object.entries(AREAS).forEach(([a, A]) => {
     const us = unitsOf(a), an = A.animals;
     us.forEach(([id, , , name], i) => { const [e, nm] = an[i % an.length]; out.push({ e, nm, got: unitDone(id), t: name, how: `מסיימים את "${name}"`, a, href: '#l-' + id }); });
-    const arc = (window.ARCADE_GEN && ARCADE_GEN[a] || []).some(([id]) => getP(`arc:best:${a}:${id}`, 0) === 10) || getP(`arc:best:${a}:mix`, 0) === 10;
-    if (SUBJ() !== 'math') return;
+    if (!us.length) return;
+    const arc = subjGens(a).some(([id]) => getP(arcKey(a, id), 0) === 10) || getP(arcKey(a, 'mix'), 0) === 10;
     const [e1, n1] = an[us.length % an.length], [e2, n2] = an[(us.length + 1) % an.length];
-    out.push({ e: e1, nm: n1, got: arc, t: 'אלופי התרגילים', how: '10/10 במכונת התרגילים', a, href: '#t-arcade', gold: 1 });
+    if (hasArc(a)) out.push({ e: e1, nm: n1, got: arc, t: 'אלופי התרגילים', how: '10/10 במכונת התרגילים', a, href: '#t-arcade', gold: 1 });
     const ex = examFor(a); const sc = ex ? examScore(ex) : { done: 0, pct: 0 };
-    out.push({ e: e2, nm: n2, got: !!(ex && sc.done === ex.qs.length && sc.pct === 100), t: 'מאה במבחן', how: '100 במבחן לדוגמה', a, href: '#exams', gold: 1 });
+    if (ex) out.push({ e: e2, nm: n2, got: !!(ex && sc.done === ex.qs.length && sc.pct === 100), t: 'מאה במבחן', how: '100 במבחן לדוגמה', a, href: '#exams', gold: 1 });
   });
   return out;
 }
@@ -2578,7 +2852,7 @@ window.worldHook = (id) => {
     <a class="wname" href="#w-${w}">${mascot(w, 44)}<span><b>${SUBJ() === 'math' ? A.app : SUBJECTS[SUBJ()].title}</b><small>${A.name} · ${A.world}</small></span></a>
     <span class="wchips"><span>⭐ ${xp()}</span><span>🐾 ${got}/${st.length}</span><button class="wmute" id="wmute" aria-label="צלילים">${getP('mute', false) ? '🔇' : '🔊'}</button><button class="wmute" id="wdk" aria-label="מצב כהה או בהיר">${document.documentElement.classList.contains('dk') ? '☀️' : '🌙'}</button></span>`;
   const cur = id.startsWith('w-') ? 'map' : id;
-  tabs.innerHTML = WORLD_TABS.filter(([t]) => SUBJ() === 'math' || !['t-arcade', 'exams', 'sheet'].includes(t)).map(([t, e, l]) => `<a href="#${t === 'map' ? 'w-' + w : t}" data-t="${t}" class="${cur === t ? 'on' : ''}"><span class="e">${e}</span><span class="l">${l}</span></a>`).join('');
+  tabs.innerHTML = WORLD_TABS.filter(([t]) => t === 't-arcade' ? hasArc(w) : t === 'exams' ? !!examFor(w) : t === 'sheet' ? !!sheetHTML() : true).map(([t, e, l]) => `<a href="#${t === 'map' ? 'w-' + w : t}" data-t="${t}" class="${cur === t ? 'on' : ''}"><span class="e">${e}</span><span class="l">${l}</span></a>`).join('');
   $$('a[data-t="exams"]', tabs).forEach(x => x.addEventListener('click', () => { const ex = examFor(w); setP('exam:open', ex ? ex.id : null); if (location.hash === '#exams') route(); }));
   $('#wdk').addEventListener('click', () => { toggleDk(); $('#wdk').textContent = document.documentElement.classList.contains('dk') ? '☀️' : '🌙'; });
   $('#wmute').addEventListener('click', () => { setP('mute', !getP('mute', false)); $('#wmute').textContent = getP('mute', false) ? '🔇' : '🔊'; kSound('tick'); });
@@ -2622,7 +2896,7 @@ Object.keys(AREAS).forEach(w => page('w-' + w, {
     const st = stickers().filter(s => s.a === w), got = st.filter(s => s.got).length;
     const curI = us.findIndex(([id]) => !unitDone(id)), ex = examFor(w);
     const nodes = [...us.map(([id, , min, nm], i) => ({ href: '#l-' + id, e: EMO(APP.lessons[id] && APP.lessons[id].title), t: nm, sub: `${min} דק'`, done: unitDone(id), an: A.animals[i % A.animals.length][0], cur: i === curI })),
-      ...(M ? [{ href: '#t-arcade', e: '⚡', t: 'מכונת התרגילים', sub: 'אינסוף תרגול', bonus: 1 }, { href: '#exams', e: '📝', t: 'מבחן לדוגמה', sub: 'כמו בבית הספר', bonus: 1, exam: ex && ex.id }] : [{ href: '#mix', e: '🎲', t: 'חידון מעורבב', sub: 'שאלות מכל השיעורים', bonus: 1 }]), { href: '#album', e: '🐾', t: 'החיות שלי', sub: `${got}/${st.length} חיות`, bonus: 1 }];
+      ...(hasArc(w) ? [{ href: '#t-arcade', e: '⚡', t: 'מכונת התרגילים', sub: 'אינסוף תרגול', bonus: 1 }] : []), ...(ex ? [{ href: '#exams', e: '📝', t: 'מבחן לדוגמה', sub: 'כמו בבית הספר', bonus: 1, exam: ex.id }] : []), ...(!hasArc(w) && !ex ? [{ href: '#mix', e: '🎲', t: 'חידון מעורבב', sub: 'שאלות מכל השיעורים', bonus: 1 }] : []), { href: '#album', e: '🐾', t: 'החיות שלי', sub: `${got}/${st.length} חיות`, bonus: 1 }];
     const H = 40 + nodes.length * 118, xs = nodes.map((_, i) => [50, 78, 50, 22][i % 4]), ys = nodes.map((_, i) => 60 + i * 118);
     let path = `M ${xs[0]} ${ys[0]}`; for (let i = 1; i < nodes.length; i++) path += ` C ${xs[i - 1]} ${ys[i - 1] + 60}, ${xs[i]} ${ys[i] - 60}, ${xs[i]} ${ys[i]}`;
     const deco = A.deco.flatMap((d, k) => Array.from({ length: Math.ceil(nodes.length / 2) }, (_, i) => `<span class="deco" style="top:${30 + (i * 2 + k % 2) * 118 + k * 20}px;${(i + k) % 2 ? 'right' : 'left'}:${2 + ((i * 7 + k * 5) % 9)}%">${d}</span>`)).join('');
@@ -2632,7 +2906,7 @@ Object.keys(AREAS).forEach(w => page('w-' + w, {
           <div class="bub">${name ? `היי ${esc(name)}! ` : ''}${M ? A.hi : SJ.hi} אני ${A.mname}, ואני אלווה אתכם ב-${us.length} תחנות. בכל תחנה שתסיימו, תפגשו חיה חדשה! 🐾</div>
           ${A.levels && M ? `<div class="lvbar" role="group" aria-label="המסלול שלי"><b>🎒 המסלול שלי:</b>${[3, 4, 5].map(v => `<button class="chip ${getP('lvset', false) && LV() === v ? 'on' : ''}" data-lv="${v}">${v} יח״ל</button>`).join('')}${getP('lvset', false) ? '' : '<small>בחרו את הרמה שלכם (אפשר להחליף בכל רגע). עד שתבחרו, אנחנו מציגים 4 יח״ל.</small>'}</div>` : ''}
           <div class="k-stats"><span>📚 ${gradePct(w)}% מהשיעורים</span><span>🐾 ${got}/${st.length} חיות</span><span>🔥 ${getP('streak', 1)} ימים ברצף</span></div></div></div>
-      ${curI >= 0 ? `<a class="btn pri w-go" href="#l-${us[curI][0]}">▶ ${lessonProgress(us[curI][0]).d ? 'ממשיכים' : 'יוצאים לדרך'}: ${us[curI][3]}</a>` : `<div class="bub">🎉 סיימתם את כל התחנות! ${M ? 'עכשיו המבחן לדוגמה, ואז... 100!' : 'עכשיו החידון המעורבב, לראות שהכול נשאר בראש.'}</div>`}
+      ${curI >= 0 ? `<a class="btn pri w-go" href="#l-${us[curI][0]}">▶ ${lessonProgress(us[curI][0]).d ? 'ממשיכים' : 'יוצאים לדרך'}: ${us[curI][3]}</a>` : `<div class="bub">🎉 סיימתם את כל התחנות! ${ex ? 'עכשיו המבחן לדוגמה, ואז... 100!' : 'עכשיו החידון המעורבב, לראות שהכול נשאר בראש.'}</div>`}
       <div class="adv"><div class="map" style="height:${H}px">${deco}
         <svg class="trail" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="${path}" fill="none" stroke="${A.color}" stroke-opacity=".35" stroke-width="22" stroke-linecap="round" stroke-dasharray="2 26" vector-effect="non-scaling-stroke"/></svg>
         ${nodes.map((n, i) => `<a class="node ${n.done ? 'done' : ''} ${n.cur ? 'cur' : ''} ${n.bonus ? 'bonus' : ''}" href="${n.href}" ${n.exam ? `data-exam="${n.exam}"` : ''} style="left:${xs[i]}%;top:${ys[i]}px"><span class="disc">${n.done ? n.an : n.e}</span><span class="lbl"><b>${n.t}</b><small>${n.done ? 'הושלם! ✨' : n.sub}</small></span>${n.cur ? `<span class="here">${mascot(w, 46)}<em>אני כאן!</em></span>` : ''}</a>`).join('')}
@@ -2808,25 +3082,29 @@ window.ARCADE_GEN = GEN;
 
 page('t-arcade', {
   title: 'מכונת התרגילים', render(el) {
-    let gr = getP('grade', 'a'); if (!GEN[gr]) gr = 'a';
-    let topic = getP('arc:topic:' + gr, 'mix');
+    // maths has its own generators here; the other subjects bring theirs in SUBJ_GEN (tools/d_subjects.js)
+    const SJ = SUBJ(), M0 = SJ === 'math', SG = M0 ? GEN : SUBJ_GEN[SJ] || {};
+    let gr = getP('grade', 'a'); if (!SG[gr] || !SG[gr].length) gr = Object.keys(AREAS).find(k => SG[k] && SG[k].length) || 'a';
+    if (!SG[gr]) { el.innerHTML = `<div class="page"><div class="head"><h1>⚡ מכונת התרגילים</h1><p class="lead">בקרוב גם כאן.</p></div></div>`; return; }
+    const tk = 'arc:topic:' + (M0 ? '' : SJ + ':') + gr;
+    let topic = getP(tk, 'mix');
     const A = AREAS[gr];
     const ROUND = 10;
     let i = 0, score = 0, res = [], cur = null, locked = false, streak = 0;
-    const gen = () => { const list = GEN[gr].filter(t => !t[3] || t[3].includes(LV())); const t = topic === 'mix' ? pick(list) : (list.find(x => x[0] === topic) || list[0]); return Object.assign({ topicName: t[1] }, t[2]()); };
+    const gen = () => { const list = SG[gr].filter(t => !t[3] || t[3].includes(LV())); const t = topic === 'mix' ? pick(list) : (list.find(x => x[0] === topic) || list[0]); return Object.assign({ topicName: t[1] }, t[2]()); };
     el.innerHTML = `<div class="page" style="--c:${A.color}">
       <div class="head"><div class="eyebrow">אינסוף תרגול</div><h1>⚡ מכונת התרגילים</h1><p class="lead">10 תרגילים בכל סבב. כל תשובה נכונה = ⭐. טעיתם? יש הסבר לאט לכל תרגיל.</p></div>
-      ${document.body.dataset.world ? say(`${AREAS[gr].mname}: בחרו נושא, או "הכל מעורבב"!`) : `<div class="chips">${Object.entries(AREAS).map(([a, G]) => `<button class="chip ${a === gr ? 'on' : ''}" data-gr="${a}" style="--c:${G.color}">${G.emoji} ${G.name}</button>`).join('')}</div>`}
-      <div class="chips"><button class="chip ${topic === 'mix' ? 'on' : ''}" data-tp="mix">🎲 הכל מעורבב</button>${GEN[gr].filter(t => !t[3] || t[3].includes(LV())).map(([id, nm]) => `<button class="chip ${topic === id ? 'on' : ''}" data-tp="${id}">${nm}${getP(`arc:best:${gr}:${id}`, 0) === ROUND ? ' 🏆' : ''}</button>`).join('')}</div>
+      ${document.body.dataset.world ? say(`${AREAS[gr].mname}: בחרו נושא, או "הכל מעורבב"!`) : `<div class="chips">${Object.entries(AREAS).filter(([a]) => SG[a] && SG[a].length).map(([a, G]) => `<button class="chip ${a === gr ? 'on' : ''}" data-gr="${a}" style="--c:${G.color}">${G.emoji} ${G.name}</button>`).join('')}</div>`}
+      <div class="chips"><button class="chip ${topic === 'mix' ? 'on' : ''}" data-tp="mix">🎲 הכל מעורבב</button>${SG[gr].filter(t => !t[3] || t[3].includes(LV())).map(([id, nm]) => `<button class="chip ${topic === id ? 'on' : ''}" data-tp="${id}">${nm}${getP(arcKey(gr, id), 0) === ROUND ? ' 🏆' : ''}</button>`).join('')}</div>
       <div id="arc"></div></div>`;
     $$('[data-gr]', el).forEach(b => b.addEventListener('click', () => { setP('grade', b.dataset.gr); route(); }));
-    $$('[data-tp]', el).forEach(b => b.addEventListener('click', () => { setP('arc:topic:' + gr, b.dataset.tp); route(); }));
+    $$('[data-tp]', el).forEach(b => b.addEventListener('click', () => { setP(tk, b.dataset.tp); route(); }));
     const box = $('#arc', el);
     const prog = () => `<div class="arc-prog">${Array.from({ length: ROUND }, (_, k) => `<i class="${res[k] === true ? 'ok' : res[k] === false ? 'no' : k === i ? 'cur' : ''}">${res[k] === true ? '✓' : res[k] === false ? '✗' : k + 1}</i>`).join('')}</div>`;
     const show = () => {
       cur = gen(); locked = false;
       box.innerHTML = `<div class="arc-card">${prog()}<span class="pill">${cur.topicName}${streak >= 3 ? ` · 🔥 ${streak} ברצף!` : ''}</span>
-        <div class="arc-q">${cur.q}</div>${cur.pic ? (/class="say"/.test(cur.pic) || gr === 'a' ? `<div class="qpic">${cur.pic}</div>` : `<details class="hintpic"><summary>💡 רמז בציור</summary><div class="qpic">${cur.pic}</div></details>`) : ''}
+        <div class="arc-q">${cur.q}</div>${cur.pic ? (/class="say"/.test(cur.pic) || gr === 'a' || !M0 ? `<div class="qpic">${cur.pic}</div>` : `<details class="hintpic"><summary>💡 רמז בציור</summary><div class="qpic">${cur.pic}</div></details>`) : ''}
         ${cur.opts ? `<div class="arc-opts">${cur.opts.map((o, k) => `<button data-k="${k}" dir="${/[\u0590-\u05FF]/.test(o) ? 'rtl' : 'ltr'}">${o}</button>`).join('')}</div>`
           : `<form class="arc-in" id="arc-f"><input id="arc-x" inputmode="decimal" autocomplete="off" placeholder="?" aria-label="התשובה"><button class="btn pri" type="submit">בדיקה ✓</button></form>`}
         <div class="arc-fb" id="arc-fb"></div><div id="arc-more" class="arc-steps"></div></div>`;
@@ -2851,7 +3129,7 @@ page('t-arcade', {
     };
     const next = () => { i++; if (i < ROUND) show(); else end(); };
     const end = () => {
-      const key = `arc:best:${gr}:${topic}`; const best = Math.max(getP(key, 0), score); setP(key, best);
+      const key = arcKey(gr, topic); const best = Math.max(getP(key, 0), score); setP(key, best);
       const msg = score === ROUND ? 'מאה! מושלם! 🏆' : score >= 8 ? 'כמעט מושלם! עוד סבב ואתם שם 💪' : score >= 5 ? 'יפה מאוד! עם עוד תרגול זה יהיה קל 🙂' : 'כל התחלה קשה. נסו שוב, ופתחו את "עדיין לא הבנתי" בכל טעות 💗';
       box.innerHTML = `<div class="arc-card arc-end">${prog()}<div class="big">${score}/${ROUND}</div><p style="font-size:1.25rem;font-weight:700">${msg}</p><p class="muted">השיא שלכם בנושא הזה: ${best}/${ROUND}</p>
         <div class="row" style="justify-content:center"><button class="btn pri" id="arc-again">🔄 עוד סבב</button><a class="btn" href="#home">🏠 לדף הבית</a></div></div>`;
@@ -3173,8 +3451,8 @@ Object.assign(window.CURR, {
 /* ---- s_0.js ---- */
 /* ===== More subjects: the short way to write a unit. Used by s_en.js, s_sci.js, s_he.js =====
    SU(id, title, lead, [SS(id, title, minutes, [[kind, heading, html], ...], [SQ(...), ...]), ...]) */
-const SQ = (q, opts, a, why, ask, slow, trap, play) => Object.assign({ q, opts, a, why,
-  deep: `<p><b>מה שואלים:</b> ${ask}</p><p><b>לאט:</b> ${slow}</p><p><b>הטעות הנפוצה:</b> ${trap}</p>` }, play ? { play, hidePic: true } : {});
+const SQ = (q, opts, a, why, ask, slow, trap, play, pic) => Object.assign({ q, opts, a, why,
+  deep: `<p><b>מה שואלים:</b> ${ask}</p><p><b>לאט:</b> ${slow}</p><p><b>הטעות הנפוצה:</b> ${trap}</p>` }, play ? { play } : {}, pic ? { pic, showPic: true } : {});
 const SS = (id, title, min, blocks, quiz, play) => Object.assign({ id, title, min, html: blocks.map(([k, h, x]) => blk(k, h, x)).join(''), quiz }, play ? { play } : {});
 /* English inside a Hebrew line keeps its own direction. Bold and italics travel with the English around them,
    and a word or two inside a Hebrew sentence leaves that sentence's own full stop outside. */
@@ -3188,6 +3466,18 @@ const enWrap = (s) => {
 };
 const enDeep = (o) => { if (typeof o === 'string') return enWrap(o); if (Array.isArray(o)) return o.map(enDeep); if (o && typeof o === 'object') { const r = {}; Object.keys(o).forEach((k) => { r[k] = ['q', 'opts', 'why', 'deep', 'html', 'lead', 'quiz', 'sections'].includes(k) ? enDeep(o[k]) : o[k]; }); return r; } return o; };
 const SU = (id, title, lead, sections, wrap) => { const u = { id, title, lead, sections }; unit(wrap ? enDeep(u) : u); };
+/* hands-on answers, the short way: pairs, tap what fits, fill the holes, type a word, order, sort */
+const PL = {
+  ord: (a, help) => ({ t: 'order', items: a.slice().sort(), a, tex: false, help: help || 'הקישו על הכרטיסים לפי הסדר הנכון.' }),
+  srt: (bins, items) => ({ t: 'sort', bins, items }),
+  mt: (pairs, help) => ({ t: 'match', pairs, help }),
+  pk: (items, a, help) => ({ t: 'pick', items, a, help }),
+  flow: (sentence, a, help) => ({ t: 'pick', items: sentence.split(' '), a, flow: true, help }),
+  fl: (text, a, bank, help) => ({ t: 'fill', text, a: [].concat(a), bank, help }),
+  wd: (a, l) => ({ t: 'word', a, l }),
+};
+/* a hands-on question: PQ(question, task, short answer, what is asked, slowly, the common mistake, picture) */
+const PQ = (q, play, why, ask, slow, trap, pic) => SQ(q, ['✓', '✗'], 0, why, ask, slow, trap, play, pic);
 
 </script>
 <script>
@@ -3382,6 +3672,418 @@ U('f_en_read', 'קוראים סיפור קצר 📖', 'בסוף השיעור ת�
     SQ('Who brought the book back?', ['Maya', 'Rex', 'Her mother'], 1, 'Rex jumped in and brought it back.', 'מי החזיר את הספר.', 'מחפשים brought. המשפט: Rex jumped in and brought it back. it זה הספר.', 'לבחור Maya כי היא הדמות הראשית. תמיד חוזרים לטקסט ובודקים.'),
   ]),
 ]);
+})();
+
+</script>
+<script>
+/* ---- s_en2.js ---- */
+/* ===== אנגלית, כיתות ג׳–ו׳: עוד 13 שיעורים (English Curriculum 2020, Pre-Basic User → Basic User I) ===== */
+(() => {
+const U = (id, title, lead, sections) => SU(id, title, lead, sections, true);
+const { ord, srt, mt, pk, flow, fl, wd } = PL;
+const tip = `<p class="say-tip">🔊 הקישו על כל מילה באנגלית כדי לשמוע איך אומרים אותה.</p>`;
+
+/* ---------- כיתה ג׳ ---------- */
+U('c_en_greet', 'Hello! שלום ומה שלומך 👋', 'בסוף השיעור תדעו להגיד שלום ולהתראות, לשאול מה השם ומה שלומך, ולענות.', [
+  SS('hello', 'שלום ולהתראות', 4, [
+    ['idea', 'ברכה לכל שעה', tip + '<p>Hello ו-Hi = שלום. Goodbye ו-Bye = להתראות.</p><p>בבוקר אומרים Good morning. אחר הצהריים: Good afternoon. לפני השינה: Good night.</p>'],
+    ['ex', '', '<p>☀️ Good morning, Dana! &nbsp; 🌙 Good night, Dad!</p>'],
+  ], [
+    SQ('השעה 7 בבוקר. מה אומרים למורה?', ['Good night', 'Good morning', 'Goodbye'], 1, 'morning = בוקר.', 'איזו ברכה מתאימה לבוקר.', 'morning זה בוקר, night זה לילה. בשבע בבוקר נכנסים לכיתה, אז אומרים Good morning.', 'לבחור Good night. אותה אומרים רק כשהולכים לישון.', null, pcs(['☀️', '7:00'], ['👩‍🏫', '?'])),
+    PQ('חברו כל ברכה לזמן שלה.', mt([['☀️ בוקר', 'Good morning'], ['🌙 הולכים לישון', 'Good night'], ['🚪 נפרדים', 'Goodbye']]), 'Good morning בבוקר, Good night לפני השינה, Goodbye כשנפרדים.', 'מתי אומרים כל ברכה.', 'מחפשים מילה מוכרת בכל ברכה: morning = בוקר, night = לילה, ו-bye נמצאת בתוך Goodbye.', 'לחשוב ש-Good night היא "ערב טוב". ערב טוב זה Good evening.'),
+  ]),
+  SS('name', 'מה השם שלך?', 4, [
+    ['def', 'שאלה ותשובה', "<p>שואלים: What is your name? עונים: My name is Noa.</p><p>בקיצור אומרים: What's your name? ו-I'm Noa.</p>"],
+    ['tip', '', '<p>שם של ילד או ילדה מתחיל תמיד באות גדולה: Noa, Omer, Yael.</p>'],
+  ], [
+    PQ('סדרו את המילים למשפט: "השם שלי הוא תום".', ord(['My', 'name', 'is', 'Tom']), 'My name is Tom.', 'איך בונים את המשפט "השם שלי הוא תום".', 'באנגלית הסדר הוא: My (שלי) → name (שם) → is (הוא) → Tom. בעברית אומרים "השם שלי", באנגלית הופכים: "שלי שם".', 'לכתוב name my, כמו הסדר בעברית.'),
+    SQ("שואלים אתכם: What's your name? מה עונים?", ["I'm fine", "I'm Dan", 'Goodbye'], 1, "I'm Dan = אני דן.", 'איך עונים לשאלה על השם.', "name = שם, אז שאלו מה השם. עונים I'm ואחריו השם, או My name is ואחריו השם.", "לענות I'm fine. זו התשובה לשאלה אחרת: How are you?"),
+  ]),
+  SS('how', 'מה שלומך?', 4, [
+    ['idea', 'How are you?', "<p>How are you? = מה שלומך? עונים: I'm fine, thank you. (שלומי טוב, תודה.)</p>"],
+    ['ex', 'איך אני מרגיש', "<p>😀 I'm happy. &nbsp; 😢 I'm sad. &nbsp; 😴 I'm tired. &nbsp; 😠 I'm angry. &nbsp; 😋 I'm hungry.</p>"],
+  ], [
+    PQ('חברו כל פרצוף למילה שלו.', mt([['😀', 'happy'], ['😢', 'sad'], ['😴', 'tired'], ['😋', 'hungry']]), 'happy שמח, sad עצוב, tired עייף, hungry רעב.', 'איזו מילה מתארת כל פרצוף.', 'מתחילים ממה שבטוח: happy זה שמח (כמו Happy birthday). sad זה עצוב. נשארו tired (עייף, הפרצוף הישן) ו-hungry (רעב, הפרצוף שמלקק שפתיים).', 'לבלבל בין hungry (רעב) ל-angry (כועס). הן נשמעות דומה.'),
+    SQ("השלימו: How are you? — I'm ___, thank you.", ['fine', 'name', 'morning'], 0, "I'm fine = שלומי טוב.", 'איזו מילה משלימה את התשובה ל"מה שלומך".', 'שאלו מה שלומי, אז עונים איך אני מרגיש: fine (טוב). name זה שם ו-morning זה בוקר, והן לא מתארות הרגשה.', 'לענות עם השם. את השם אומרים רק כששואלים What is your name?'),
+  ]),
+]);
+
+U('c_en_numbers', 'Numbers: מספרים וגיל 🔢', 'בסוף השיעור תדעו לספור עד 20 באנגלית, לקרוא את המספרים במילים ולהגיד בני כמה אתם.', [
+  SS('ten', 'מ-1 עד 10', 4, [
+    ['def', 'עשרת המספרים הראשונים', tip + '<p>1 one · 2 two · 3 three · 4 four · 5 five · 6 six · 7 seven · 8 eight · 9 nine · 10 ten</p>'],
+    ['mem', '', '<p>שרים אותם ברצף כמו שיר, ואחר כך סופרים אצבעות: one, two, three...</p>'],
+  ], [
+    PQ('חברו כל מספר למילה שלו.', mt([['3', 'three'], ['5', 'five'], ['8', 'eight'], ['10', 'ten']]), '3 three, 5 five, 8 eight, 10 ten.', 'איך כותבים כל מספר במילים.', 'סופרים בקול מ-one ועוצרים בכל מספר: one, two, three (זה 3), four, five (זה 5), six, seven, eight (זה 8), nine, ten (זה 10).', 'לבלבל בין three (3) ל-ten (10), כי שתיהן מתחילות ב-t.'),
+    SQ('כמה כדורים יש? ⚽⚽⚽⚽⚽⚽⚽', ['six', 'seven', 'nine'], 1, 'יש 7 כדורים: seven.', 'כמה כדורים יש, ואיך אומרים את המספר.', 'סופרים באנגלית ומצביעים: one, two, three, four, five, six, seven. עצרנו ב-seven.', 'לספור מהר ולדלג על כדור, ואז לבחור six.', null, objs('⚽', 7)),
+  ]),
+  SS('twenty', 'מ-11 עד 20', 4, [
+    ['def', 'המספרים הגדולים', '<p>11 eleven · 12 twelve · 13 thirteen · 14 fourteen · 15 fifteen · 16 sixteen · 17 seventeen · 18 eighteen · 19 nineteen · 20 twenty</p>'],
+    ['tip', 'הסיומת teen', '<p>מ-13 עד 19 כל המספרים נגמרים ב-teen: four + teen = fourteen. רק 11 ו-12 מיוחדים.</p>'],
+  ], [
+    SQ('איזה מספר הוא sixteen?', ['6', '16', '60'], 1, 'six + teen = 16.', 'איזה מספר מסתתר במילה sixteen.', 'מפרקים את המילה: six זה 6, ו-teen אומר "ועוד עשר". 6 ועוד 10 הם 16.', 'לבחור 60. שישים הוא sixty, עם ty בסוף ולא teen.'),
+    PQ('סדרו מהקטן לגדול.', ord(['nine', 'eleven', 'fifteen', 'twenty'], 'הקישו על המספרים מהקטן לגדול.'), 'nine 9, eleven 11, fifteen 15, twenty 20.', 'מה הסדר של המספרים מהקטן לגדול.', 'הופכים כל מילה למספר: nine = 9, eleven = 11, fifteen = 15, twenty = 20. עכשיו קל לסדר.', 'לשים את eleven אחרי fifteen, כי לא זוכרים ש-eleven הוא 11.'),
+  ]),
+  SS('age', 'בן כמה אתה?', 4, [
+    ['idea', 'How old are you?', "<p>How old are you? = בן כמה אתה? / בת כמה את?</p><p>עונים: I am nine. או בקיצור: I'm nine years old.</p>"],
+    ['trap', '', '<p>בעברית אומרים "אני בן 9". באנגלית אומרים I <b>am</b> nine, ולא I have nine.</p>'],
+  ], [
+    PQ('כתבו במילה באנגלית: בן כמה ילד שנולד לפני 8 שנים?', wd('eight', 'I am'), 'I am eight.', 'איך כותבים את המספר 8 באנגלית.', 'סופרים: one, two, three, four, five, six, seven, eight. כותבים e-i-g-h-t. האותיות gh לא נשמעות.', 'לכתוב eit, כמו שזה נשמע. במילה eight יש gh שקטות.', pcs(['🎂', '8'])),
+    SQ('איזו תשובה נכונה לשאלה How old are you?', ['I have ten', "I'm ten", 'My name is ten'], 1, "I'm ten = אני בן עשר.", 'איך עונים על שאלת הגיל.', 'גיל אומרים עם am: I am ten, ובקיצור I\'m ten. אפשר להוסיף years old.', 'לתרגם מעברית "יש לי עשר" ולכתוב I have ten.'),
+  ]),
+]);
+
+U('c_en_school', 'My school: בכיתה 🎒', 'בסוף השיעור תכירו את החפצים בתיק, תדעו לשאול "מה זה?" ותבינו את הוראות המורה.', [
+  SS('bag', 'מה יש בתיק?', 4, [
+    ['def', 'חפצים', tip + '<p>📖 book · ✏️ pencil · 🖊️ pen · 📏 ruler · 🎒 bag · 📓 notebook · ✂️ scissors</p>'],
+  ], [
+    PQ('חברו כל חפץ לשם שלו.', mt([['📖', 'book'], ['✏️', 'pencil'], ['📏', 'ruler'], ['🎒', 'bag']]), 'book ספר, pencil עיפרון, ruler סרגל, bag תיק.', 'איך קוראים לכל חפץ באנגלית.', 'book ו-bag מתחילות שתיהן ב-b: book הוא הספר, ו-bag הוא התיק. pencil הוא העיפרון ו-ruler הוא הסרגל.', 'לבלבל בין pen (עט) ל-pencil (עיפרון). pencil היא המילה הארוכה, והעיפרון נמחק.'),
+    SQ('מה כותב ואפשר למחוק?', ['a ruler', 'a pencil', 'a bag'], 1, 'a pencil = עיפרון.', 'איזה חפץ כותב ואפשר למחוק את מה שכתב.', 'ruler מודד, bag מחזיק דברים, ורק pencil כותב. את מה שכתבנו בעיפרון אפשר למחוק במחק (an eraser).', 'לבחור לפי מילה מוכרת בלי לקרוא את כל השאלה.', null, pcs(['✏️', '?', 1])),
+  ]),
+  SS('what', "What's this?", 4, [
+    ['idea', 'מה זה?', "<p>מצביעים ושואלים: What's this? עונים: It's a book. (זה ספר.)</p><p>לפני חפץ אחד שמים a: a pen, a bag.</p>"],
+  ], [
+    PQ("סדרו את התשובה לשאלה What's this? 📏", ord(['It', 'is', 'a', 'ruler']), 'It is a ruler.', 'איך עונים "זה סרגל" במשפט שלם.', 'מתחילים ב-It (זה), אחריו is, אחריו a כי זה חפץ אחד, ובסוף שם החפץ: ruler.', 'לשכוח את a ולכתוב It is ruler.', pcs(['📏', '?', 1])),
+    PQ("השלימו: What's this? It's ___ notebook.", fl("It's ___ notebook.", 'a', ['is', 'two']), "It's a notebook.", 'איזו מילה קטנה חסרה לפני שם החפץ.', 'מחברת אחת, ולכן שמים a. המילה is כבר מסתתרת בתוך It\'s, ו-two זה שתיים.', 'להוסיף is פעם שנייה: It\'s is. ה-s אחרי הגרש היא כבר is.'),
+  ]),
+  SS('teacher', 'המורה אומרת', 4, [
+    ['def', 'הוראות בכיתה', '<p>Stand up = לקום. Sit down = לשבת. Open your book = לפתוח את הספר. Close your book = לסגור. Listen = להקשיב. Look = להסתכל.</p>'],
+    ['tip', '', '<p>please = בבקשה. Sit down, please.</p>'],
+  ], [
+    PQ('חברו כל הוראה לפירוש שלה.', mt([['Stand up', 'לקום'], ['Sit down', 'לשבת'], ['Listen', 'להקשיב'], ['Open your book', 'לפתוח את הספר']]), 'up = למעלה, down = למטה.', 'מה פירוש כל הוראה.', 'up זה למעלה, אז Stand up זה לקום. down זה למטה, אז Sit down זה לשבת. book זה ספר ו-open זה לפתוח.', 'להתבלבל בין Stand up ל-Sit down. מסתכלים על המילה השנייה: up או down.'),
+    SQ('המורה אומרת: Close your book, please. מה עושים?', ['פותחים את הספר', 'סוגרים את הספר', 'קמים'], 1, 'close = לסגור.', 'מה המורה מבקשת.', 'close זה לסגור, וההפך שלה הוא open (לפתוח). book זה ספר, ו-please זה בבקשה.', 'לבלבל בין open ל-close.', null, pcs(['📖', 'open'], ['📕', 'close'])),
+  ]),
+]);
+
+U('c_en_food', 'Food: אוכל ומה אני אוהב 🍎', 'בסוף השיעור תכירו מילים של אוכל ושתייה, ותדעו לומר מה אתם אוהבים ומה לא.', [
+  SS('eat', 'אוכל ושתייה', 4, [
+    ['def', 'מה על השולחן', tip + '<p>🍎 apple · 🍌 banana · 🍞 bread · 🧀 cheese · 🥚 egg · 🍕 pizza · 💧 water · 🥛 milk · 🧃 juice</p>'],
+  ], [
+    PQ('חברו כל מאכל לשם שלו.', mt([['🍌', 'banana'], ['🍞', 'bread'], ['🥚', 'egg'], ['🥛', 'milk']]), 'banana בננה, bread לחם, egg ביצה, milk חלב.', 'איך קוראים לכל מאכל באנגלית.', 'banana נשמעת כמעט כמו בעברית. milk הוא החלב הלבן. נשארו bread (לחם) ו-egg (ביצה).', 'לבלבל בין bread (לחם) ל-bed (מיטה).'),
+    PQ('מיינו: אוכלים או שותים?', srt(['🍽️ אוכלים', '🥤 שותים'], [['apple', 0], ['water', 1], ['pizza', 0], ['juice', 1], ['cheese', 0], ['milk', 1]]), 'water, juice, milk הם משקאות.', 'מה אוכלים ומה שותים.', 'עוברים מילה מילה ושואלים: זה נוזל? water (מים), juice (מיץ) ו-milk (חלב) הם נוזלים, אז שותים אותם. את השאר אוכלים.', 'לשים cheese עם המשקאות כי היא עשויה מחלב. גבינה אוכלים.'),
+  ]),
+  SS('like', 'I like / I don\'t like', 5, [
+    ['idea', 'אוהב ולא אוהב', "<p>I like pizza. = אני אוהב פיצה. 😋</p><p>I don't like eggs. = אני לא אוהב ביצים. 😖</p>"],
+    ['tip', '', "<p>don't היא קיצור של do not. היא באה <b>לפני</b> like.</p>"],
+  ], [
+    PQ('סדרו את המשפט: "אני לא אוהב גבינה".', ord(['I', "don't", 'like', 'cheese']), "I don't like cheese.", 'איך אומרים שלא אוהבים משהו.', "מתחילים ב-I, אחריו don't (לא), אחריו like (אוהב), ובסוף מה שלא אוהבים: cheese.", "לשים את don't בסוף, כמו I like don't cheese."),
+    SQ('😋🍌 מה הילד אומר?', ['I like bananas', "I don't like bananas", 'I am a banana'], 0, 'הוא מחייך, אז הוא אוהב בננות.', 'מה אומר ילד שמח שאוכל בננה.', 'הפרצוף שמח, אז המשפט חיובי: I like. אם הפרצוף היה עצוב, היינו בוחרים I don\'t like.', 'לבחור I am a banana, שפירושו "אני בננה".', null, pcs(['😋', ''], ['🍌', 'bananas'])),
+  ]),
+  SS('do', 'Do you like...?', 4, [
+    ['idea', 'שואלים חבר', "<p>Do you like apples? = אתה אוהב תפוחים?</p><p>עונים בקצרה: Yes, I do. או: No, I don't.</p>"],
+  ], [
+    SQ("Do you like milk? — No, I ___.", ["don't", 'do', 'like'], 0, "No, I don't.", 'איך משלימים תשובה קצרה שמתחילה ב-No.', "אחרי No באה תשובה שלילית: I don't. אחרי Yes באה תשובה חיובית: I do.", 'לענות No, I do. המילה No והמילה do לא הולכות יחד.'),
+    PQ('סדרו את השאלה: "אתה אוהב פיצה?"', ord(['Do', 'you', 'like', 'pizza?']), 'Do you like pizza?', 'איך שואלים חבר אם הוא אוהב פיצה.', 'שאלה כזאת מתחילה תמיד ב-Do. אחריה you (אתה), אחריה like, ובסוף מה שרוצים לדעת עליו.', 'להתחיל ב-You like pizza? בלי Do.'),
+  ]),
+]);
+
+/* ---------- כיתה ד׳ ---------- */
+U('d_en_can', 'I can! מה אני יודע לעשות 🏊', 'בסוף השיעור תכירו פעלים של תנועה ותדעו לומר מה אתם יכולים לעשות ומה לא.', [
+  SS('verbs', 'פעלים של תנועה', 4, [
+    ['def', 'מה עושים', tip + '<p>🏃 run · 🏊 swim · 🤸 jump · 🎤 sing · 💃 dance · 🚴 ride a bike · ✍️ write · 📖 read · 🪽 fly</p>'],
+  ], [
+    PQ('חברו כל ציור לפועל שלו.', mt([['🏃', 'run'], ['🏊', 'swim'], ['🎤', 'sing'], ['📖', 'read']]), 'run לרוץ, swim לשחות, sing לשיר, read לקרוא.', 'איזה פועל מתאר כל ציור.', 'run קצרה ומהירה, כמו ריצה. swim זה לשחות בבריכה. sing זה לשיר במיקרופון, ו-read זה לקרוא ספר.', 'לבלבל בין sing (לשיר) ל-swim (לשחות). שתיהן מתחילות ב-s.'),
+    SQ('מה ציפור יכולה לעשות ודג לא?', ['swim', 'fly', 'read'], 1, 'fly = לעוף.', 'איזו פעולה ציפור עושה ודג לא.', 'ציפור עפה: fly. דג שוחה: swim. אף אחד מהם לא קורא: read.', 'לבחור swim, שהיא הפעולה של הדג.', null, pcs(['🐦', 'bird'], ['🐟', 'fish'])),
+  ]),
+  SS('can', "can / can't", 5, [
+    ['thm', 'הכלל', "<p>I can swim. = אני יכול לשחות. I can't fly. = אני לא יכול לעוף.</p><p>can לא משתנה אף פעם: I can, he can, they can. אחרי can בא פועל <b>בלי</b> s ובלי to.</p>"],
+  ], [
+    PQ('השלימו: A fish ___ swim, but it ___ walk.', fl('A fish ___ swim, but it ___ walk.', ['can', "can't"], ['cans']), "A fish can swim, but it can't walk.", 'איפה שמים can ואיפה can\'t.', "דג יודע לשחות, אז can swim. לדג אין רגליים, אז הוא לא יכול ללכת: can't walk. המילה but (אבל) רומזת שהחלק השני הפוך.", 'לכתוב cans כי הנושא הוא "הוא". ל-can אף פעם לא מוסיפים s.', pcs(['🐟', 'fish'])),
+    SQ('איזה משפט נכון?', ['She can sings', 'She cans sing', 'She can sing'], 2, 'אחרי can הפועל נשאר רגיל.', 'איך כותבים נכון משפט עם can.', 'שני כללים: ל-can לא מוסיפים s, וגם לפועל שבא אחריו לא מוסיפים s. נשאר: She can sing.', 'להוסיף s כמו ב-She sings. אחרי can אין s.'),
+  ]),
+  SS('ask', 'Can you...?', 4, [
+    ['idea', 'שאלה ותשובה קצרה', "<p>Can you ride a bike? — Yes, I can. / No, I can't.</p><p>בשאלה can קופצת לתחילת המשפט.</p>"],
+  ], [
+    PQ('סדרו את השאלה: "אתה יכול לקפוץ?"', ord(['Can', 'you', 'jump?']), 'Can you jump?', 'איך שואלים מישהו אם הוא יכול לקפוץ.', 'במשפט רגיל: You can jump. בשאלה can עוברת להתחלה: Can you jump?', 'לשאול You can jump? עם אותו סדר כמו משפט רגיל.'),
+    SQ("Can a cat fly? —", ['Yes, it can.', "No, it can't.", "No, it don't."], 1, 'חתול לא יכול לעוף.', 'מה התשובה הקצרה לשאלה אם חתול יכול לעוף.', "חתול לא עף, אז התשובה מתחילה ב-No. שאלו עם can, ולכן עונים עם can't.", "לענות עם don't. עונים באותה מילה שבה שאלו: can.", null, pcs(['🐱', 'cat'], ['🪽', 'fly?'])),
+  ]),
+]);
+
+U('d_en_days', 'Days and weather: ימים ומזג אוויר 🌦️', 'בסוף השיעור תכירו את ימות השבוע, תדעו לומר איזה יום היום ולתאר את מזג האוויר.', [
+  SS('week', 'שבעה ימים', 4, [
+    ['def', 'ימות השבוע', tip + '<p>Sunday · Monday · Tuesday · Wednesday · Thursday · Friday · Saturday</p><p>כל יום מתחיל באות גדולה, וכולם נגמרים ב-day.</p>'],
+    ['tip', '', '<p>Today is Monday. = היום יום שני. Tomorrow = מחר. Yesterday = אתמול.</p>'],
+  ], [
+    PQ('סדרו את הימים לפי הסדר, מיום ראשון.', ord(['Sunday', 'Monday', 'Tuesday', 'Wednesday']), 'Sunday, Monday, Tuesday, Wednesday.', 'מה הסדר של ארבעת הימים הראשונים בשבוע.', 'Sunday הוא יום ראשון (sun = שמש). Monday שני, Tuesday שלישי, Wednesday רביעי.', 'להחליף בין Tuesday (שלישי) ל-Thursday (חמישי). שתיהן מתחילות ב-T.'),
+    SQ('Today is Friday. מה יהיה מחר?', ['Thursday', 'Saturday', 'Sunday'], 1, 'אחרי Friday בא Saturday.', 'איזה יום בא אחרי יום שישי.', 'Friday הוא יום שישי. מחר (tomorrow) יהיה שבת, ושבת היא Saturday.', 'לבחור Thursday, שהוא היום שלפני.'),
+  ]),
+  SS('weather', 'מה מזג האוויר?', 4, [
+    ['def', "What's the weather like?", "<p>☀️ It's sunny. · 🌧️ It's rainy. · ☁️ It's cloudy. · 💨 It's windy. · ❄️ It's snowy.</p><p>🥵 It's hot. · 🥶 It's cold.</p>"],
+  ], [
+    PQ('חברו כל ציור למזג האוויר.', mt([['☀️', 'sunny'], ['🌧️', 'rainy'], ['☁️', 'cloudy'], ['💨', 'windy']]), 'sun שמש, rain גשם, cloud ענן, wind רוח.', 'איזו מילה מתארת כל מזג אוויר.', 'בכל מילה מסתתרת מילה קצרה: sun (שמש) בתוך sunny, rain (גשם) בתוך rainy, cloud (ענן) בתוך cloudy, wind (רוח) בתוך windy.', 'לבלבל בין windy (רוח) ל-rainy (גשם).'),
+    SQ("🥶❄️ It's ___ today.", ['hot', 'cold', 'sunny'], 1, 'cold = קר.', 'איך מתארים יום עם שלג.', 'שלג ופרצוף קפוא אומרים שקר: cold. hot זה חם, ו-sunny זה שמשי.', 'לבלבל בין hot ל-cold.', null, pcs(['❄️', ''], ['🥶', '?'])),
+  ]),
+  SS('on', 'מה עושים באיזה יום', 4, [
+    ['thm', 'on + יום', '<p>לפני יום בשבוע שמים on: I play football <b>on</b> Monday.</p>'],
+  ], [
+    SQ('I go to school ___ Sunday.', ['in', 'on', 'at'], 1, 'לפני יום: on.', 'איזו מילת יחס באה לפני יום בשבוע.', 'לפני שם של יום שמים תמיד on: on Sunday, on Friday. את in שומרים לחודשים, ואת at לשעות.', 'לכתוב in Sunday, כמו "ביום ראשון" בעברית.'),
+    PQ('סדרו את המשפט: "אני שוחה ביום שלישי".', ord(['I', 'swim', 'on', 'Tuesday']), 'I swim on Tuesday.', 'איך בונים משפט על פעולה ביום מסוים.', 'קודם מי (I), אחר כך מה עושה (swim), ובסוף מתי: on Tuesday.', 'לשים את היום בהתחלה בלי on.'),
+  ]),
+]);
+
+U('d_en_my', 'my, your, his, her: של מי זה? 👕', 'בסוף השיעור תדעו לומר של מי כל דבר, ותכירו בגדים ומילים לתיאור.', [
+  SS('whose', 'שלי, שלך, שלו, שלה', 5, [
+    ['thm', 'מילות שייכות', tip + '<p>my = שלי · your = שלך · his = שלו (של בן) · her = שלה (של בת) · our = שלנו · their = שלהם</p><p>המילה באה <b>לפני</b> הדבר: my bag, her dog.</p>'],
+  ], [
+    PQ('חברו כל מילה לפירוש שלה.', mt([['my', 'שלי'], ['your', 'שלך'], ['his', 'שלו'], ['her', 'שלה']]), 'his לבן, her לבת.', 'מה פירוש כל מילת שייכות.', 'my שלי ו-your שלך. לבן אומרים his (כמו he), ולבת אומרים her (כמו she).', 'להחליף בין his ל-her. בודקים אם הבעלים הוא בן או בת.'),
+    SQ('This is Dana. ___ dog is big.', ['His', 'Her', 'My'], 1, 'דנה היא בת, אז Her.', 'איזו מילה אומרת שהכלב שייך לדנה.', 'דנה היא בת, ולכן הכלב "שלה": her. אילו זה היה דן, היינו כותבים his.', 'לבחור לפי הכלב (dog) ולא לפי הבעלים. מה שקובע הוא של מי הכלב.', null, pcs(['👧', 'Dana'], ['🐕', 'dog'])),
+  ]),
+  SS('clothes', 'בגדים', 4, [
+    ['def', 'מה לובשים', '<p>👕 shirt · 👖 pants · 👗 dress · 👟 shoes · 🧦 socks · 🧢 hat · 🧥 coat</p>'],
+  ], [
+    PQ('חברו כל בגד לשם שלו.', mt([['👕', 'shirt'], ['👗', 'dress'], ['👟', 'shoes'], ['🧢', 'hat']]), 'shirt חולצה, dress שמלה, shoes נעליים, hat כובע.', 'איך קוראים לכל בגד.', 'hat קצרה, כמו כובע קטן. shoes הן הנעליים. shirt היא החולצה, ו-dress היא השמלה.', 'לבלבל בין shirt (חולצה) ל-shoes (נעליים). שתיהן מתחילות ב-sh.'),
+    PQ('מיינו: לובשים אחד או זוג?', srt(['אחד', 'זוג'], [['hat', 0], ['shoes', 1], ['dress', 0], ['socks', 1], ['coat', 0]]), 'shoes ו-socks באים בזוגות.', 'אילו בגדים באים בזוג.', 'נעליים (shoes) וגרביים (socks) לובשים שתיים שתיים, ולכן יש להן s בסוף. כובע, שמלה ומעיל לובשים אחד.', 'לשכוח שה-s בסוף shoes ו-socks מסמנת רבים.'),
+  ]),
+  SS('describe', 'מתארים', 5, [
+    ['thm', 'התואר בא לפני', '<p>באנגלית התואר בא <b>לפני</b> הדבר: a red hat (כובע אדום), a big dog (כלב גדול).</p><p>big גדול · small קטן · long ארוך · short קצר · new חדש · old ישן</p>'],
+  ], [
+    PQ('סדרו: "השמלה שלה אדומה".', ord(['Her', 'dress', 'is', 'red']), 'Her dress is red.', 'איך בונים את המשפט "השמלה שלה אדומה".', 'מתחילים בשל מי: Her. אחריה הדבר: dress. אחר כך is, ובסוף הצבע: red.', 'לכתוב Dress her, לפי הסדר בעברית.'),
+    SQ('איך אומרים "כובע חדש"?', ['a hat new', 'a new hat', 'new a hat'], 1, 'התואר לפני השם: a new hat.', 'מה הסדר הנכון של תואר ושם עצם.', 'באנגלית הסדר הפוך מעברית: קודם התואר (new) ורק אחריו הדבר (hat). ה-a באה לפני שניהם.', 'לתרגם מילה במילה מעברית: a hat new.'),
+  ]),
+]);
+
+/* ---------- כיתה ה׳ ---------- */
+U('e_en_time', "What time is it? שעון וסדר יום ⏰", 'בסוף השיעור תדעו לומר מה השעה, לתאר את סדר היום שלכם ולהשתמש ב-at, in, on.', [
+  SS('clock', 'מה השעה?', 5, [
+    ['def', 'שעה עגולה וחצי', tip + "<p>7:00 = It's seven o'clock. · 7:30 = It's half past seven. (חצי אחרי שבע)</p><p>7:15 = a quarter past seven. · 7:45 = a quarter to eight. (רבע לשמונה)</p>"],
+  ], [
+    SQ("It's half past nine. מה השעה?", ['9:30', '8:30', '9:15'], 0, 'half past nine = 9:30.', 'איזו שעה היא half past nine.', 'half זה חצי ו-past זה אחרי. חצי שעה אחרי תשע היא 9:30.', 'לחשוב כמו בעברית "חצי לתשע" ולבחור 8:30. באנגלית אומרים חצי <b>אחרי</b>.', null, clock(9, 30)),
+    PQ('חברו כל שעה למשפט שלה.', mt([['4:00', "four o'clock"], ['4:30', 'half past four'], ['4:15', 'a quarter past four'], ['3:45', 'a quarter to four']]), 'past = אחרי, to = לפני.', 'איך אומרים כל שעה.', "o'clock היא שעה עגולה. half past היא וחצי. a quarter past היא ורבע. a quarter to four היא רבע לארבע, כלומר 3:45.", 'לחשוב ש-a quarter to four היא 4:45. to אומר שעוד לא הגענו לארבע.'),
+  ]),
+  SS('day', 'סדר היום שלי', 5, [
+    ['def', 'פעולות של יום רגיל', '<p>get up לקום · brush my teeth לצחצח שיניים · have breakfast לאכול ארוחת בוקר · go to school · do homework · go to bed ללכת לישון</p>'],
+  ], [
+    PQ('סדרו את היום לפי הסדר.', ord(['get up', 'have breakfast', 'go to school', 'go to bed']), 'קמים, אוכלים, הולכים לבית הספר, ובסוף הולכים לישון.', 'מה הסדר ההגיוני של הפעולות ביום.', 'היום מתחיל ב-get up (לקום). אחר כך breakfast (ארוחת בוקר), אחר כך school, והיום נגמר ב-go to bed.', 'להחליף בין get up (לקום) ל-go to bed (ללכת לישון).'),
+    SQ('I ___ my teeth every morning.', ['brush', 'have', 'go'], 0, 'brush my teeth = לצחצח שיניים.', 'איזה פועל הולך עם teeth.', 'teeth הן שיניים, ושיניים מצחצחים: brush. הפועל have הולך עם breakfast, ו-go הולך עם to school.', 'לבחור have, כי "יש לי שיניים". כאן מדובר בפעולה של הבוקר.'),
+  ]),
+  SS('at', 'at, in, on', 5, [
+    ['thm', 'שלוש מילים לזמן', '<p><b>at</b> לפני שעה: at seven o\'clock. · <b>in</b> לפני חלק של היום: in the morning, in the evening. · <b>on</b> לפני יום: on Sunday.</p><p>יוצא דופן: at night.</p>'],
+  ], [
+    PQ('מיינו: at או in?', srt(['at', 'in'], [["eight o'clock", 0], ['the morning', 1], ['half past two', 0], ['the afternoon', 1], ['night', 0]]), 'שעה ולילה: at. חלק של היום: in.', 'איזו מילת יחס מתאימה לכל ביטוי זמן.', "כל מה שהוא שעה מדויקת מקבל at. morning ו-afternoon הם חלקים של היום, והם מקבלים in the. את at night זוכרים בעל פה.", 'לכתוב in night. זה היוצא מן הכלל.'),
+    PQ('השלימו: I get up ___ seven ___ the morning.', fl('I get up ___ seven ___ the morning.', ['at', 'in'], ['on']), 'at seven, in the morning.', 'אילו מילות יחס חסרות.', 'seven היא שעה, אז at seven. the morning הוא חלק של היום, אז in the morning.', 'לשים on. את on שומרים לימים: on Monday.'),
+  ]),
+]);
+
+U('e_en_adj', 'bigger, the biggest: משווים 📏', 'בסוף השיעור תדעו להשוות בין שני דברים, ולומר מי הכי גדול, הכי מהיר והכי טוב.', [
+  SS('er', 'יותר: er + than', 5, [
+    ['thm', 'משווים שניים', tip + '<p>לתואר קצר מוסיפים er, ואחריו than (מ-): tall → taller. Dan is taller <b>than</b> Tom.</p><p>big → bigger (מכפילים את האות האחרונה). happy → happier (y הופכת ל-i).</p>'],
+  ], [
+    SQ('An elephant is ___ than a cat.', ['big', 'bigger', 'biggest'], 1, 'משווים שניים: bigger than.', 'איזו צורה של big באה לפני than.', 'המילה than אומרת שמשווים בין שני דברים, ואז צריך את הצורה עם er: bigger.', 'להשאיר big בלי סיומת.', null, pcs(['🐘', 'elephant'], ['🐈', 'cat'])),
+    PQ('כתבו את הצורה המשווה של fast.', wd('faster', 'fast →'), 'fast + er = faster.', 'איך אומרים "יותר מהיר".', 'fast היא מילה קצרה, אז מוסיפים לה er: faster. A car is faster than a bike.', 'לכתוב more fast. את more שומרים למילים ארוכות, כמו more beautiful.'),
+  ]),
+  SS('est', 'הכי: the + est', 5, [
+    ['thm', 'אחד מתוך כולם', '<p>כשמשווים לכולם: the + est. tall → the tallest. The giraffe is <b>the tallest</b> animal.</p>'],
+    ['trap', 'יוצאים מן הכלל', '<p>good → better → the best. &nbsp; bad → worse → the worst.</p>'],
+  ], [
+    PQ('סדרו מהחזק לחלש: "הכי גדול", "יותר גדול", "גדול".', ord(['the biggest', 'bigger', 'big'], 'הקישו לפי הסדר: מהכי גדול ועד הרגיל.'), 'the biggest, bigger, big.', 'מה הסדר מהצורה החזקה ביותר לצורה הרגילה.', 'the biggest היא "הכי גדול", החזקה מכולן. bigger היא "יותר גדול". big היא הצורה הרגילה.', 'לחשוב ש-bigger חזקה יותר מ-the biggest.'),
+    SQ('Maya is the ___ singer in the class.', ['good', 'better', 'best'], 2, 'the best = הכי טובה.', 'איזו צורה של good באה אחרי the.', 'אחרי the באה הצורה של "הכי". ל-good יש צורות מיוחדות: good, better, the best.', 'לכתוב the goodest. המילה הזאת לא קיימת.'),
+  ]),
+  SS('more', 'מילים ארוכות', 4, [
+    ['thm', 'more ו-the most', '<p>למילה ארוכה לא מוסיפים er. שמים לפניה more או the most:</p><p>beautiful → more beautiful → the most beautiful. · interesting → more interesting.</p>'],
+  ], [
+    PQ('מיינו: er או more?', srt(['מוסיפים er', 'שמים more'], [['tall', 0], ['beautiful', 1], ['small', 0], ['interesting', 1], ['old', 0], ['expensive', 1]]), 'קצרות: er. ארוכות: more.', 'אילו תארים מקבלים er ואילו מקבלים more.', 'סופרים הברות. tall, small ו-old קצרות (הברה אחת), אז er. beautiful, interesting ו-expensive ארוכות (שלוש הברות ומעלה), אז more.', 'לכתוב beautifuler. למילה ארוכה לא מדביקים er.'),
+    SQ('This book is ___ than that film.', ['more interesting', 'interestinger', 'the most interesting'], 0, 'מילה ארוכה + than: more interesting.', 'איך משווים עם תואר ארוך.', 'יש than, אז משווים שני דברים. interesting ארוכה, אז שמים more לפניה ולא מוסיפים er.', 'לבחור the most. אותה צורה שייכת להשוואה מול כולם, בלי than.'),
+  ]),
+]);
+
+U('e_en_some', 'some, any, How many? כמה יש 🛒', 'בסוף השיעור תדעו מה אפשר לספור ומה לא, ותשתמשו ב-some, any, How many ו-How much.', [
+  SS('count', 'סופרים או לא סופרים', 5, [
+    ['idea', 'שני סוגים של מילים', tip + '<p><b>אפשר לספור:</b> an apple, two apples, three eggs.</p><p><b>אי אפשר לספור:</b> water, milk, rice, bread, sugar, money. אין להן רבים ואין לפניהן a.</p>'],
+  ], [
+    PQ('מיינו: אפשר לספור או אי אפשר?', srt(['סופרים 1, 2, 3', 'לא סופרים'], [['apples', 0], ['water', 1], ['eggs', 0], ['milk', 1], ['bananas', 0], ['rice', 1]]), 'נוזלים וגרגרים לא סופרים.', 'אילו מילים אפשר לספור.', 'מנסים לומר "שלושה": three apples נשמע טוב. three waters לא נשמע טוב. נוזלים (water, milk) וגרגרים קטנים (rice) לא סופרים.', 'לחשוב ש-rice נספר, כי יש בו הרבה גרגרים. באנגלית אורז הוא "כמות".'),
+    SQ('איזה משפט נכון?', ['I want a water', 'I want some water', 'I want two waters'], 1, 'water לא נספר: some water.', 'איך מבקשים מים.', 'מים אי אפשר לספור, ולכן אין לפניהם a ואין להם s. שמים some: קצת מים.', 'לכתוב a water, כמו a book.'),
+  ]),
+  SS('some', 'some ו-any', 5, [
+    ['thm', 'הכלל', "<p><b>some</b> במשפט חיובי: I have some bread.</p><p><b>any</b> בשלילה ובשאלה: I don't have any bread. Do you have any eggs?</p>"],
+  ], [
+    PQ("השלימו: We have ___ milk, but we don't have ___ eggs.", fl("We have ___ milk, but we don't have ___ eggs.", ['some', 'any'], ['a']), "some milk, any eggs.", 'איפה שמים some ואיפה any.', "החלק הראשון חיובי (We have), אז some. בחלק השני יש don't, כלומר שלילה, אז any.", 'לשים some בשני המקומות.'),
+    SQ('Do you have ___ brothers?', ['some', 'any', 'a'], 1, 'בשאלה: any.', 'איזו מילה מתאימה בשאלה.', 'המשפט מתחיל ב-Do ונגמר בסימן שאלה, אז זו שאלה, ובשאלה שמים any.', 'לבחור a. המילה brothers ברבים, ו-a באה רק לפני יחיד.'),
+  ]),
+  SS('how', 'How many / How much', 5, [
+    ['thm', 'כמה?', '<p><b>How many</b> לדברים שסופרים: How many apples?</p><p><b>How much</b> לדברים שלא סופרים, וגם למחיר: How much water? How much is it?</p>'],
+  ], [
+    PQ('מיינו: How many או How much?', srt(['How many', 'How much'], [['books', 0], ['sugar', 1], ['children', 0], ['money', 1], ['pencils', 0]]), 'סופרים: many. לא סופרים: much.', 'איזו מילת שאלה מתאימה לכל דבר.', 'books, children ו-pencils אפשר לספור, אז How many. sugar ו-money הם כמות, אז How much.', 'לכתוב How many money. כסף באנגלית לא נספר (סופרים שקלים, לא "כספים").'),
+    SQ('___ is this T-shirt? — 40 shekels.', ['How many', 'How much', 'How old'], 1, 'למחיר: How much.', 'איך שואלים כמה עולה משהו.', 'התשובה היא מחיר (40 שקלים), ועל מחיר שואלים תמיד How much. How old שואלת על גיל.', 'לבחור How many כי בתשובה יש מספר.', null, pcs(['👕', '40 ₪'])),
+  ]),
+]);
+
+/* ---------- כיתה ו׳ ---------- */
+U('f_en_future', 'Future: מה יהיה מחר 🔮', 'בסוף השיעור תדעו לדבר על העתיד עם will ועם be going to, ולשאול מה יקרה.', [
+  SS('will', 'will', 5, [
+    ['thm', 'will + פועל', tip + "<p>will לא משתנה: I will, she will, they will. אחריו בא פועל בצורתו הרגילה.</p><p>It will rain tomorrow. (מחר ירד גשם.) קיצור: I'll, she'll. שלילה: won't = will not.</p>"],
+  ], [
+    SQ('Tomorrow we ___ visit Grandma.', ['will', 'wills', 'are'], 0, 'will לא משתנה.', 'איזו מילה מעבירה את המשפט לעתיד.', 'Tomorrow (מחר) אומרת שזה עתיד. will מתאימה לכל גוף, ואחריה הפועל נשאר רגיל: will visit.', 'להוסיף s ל-will, או לבחור are. are צריכה אחריה פועל עם ing.'),
+    PQ("סדרו: \"היא לא תבוא למסיבה\".", ord(['She', "won't", 'come', 'to', 'the', 'party']), "She won't come to the party.", 'איך בונים משפט שלילי בעתיד.', "הנושא ראשון: She. אחריו won't (לא, בעתיד), אחריו הפועל הרגיל come, ובסוף לאן: to the party.", "לכתוב She won't comes. אחרי won't הפועל בלי s."),
+  ]),
+  SS('going', 'be going to', 5, [
+    ['thm', 'תוכנית שכבר החלטנו עליה', "<p>am / is / are + going to + פועל: I am going to play football on Friday.</p><p>משתמשים בזה כשיש תוכנית: כבר החלטתי.</p>"],
+  ], [
+    PQ('השלימו: They ___ going ___ watch a film.', fl('They ___ going ___ watch a film.', ['are', 'to'], ['is', 'will']), 'They are going to watch a film.', 'אילו שתי מילים חסרות.', 'הנושא They מקבל are. אחרי going באה תמיד to, ורק אז הפועל: going to watch.', 'לשכוח את to ולכתוב going watch, או לכתוב is עם They.'),
+    SQ('איזה משפט מתאר תוכנית שכבר נקבעה?', ['I am going to visit my aunt on Sunday.', 'I visit my aunt every Sunday.', 'I visited my aunt.'], 0, 'going to = תוכנית לעתיד.', 'איזה משפט מדבר על תוכנית לעתיד.', 'going to visit אומר שיש תוכנית לבקר. every Sunday הוא הרגל (הווה). visited עם ed הוא עבר.', 'לבחור את המשפט עם every Sunday. הוא מתאר מה שקורה כל שבוע, לא תוכנית.'),
+  ]),
+  SS('ask', 'שואלים על העתיד', 4, [
+    ['idea', 'will קופצת להתחלה', "<p>Will it rain? — Yes, it will. / No, it won't.</p><p>What will you do tomorrow? Where are you going to go?</p>"],
+  ], [
+    PQ('סדרו את השאלה: "האם ירד שלג מחר?"', ord(['Will', 'it', 'snow', 'tomorrow?']), 'Will it snow tomorrow?', 'איך שואלים שאלה בעתיד.', 'במשפט רגיל: It will snow tomorrow. בשאלה will עוברת להתחלה: Will it snow tomorrow?', 'להשאיר את will באמצע: It will snow tomorrow?'),
+    SQ('Will you come to my birthday? —', ['Yes, I do.', 'Yes, I will.', 'Yes, I am.'], 1, 'עונים באותה מילה: will.', 'מה התשובה הקצרה לשאלה עם will.', 'בתשובה קצרה חוזרים על מילת העזר של השאלה. שאלו עם Will, אז עונים Yes, I will.', 'לענות Yes, I do. do שייכת לשאלות שמתחילות ב-Do.'),
+  ]),
+]);
+
+U('f_en_must', 'must, have to, should: חוקים ועצות 🚦', 'בסוף השיעור תדעו לומר מה חייבים, מה אסור ומה כדאי לעשות.', [
+  SS('must', 'must ו-mustn\'t', 5, [
+    ['thm', 'חובה ואיסור', tip + "<p>must = חייבים: You must wear a helmet. (חייבים לחבוש קסדה.)</p><p>mustn't = אסור: You mustn't run in the classroom.</p><p>אחרי must הפועל רגיל, בלי to ובלי s.</p>"],
+  ], [
+    PQ("מיינו את חוקי הכיתה: must או mustn't?", srt(['You must', "You mustn't"], [['listen to the teacher', 0], ['eat in the lesson', 1], ['do your homework', 0], ['hit your friends', 1], ['be quiet', 0]]), 'מה שצריך: must. מה שאסור: mustn\'t.', 'מה חייבים לעשות בכיתה ומה אסור.', "שואלים על כל דבר אם הוא טוב בכיתה. להקשיב, להכין שיעורים ולהיות בשקט הם חובה: must. לאכול בשיעור ולהרביץ אסור: mustn't.", "לחשוב ש-mustn't פירושו \"לא חייבים\". הפירוש שלו הוא אסור."),
+    SQ('🚦🔴 You ___ stop at a red light.', ["mustn't", 'must', 'can'], 1, 'ברמזור אדום חייבים לעצור.', 'מה החוק ברמזור אדום.', 'אדום אומר לעצור, וזו חובה: must stop. המילה can אומרת רק "אפשר", וזה חלש מדי לחוק.', "לבחור mustn't. אז היה יוצא שאסור לעצור.", null, pcs(['🚦', 'red light'])),
+  ]),
+  SS('have', 'have to ו-don\'t have to', 5, [
+    ['thm', 'צריך, ולא חייב', "<p>have to = צריך: I have to get up early. She <b>has</b> to study.</p><p>don't have to = לא חייבים (אבל מותר): On Saturday I don't have to get up early.</p>"],
+  ], [
+    SQ("It's Saturday. You ___ go to school.", ["mustn't", "don't have to", 'have to'], 1, 'בשבת אין לימודים, אז לא חייבים.', 'איזה ביטוי מתאים ליום חופשי.', "בשבת אין בית ספר, אבל זה לא אסור ללכת לשם, פשוט לא צריך. don't have to אומר בדיוק את זה.", "לבחור mustn't, שאומר שאסור. לא חייבים ואסור הם שני דברים שונים."),
+    PQ('השלימו: My brother ___ to walk the dog every day.', fl('My brother ___ to walk the dog every day.', 'has', ['have', 'must']), 'He has to.', 'איזו צורה של have מתאימה ל-My brother.', 'My brother הוא "הוא" (he), ועם he, she, it כותבים has: has to walk.', 'לכתוב have. עם he ו-she הצורה היא has. must לא מתאימה, כי אחריה לא באה to.'),
+  ]),
+  SS('should', 'should: עצה', 4, [
+    ['thm', 'כדאי', "<p>should = כדאי: You should drink water. · shouldn't = לא כדאי: You shouldn't eat a lot of candy.</p>"],
+  ], [
+    SQ('I have a test tomorrow. — You ___ go to bed early.', ['should', "shouldn't", "mustn't"], 0, 'עצה טובה: should.', 'איזו עצה נותנים לפני מבחן.', 'לפני מבחן כדאי לישון טוב. זו עצה ולא חוק, אז should: כדאי לך.', "לבחור shouldn't, ואז העצה יוצאת הפוכה."),
+    PQ('חברו כל בעיה לעצה שלה.', mt([["I'm tired", 'You should sleep'], ["I'm thirsty", 'You should drink water'], ["I'm cold", 'You should wear a coat']]), 'עייף: לישון. צמא: לשתות. קר: מעיל.', 'איזו עצה מתאימה לכל בעיה.', 'tired זה עייף, אז sleep. thirsty זה צמא, אז drink water. cold זה קר, אז wear a coat (ללבוש מעיל).', 'לבלבל בין thirsty (צמא) ל-tired (עייף).'),
+  ]),
+]);
+
+U('f_en_write', 'כותבים פסקה ✍️', 'בסוף השיעור תדעו לחבר משפטים עם and, but, because, so, לשים אות גדולה ונקודה, ולבנות פסקה קצרה.', [
+  SS('link', 'מילות קישור', 5, [
+    ['def', 'ארבע מילים שמחברות', tip + '<p><b>and</b> = ו (מוסיפים). <b>but</b> = אבל (הפוך). <b>because</b> = כי (סיבה). <b>so</b> = אז, ולכן (תוצאה).</p>'],
+    ['ex', '', '<p>I like dogs <b>and</b> cats. · I like dogs, <b>but</b> I don\'t like snakes. · I am happy <b>because</b> it is my birthday. · It was cold, <b>so</b> I took a coat.</p>'],
+  ], [
+    SQ('I stayed at home ___ I was sick.', ['but', 'because', 'so'], 1, 'because נותנת סיבה.', 'איזו מילה מקשרת בין הפעולה לסיבה שלה.', 'שואלים: למה נשארתי בבית? כי הייתי חולה. החלק השני הוא הסיבה, והמילה לסיבה היא because.', 'לבחור so. עם so הסיבה באה קודם: I was sick, so I stayed at home.'),
+    PQ('השלימו: I wanted to play outside, ___ it was raining, ___ I played at home.', fl('I wanted to play outside, ___ it was raining, ___ I played at home.', ['but', 'so'], ['because']), 'but (אבל ירד גשם), so (אז שיחקתי בבית).', 'אילו מילות קישור חסרות.', 'רציתי לשחק בחוץ, ואז בא משהו הפוך: ירד גשם. זה but. התוצאה: שיחקתי בבית. זה so.', 'לשים because במקום so. because מציגה סיבה, לא תוצאה.'),
+  ]),
+  SS('caps', 'אות גדולה ונקודה', 4, [
+    ['thm', 'מתי אות גדולה', '<p>בתחילת כל משפט · בשמות של אנשים ומקומות: Dana, Haifa, Israel · בימים ובחודשים: Monday, May · במילה I (אני), תמיד.</p><p>משפט נגמר בנקודה, ושאלה נגמרת בסימן שאלה.</p>'],
+  ], [
+    PQ('הקישו על כל המילים שצריכות אות גדולה.', flow('on sunday i went to haifa with my friend tom', [0, 1, 2, 5, 9], 'הקישו על כל מילה שצריכה להתחיל באות גדולה.'), 'On, Sunday, I, Haifa, Tom.', 'אילו מילים במשפט כותבים באות גדולה.', 'עוברים על הרשימה: המילה הראשונה במשפט (On), יום (Sunday), המילה I, מקום (Haifa) ושם של אדם (Tom).', 'לשכוח את I. המילה I גדולה תמיד, גם באמצע משפט.'),
+    SQ('איזה משפט כתוב נכון?', ['my sister lives in london.', 'My sister lives in London.', 'My Sister Lives In London.'], 1, 'אות גדולה בתחילת המשפט ובשם העיר.', 'איפה שמים אותיות גדולות.', 'רק שתי מילים צריכות אות גדולה: המילה הראשונה (My) ושם העיר (London). המילים sister, lives ו-in רגילות.', 'לכתוב כל מילה באות גדולה.'),
+  ]),
+  SS('para', 'בונים פסקה', 5, [
+    ['recipe', 'שלושה חלקים', '<ol><li><b>משפט פתיחה:</b> על מה כותבים. My favorite animal is the dolphin.</li><li><b>שניים או שלושה משפטי פירוט:</b> Dolphins are very smart. They live in the sea and eat fish.</li><li><b>משפט סיום:</b> I love dolphins because they are friendly.</li></ol>'],
+  ], [
+    PQ('סדרו את המשפטים לפסקה.', ord(['My best friend is Noa.', 'She is ten years old.', 'We play basketball every Friday.', 'I am happy that she is my friend.'], 'הקישו לפי הסדר: פתיחה, שני משפטי פירוט, סיום.'), 'פתיחה, פירוט, סיום.', 'מה הסדר הנכון של המשפטים בפסקה.', 'הפתיחה אומרת על מי כותבים: My best friend is Noa. אחריה פרטים: הגיל, ומה עושים יחד. המשפט עם I am happy מסכם, ולכן הוא אחרון.', 'לפתוח בפרט (She is ten) לפני שהקורא יודע על מי מדובר.'),
+    SQ('איזה משפט מתאים לסיים פסקה על חופשה באילת?', ['Eilat is a city.', 'It was the best holiday of my life.', 'We went by bus.'], 1, 'משפט סיום מסכם ומביע דעה.', 'איזה משפט מסכם פסקה.', 'משפט סיום מסכם ואומר מה הרגשתי. "זו הייתה החופשה הכי טובה בחיי" מסכם. שני האחרים הם פרטים שמתאימים לאמצע.', 'לסיים בעוד פרט, והפסקה נשארת בלי סוף.'),
+  ]),
+]);
+})();
+
+</script>
+<script>
+/* ---- s_en3.js ---- */
+/* ===== אנגלית: מכונת התרגילים, מבחנים לדוגמה ודף סיכום ===== */
+(() => {
+const VOC = [['🐱', 'cat', 'חתול'], ['🐶', 'dog', 'כלב'], ['🐟', 'fish', 'דג'], ['🐦', 'bird', 'ציפור'], ['🐴', 'horse', 'סוס'], ['🐄', 'cow', 'פרה'], ['🐘', 'elephant', 'פיל'], ['🦁', 'lion', 'אריה'], ['🐒', 'monkey', 'קוף'],
+  ['🍎', 'apple', 'תפוח'], ['🍌', 'banana', 'בננה'], ['🍞', 'bread', 'לחם'], ['🥚', 'egg', 'ביצה'], ['🥛', 'milk', 'חלב'], ['💧', 'water', 'מים'], ['🧀', 'cheese', 'גבינה'], ['🍕', 'pizza', 'פיצה'],
+  ['📖', 'book', 'ספר'], ['✏️', 'pencil', 'עיפרון'], ['🎒', 'bag', 'תיק'], ['🪑', 'chair', 'כיסא'], ['🚪', 'door', 'דלת'], ['🏠', 'house', 'בית'], ['🚗', 'car', 'מכונית'], ['🚌', 'bus', 'אוטובוס'], ['🚲', 'bike', 'אופניים'],
+  ['☀️', 'sun', 'שמש'], ['🌙', 'moon', 'ירח'], ['⭐', 'star', 'כוכב'], ['🌳', 'tree', 'עץ'], ['🌸', 'flower', 'פרח'], ['🌧️', 'rain', 'גשם'],
+  ['👕', 'shirt', 'חולצה'], ['👟', 'shoes', 'נעליים'], ['🧢', 'hat', 'כובע'], ['⚽', 'ball', 'כדור'], ['🛏️', 'bed', 'מיטה'], ['⏰', 'clock', 'שעון'], ['👁️', 'eye', 'עין'], ['✋', 'hand', 'יד'], ['👂', 'ear', 'אוזן'], ['🦷', 'tooth', 'שן']];
+const words = () => VOC.map(v => v[1]);
+const hear = (w) => sayBtn(w, 'שמעו שוב');
+
+sjGen('en', 'cd', 'pic', 'מה בתמונה?', VOC, { q: () => 'איך אומרים את זה באנגלית?', a: (r) => r[1], pic: (r) => pcs([r[0], '?', 1]),
+  steps: (r) => [`בתמונה: <b>${r[2]}</b> ${r[0]}.`, `באנגלית אומרים <b>${r[1]}</b>. ${hear(r[1])}`, `אומרים את המילה בקול שלוש פעמים: ${r[1]}, ${r[1]}, ${r[1]}.`] });
+sjGen('en', 'cde', 'hear', 'שומעים ובוחרים', VOC, { q: (r) => canSay() ? `${sayBtn(r[1])} איזו מילה שמעתם?` : `איך אומרים "${r[2]}" באנגלית?`, a: (r) => r[1],
+  steps: (r) => [`המילה היא <b>${r[1]}</b>, ובעברית: ${r[2]} ${r[0]}.`, `מקשיבים לצליל הראשון: המילה מתחילה באות ${r[1][0].toUpperCase()}.`] });
+sjGen('en', 'cd', 'first', 'האות הראשונה', VOC, { q: (r) => `איזו אות חסרה? ${r[0]} &nbsp; <b>_${r[1].slice(1)}</b>`, a: (r) => r[1][0], wrong: () => 'abcdefghlmprstw'.split(''),
+  steps: (r) => [`בתמונה: ${r[2]}, ובאנגלית ${r[1]}. ${hear(r[1])}`, `אומרים את המילה לאט ומקשיבים לצליל הראשון. האות שעושה אותו היא <b>${r[1][0]}</b>.`] });
+sjGen('en', 'de', 'heb', 'מה הפירוש?', VOC, { q: (r) => `מה הפירוש של המילה ${r[1]}?`, a: (r) => r[2],
+  steps: (r) => [`${r[1]} = <b>${r[2]}</b> ${r[0]}`, `כדי לזכור, מדמיינים את הציור ואומרים את המילה בקול.`] });
+const NUM = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'].map((w, i) => [w, String(i + 1)]);
+sjGen('en', 'c', 'num', 'מספרים במילים', NUM, { q: (r) => `איזה מספר הוא ${r[0]}?`, a: (r) => r[1],
+  steps: (r) => [`סופרים מ-one עד שמגיעים ל-${r[0]}.`, +r[1] > 12 ? `המילה נגמרת ב-teen, כלומר "ועוד עשר": ${+r[1] - 10} ועוד 10 הם ${r[1]}.` : `${r[0]} הוא <b>${r[1]}</b>.`] });
+
+const BE = [['I', 'am', 'happy'], ['She', 'is', 'my sister'], ['They', 'are', 'friends'], ['We', 'are', 'in the classroom'], ['He', 'is', 'ten years old'], ['You', 'are', 'my best friend'], ['The dog', 'is', 'big'], ['Dan and Tom', 'are', 'brothers'], ['It', 'is', 'a red ball'], ['My parents', 'are', 'at home'], ['Maya', 'is', 'a good singer'], ['The books', 'are', 'on the table']];
+sjGen('en', 'd', 'be', 'am / is / are', BE, { q: (r) => `${r[0]} ___ ${r[2]}.`, a: (r) => r[1], wrong: () => ['am', 'is', 'are'],
+  steps: (r) => [`מי הנושא? <b>${r[0]}</b>.`, r[1] === 'am' ? 'רק I מקבל am.' : r[1] === 'is' ? 'זה אחד או אחת (he, she, it), ולכן is.' : 'אלה שניים ומעלה, או you, ולכן are.', `המשפט המלא: ${r[0]} ${r[1]} ${r[2]}.`] });
+const HV = [['I', 'have', 'a dog'], ['She', 'has', 'long hair'], ['We', 'have', 'a big house'], ['He', 'has', 'two brothers'], ['They', 'have', 'a new car'], ['My cat', 'has', 'green eyes'], ['You', 'have', 'a nice bag'], ['Dana', 'has', 'a red bike'], ['My friends', 'have', 'a ball'], ['The bird', 'has', 'two wings']];
+sjGen('en', 'd', 'have', 'have / has', HV, { q: (r) => `${r[0]} ___ ${r[2]}.`, a: (r) => r[1], wrong: () => ['have', 'has', 'is'],
+  steps: (r) => [`מי הנושא? <b>${r[0]}</b>.`, r[1] === 'has' ? 'זה he, she או it (אחד, ולא אני או אתה), ולכן has.' : 'עם I, you, we, they כותבים have.', `המשפט המלא: ${r[0]} ${r[1]} ${r[2]}.`] });
+const AN = [['apple', 'an'], ['book', 'a'], ['egg', 'an'], ['dog', 'a'], ['orange', 'an'], ['umbrella', 'an'], ['table', 'a'], ['elephant', 'an'], ['pencil', 'a'], ['ice cream', 'an'], ['chair', 'a'], ['octopus', 'an'], ['girl', 'a'], ['ant', 'an']];
+sjGen('en', 'd', 'an', 'a או an', AN, { q: (r) => `___ ${r[0]}`, a: (r) => r[1], wrong: () => ['a', 'an'],
+  steps: (r) => [`מסתכלים על האות הראשונה של ${r[0]}: <b>${r[0][0]}</b>.`, r[1] === 'an' ? 'זו אחת מאותיות הניקוד a, e, i, o, u, ולכן an.' : 'זו לא אות ניקוד, ולכן a.'] });
+const PLU = [['cat', 'cats', 'מוסיפים s'], ['box', 'boxes', 'אחרי x מוסיפים es'], ['baby', 'babies', 'y אחרי עיצור הופכת ל-ies'], ['bus', 'buses', 'אחרי s מוסיפים es'], ['toy', 'toys', 'y אחרי אות ניקוד נשארת, ומוסיפים s'], ['child', 'children', 'זו צורה מיוחדת שזוכרים בעל פה'], ['man', 'men', 'זו צורה מיוחדת שזוכרים בעל פה'], ['foot', 'feet', 'זו צורה מיוחדת שזוכרים בעל פה'], ['dish', 'dishes', 'אחרי sh מוסיפים es'], ['story', 'stories', 'y אחרי עיצור הופכת ל-ies'], ['tooth', 'teeth', 'זו צורה מיוחדת שזוכרים בעל פה'], ['watch', 'watches', 'אחרי ch מוסיפים es']];
+sjGen('en', 'd', 'plural', 'אחד והרבה', PLU, { q: (r) => `one ${r[0]} → two ___`, a: (r) => r[1], wrong: (r) => [r[0] + 's', r[0] + 'es', r[0].slice(0, -1) + 'ies', r[0] + 'en'],
+  steps: (r) => [`המילה ביחיד: ${r[0]}.`, `${r[2]}.`, `ברבים: <b>${r[1]}</b>.`] });
+
+const PS = [['He', 'play', 'plays', 'football'], ['They', 'play', 'plays', 'football'], ['She', 'watch', 'watches', 'TV'], ['I', 'go', 'goes', 'to school'], ['My dad', 'go', 'goes', 'to work'], ['We', 'like', 'likes', 'pizza'], ['Dana', 'study', 'studies', 'English'], ['The baby', 'cry', 'cries', 'at night'], ['You', 'read', 'reads', 'books'], ['My sister', 'brush', 'brushes', 'her teeth'], ['Tom and I', 'walk', 'walks', 'to school'], ['The cat', 'sleep', 'sleeps', 'on my bed']];
+const third = (s) => !/^(I|You|We|They|Tom and I)$/.test(s);
+sjGen('en', 'e', 'ps', 'Present Simple', PS, { q: (r) => `${r[0]} ___ ${r[3]} every day.`, a: (r) => third(r[0]) ? r[2] : r[1], wrong: (r) => [r[1], r[2], r[1] + 'ing'],
+  steps: (r) => [`מי הנושא? <b>${r[0]}</b>.`, third(r[0]) ? `זה he, she או it, ולכן הפועל מקבל s (או es): ${r[2]}.` : `עם I, you, we, they הפועל נשאר בלי s: ${r[1]}.`, `every day אומר שזה קורה תמיד, ולכן Present Simple.`] });
+const ING = [['play', 'playing', 'מוסיפים ing'], ['run', 'running', 'מילה קצרה שנגמרת בעיצור אחרי אות ניקוד אחת: מכפילים את העיצור'], ['write', 'writing', 'e בסוף נופלת'], ['swim', 'swimming', 'מכפילים את העיצור האחרון'], ['make', 'making', 'e בסוף נופלת'], ['read', 'reading', 'מוסיפים ing'], ['sit', 'sitting', 'מכפילים את העיצור האחרון'], ['dance', 'dancing', 'e בסוף נופלת'], ['eat', 'eating', 'מוסיפים ing'], ['come', 'coming', 'e בסוף נופלת'], ['stop', 'stopping', 'מכפילים את העיצור האחרון'], ['ride', 'riding', 'e בסוף נופלת']];
+sjGen('en', 'e', 'ing', 'מוסיפים ing', ING, { q: (r) => `${r[0]} + ing = ?`, a: (r) => r[1], wrong: (r) => [r[0] + 'ing', r[0] + r[0].slice(-1) + 'ing', r[0].slice(0, -1) + 'ing', r[0] + 'eing'],
+  steps: (r) => [`הפועל: ${r[0]}.`, `${r[2]}.`, `יוצא: <b>${r[1]}</b>.`] });
+const TM = [["seven o'clock", 'at'], ['Monday', 'on'], ['the morning', 'in'], ['night', 'at'], ['July', 'in'], ['Friday', 'on'], ['half past three', 'at'], ['the evening', 'in'], ['my birthday', 'on'], ['summer', 'in'], ['the afternoon', 'in'], ['Saturday', 'on'], ["ten o'clock", 'at']];
+sjGen('en', 'e', 'time', 'at, in, on', TM, { q: (r) => `___ ${r[0]}`, a: (r) => r[1], wrong: () => ['at', 'in', 'on'],
+  steps: (r) => [r[1] === 'at' ? 'שעה מדויקת מקבלת at. גם night: at night.' : r[1] === 'on' ? 'יום בשבוע או יום מיוחד מקבל on.' : 'חלק של היום, חודש או עונה מקבלים in.', `לכן: <b>${r[1]} ${r[0]}</b>.`] });
+const CMP = [['big', 'bigger'], ['tall', 'taller'], ['happy', 'happier'], ['good', 'better'], ['bad', 'worse'], ['small', 'smaller'], ['fast', 'faster'], ['hot', 'hotter'], ['beautiful', 'more beautiful'], ['interesting', 'more interesting'], ['easy', 'easier'], ['long', 'longer'], ['funny', 'funnier'], ['expensive', 'more expensive']];
+sjGen('en', 'ef', 'cmp', 'יותר: bigger', CMP, { q: (r) => `${r[0]} → ___ than`, a: (r) => r[1], wrong: (r) => [r[0] + 'er', 'more ' + r[0], r[0] + r[0].slice(-1) + 'er', r[0].slice(0, -1) + 'ier'],
+  steps: (r) => [`התואר: ${r[0]}.`, /^more/.test(r[1]) ? 'זו מילה ארוכה, ולכן שמים לפניה more ולא מוסיפים er.' : /^(better|worse)$/.test(r[1]) ? 'זו צורה מיוחדת שזוכרים בעל פה: good, better, the best. bad, worse, the worst.' : /ier$/.test(r[1]) ? 'ה-y בסוף הופכת ל-i, ומוסיפים er.' : r[1].length - r[0].length === 3 ? 'מילה קצרה שנגמרת בעיצור אחרי אות ניקוד אחת: מכפילים את העיצור ומוסיפים er.' : 'מילה קצרה: מוסיפים er.', `יוצא: <b>${r[1]}</b>.`] });
+const OPP = [['big', 'small', 'גדול', 'קטן'], ['hot', 'cold', 'חם', 'קר'], ['happy', 'sad', 'שמח', 'עצוב'], ['old', 'new', 'ישן', 'חדש'], ['fast', 'slow', 'מהיר', 'איטי'], ['long', 'short', 'ארוך', 'קצר'], ['open', 'close', 'לפתוח', 'לסגור'], ['up', 'down', 'למעלה', 'למטה'], ['day', 'night', 'יום', 'לילה'], ['good', 'bad', 'טוב', 'רע'], ['easy', 'difficult', 'קל', 'קשה'], ['early', 'late', 'מוקדם', 'מאוחר'], ['clean', 'dirty', 'נקי', 'מלוכלך'], ['full', 'empty', 'מלא', 'ריק'], ['strong', 'weak', 'חזק', 'חלש']];
+sjGen('en', 'ef', 'opp', 'הפכים', OPP, { q: (r) => `מה ההפך של ${r[0]}?`, a: (r) => r[1], wrong: () => OPP.map(x => x[1]).concat(OPP.map(x => x[0])),
+  steps: (r) => [`${r[0]} = ${r[2]}.`, `ההפך של ${r[2]} הוא ${r[3]}, ובאנגלית: <b>${r[1]}</b>.`] });
+
+const PAST = [['go', 'went', 0], ['eat', 'ate', 0], ['see', 'saw', 0], ['play', 'played', 1], ['come', 'came', 0], ['have', 'had', 0], ['make', 'made', 0], ['take', 'took', 0], ['watch', 'watched', 1], ['buy', 'bought', 0], ['write', 'wrote', 0], ['run', 'ran', 0], ['visit', 'visited', 1], ['drink', 'drank', 0], ['study', 'studied', 1], ['give', 'gave', 0], ['say', 'said', 0], ['stop', 'stopped', 1], ['walk', 'walked', 1], ['do', 'did', 0]];
+sjGen('en', 'f', 'past', 'Past Simple', PAST, { q: (r) => `Yesterday I ___ (${r[0]}).`, a: (r) => r[1], wrong: (r) => [r[0] + 'ed', r[0] + 'ing', r[0], r[0] + 's'],
+  steps: (r) => [`Yesterday (אתמול) אומר שזה עבר.`, r[2] ? `${r[0]} הוא פועל רגיל, ולכן מוסיפים ed (ושמים לב לכתיב): ${r[1]}.` : `${r[0]} הוא פועל לא רגיל. את העבר שלו זוכרים בעל פה: ${r[0]} → <b>${r[1]}</b>.`] });
+const WH = [['___ is your name?', 'What', 'My name is Dan.'], ['___ do you live?', 'Where', 'In Haifa.'], ['___ is your birthday?', 'When', 'In May.'], ['___ is that girl?', 'Who', 'She is my sister.'], ['___ are you sad?', 'Why', 'Because I lost my ball.'], ['___ old are you?', 'How', 'I am eleven.'], ['___ is my bag?', 'Where', 'Under the table.'], ['___ do you get up?', 'When', "At seven o'clock."], ['___ is your teacher?', 'Who', 'Mrs. Cohen.'], ['___ are you laughing?', 'Why', 'Because it is funny.'], ['___ do you eat for breakfast?', 'What', 'Bread and cheese.']];
+const WHY = { What: 'התשובה היא דבר או שם, ולכן What (מה).', Where: 'התשובה היא מקום, ולכן Where (איפה).', When: 'התשובה היא זמן, ולכן When (מתי).', Who: 'התשובה היא אדם, ולכן Who (מי).', Why: 'התשובה מתחילה ב-Because (כי), ולכן Why (למה).', How: 'How old שואלת על גיל.' };
+sjGen('en', 'f', 'wh', 'שאלות Wh', WH, { q: (r) => `${r[0]} — ${r[2]}`, a: (r) => r[1], wrong: () => ['What', 'Where', 'When', 'Who', 'Why', 'How'],
+  steps: (r) => [`קוראים קודם את התשובה: ${r[2]}`, WHY[r[1]], `השאלה המלאה: ${r[0].replace('___', r[1])}`] });
+const LNK = [['I was tired, ___ I went to bed.', 'so', 'החלק השני הוא התוצאה'], ['I like tea ___ coffee.', 'and', 'מוסיפים עוד דבר'], ['He is small, ___ he is very strong.', 'but', 'החלק השני הפוך ומפתיע'], ['She is happy ___ she got a present.', 'because', 'החלק השני הוא הסיבה'], ['It was raining, ___ we stayed at home.', 'so', 'החלק השני הוא התוצאה'], ['I wanted to come, ___ I was sick.', 'but', 'החלק השני הפוך'], ['We are late ___ the bus did not come.', 'because', 'החלק השני הוא הסיבה'], ['I have a brother ___ a sister.', 'and', 'מוסיפים עוד דבר']];
+sjGen('en', 'f', 'link', 'and, but, because, so', LNK, { q: (r) => r[0], a: (r) => r[1], wrong: () => ['and', 'but', 'because', 'so'],
+  steps: (r) => [`קוראים את שני החלקים ושואלים מה הקשר ביניהם.`, `${r[2]}, ולכן <b>${r[1]}</b>.`, `המשפט המלא: ${r[0].replace('___', r[1])}`] });
+
+/* ---------- מבחנים לדוגמה ---------- */
+const { ord, srt, mt, fl, wd } = PL;
+const X = (id, area, name, mins, qs) => EXAMS.push({ id, area, subj: 'en', order: 1, name, tag: AREAS[area].name + ' · אנגלית', mins,
+  intro: '<p>שש שאלות, כמו במבחן בכיתה. עונים, לוחצים "בדיקה" ומקבלים ציון. בכל שאלה יש הסבר ו"עדיין לא הבנתי".</p>',
+  qs: qs.map(([pts, topic, q, play, sol, deep], i) => ({ n: String(i + 1), part: 'A', pts, topic, q: enWrap(`<p>${q}</p>`), play, sol: enWrap(`<p><b>${sol}</b></p>`), deep: enWrap(deep.map(sjP).join('')) })) });
+X('en_c', 'c', 'מבחן לדוגמה באנגלית · כיתה ג׳', 30, [
+  [15, ['c_en_abc'], 'חברו כל אות גדולה לאות הקטנה שלה.', mt([['B', 'b'], ['D', 'd'], ['G', 'g'], ['Q', 'q']]), 'B b · D d · G g · Q q', ['שרים את האלף-בית ועוצרים בכל אות.', 'b ו-d דומות: ל-b הבטן מימין למקל, ול-d משמאל. g ו-q דומות: הזנב של g מתעגל שמאלה.']],
+  [15, ['c_en_words'], 'חברו כל חיה לשם שלה.', mt([['🐱', 'cat'], ['🐶', 'dog'], ['🐟', 'fish'], ['🐦', 'bird']]), 'cat · dog · fish · bird', ['cat חתול, dog כלב, fish דג, bird ציפור.', 'אם שוכחים, אומרים את המילה בקול ומקשיבים לצליל הראשון.']],
+  [15, ['c_en_numbers'], 'כתבו במילה באנגלית את המספר 7.', wd('seven'), 'seven', ['סופרים: one, two, three, four, five, six, seven.', 'כותבים s-e-v-e-n.']],
+  [20, ['c_en_greet'], 'סדרו את המשפט: "השם שלי הוא דנה".', ord(['My', 'name', 'is', 'Dana']), 'My name is Dana.', ['באנגלית הסדר הוא: My, name, is, ואז השם.', 'השם Dana מתחיל באות גדולה.']],
+  [15, ['c_en_school'], "השלימו: What's this? It's ___ book.", fl("It's ___ book.", 'a', ['an', 'two']), "It's a book.", ['ספר אחד, והמילה book לא מתחילה באות ניקוד, ולכן a.', 'an באה רק לפני a, e, i, o, u, כמו an apple.']],
+  [20, ['c_en_food'], 'מיינו: אוכלים או שותים?', srt(['אוכלים', 'שותים'], [['bread', 0], ['milk', 1], ['egg', 0], ['juice', 1], ['banana', 0], ['water', 1]]), 'אוכלים: bread, egg, banana. שותים: milk, juice, water.', ['milk חלב, juice מיץ ו-water מים הם נוזלים, אז שותים אותם.', 'bread לחם, egg ביצה ו-banana בננה אוכלים.']],
+]);
+X('en_d', 'd', 'מבחן לדוגמה באנגלית · כיתה ד׳', 35, [
+  [20, ['d_en_be'], 'השלימו: I ___ nine. My sister ___ six. We ___ happy.', fl('I ___ nine. My sister ___ six. We ___ happy.', ['am', 'is', 'are']), 'am · is · are', ['I מקבל תמיד am.', 'My sister היא she, אחת, ולכן is.', 'We הם כמה אנשים, ולכן are.']],
+  [15, ['d_en_have'], 'השלימו: Tom ___ a dog. I ___ a cat.', fl('Tom ___ a dog. I ___ a cat.', ['has', 'have']), 'has · have', ['Tom הוא he, ולכן has.', 'עם I כותבים have.']],
+  [15, ['d_en_class'], 'מיינו: a או an?', srt(['a', 'an'], [['apple', 1], ['pen', 0], ['egg', 1], ['bag', 0], ['orange', 1]]), 'an: apple, egg, orange. a: pen, bag.', ['מסתכלים על האות הראשונה. אם היא a, e, i, o, u כותבים an.', 'pen ו-bag מתחילות בעיצור, ולכן a.']],
+  [15, ['d_en_can'], 'סדרו את השאלה: "את יכולה לשחות?"', ord(['Can', 'you', 'swim?']), 'Can you swim?', ['בשאלה can עוברת לתחילת המשפט.', 'אחריה you, ואחריו הפועל בלי s ובלי to.']],
+  [15, ['d_en_days'], 'סדרו את הימים לפי הסדר.', ord(['Thursday', 'Friday', 'Saturday']), 'Thursday, Friday, Saturday.', ['Thursday חמישי, Friday שישי, Saturday שבת.', 'שרים את הימים מ-Sunday: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday.']],
+  [20, ['d_en_my'], 'סדרו: "החולצה שלו כחולה".', ord(['His', 'shirt', 'is', 'blue']), 'His shirt is blue.', ['"שלו" (של בן) היא his, והיא באה לפני הדבר: His shirt.', 'אחר כך is, ובסוף הצבע blue.']],
+]);
+X('en_e', 'e', 'מבחן לדוגמה באנגלית · כיתה ה׳', 40, [
+  [20, ['e_en_simple'], 'השלימו: Dana ___ to school every day. Her brothers ___ at home.', fl('Dana ___ to school every day. Her brothers ___ at home.', ['goes', 'stay'], ['go', 'stays']), 'goes · stay', ['Dana היא she, ולכן הפועל מקבל es: goes.', 'Her brothers הם they, ולכן הפועל בלי s: stay.']],
+  [15, ['e_en_now'], 'כתבו את הפועל עם ing: Look! The children are ___ (run).', wd('running'), 'running', ['Look! אומר שזה קורה עכשיו, ולכן be + ing.', 'run היא מילה קצרה שנגמרת בעיצור אחרי אות ניקוד אחת, ולכן מכפילים: running.']],
+  [15, ['e_en_where'], 'השלימו: There ___ a book on the table. There ___ two pens in the bag.', fl('There ___ a book on the table. There ___ two pens in the bag.', ['is', 'are']), 'is · are', ['a book הוא אחד, ולכן There is.', 'two pens הם רבים, ולכן There are.']],
+  [15, ['e_en_time'], 'מיינו: at, in או on?', srt(['at', 'in', 'on'], [["six o'clock", 0], ['the morning', 1], ['Monday', 2], ['night', 0], ['Friday', 2]]), "at: six o'clock, night. in: the morning. on: Monday, Friday.", ['שעה מקבלת at, וגם night.', 'חלק של היום מקבל in the. יום בשבוע מקבל on.']],
+  [20, ['e_en_adj'], 'כתבו את הצורה המשווה: A plane is ___ (fast) than a car.', wd('faster'), 'faster', ['than אומר שמשווים בין שני דברים.', 'fast היא מילה קצרה, ולכן מוסיפים er: faster.']],
+  [15, ['e_en_some'], 'מיינו: How many או How much?', srt(['How many', 'How much'], [['apples', 0], ['milk', 1], ['friends', 0], ['money', 1]]), 'How many: apples, friends. How much: milk, money.', ['את מה שאפשר לספור שואלים ב-How many.', 'נוזלים וכסף לא סופרים, ולכן How much.']],
+]);
+X('en_f', 'f', 'מבחן לדוגמה באנגלית · כיתה ו׳', 45, [
+  [20, ['f_en_past'], 'כתבו את הפועל בעבר: Yesterday we ___ (go) to the beach.', wd('went'), 'went', ['Yesterday אומר שזה עבר.', 'go הוא פועל לא רגיל, והעבר שלו הוא went.']],
+  [15, ['f_en_past'], 'סדרו את המשפט השלילי: "היא לא ראתה את הסרט".', ord(['She', "didn't", 'see', 'the', 'film']), "She didn't see the film.", ["בשלילה בעבר שמים didn't.", "אחרי didn't הפועל חוזר לצורת הבסיס: see ולא saw."]],
+  [15, ['f_en_wh'], 'חברו כל שאלה לתשובה שלה.', mt([['Where do you live?', 'In Tel Aviv.'], ['When is the party?', 'On Friday.'], ['Who is he?', 'My uncle.']]), 'Where: מקום. When: זמן. Who: אדם.', ['Where שואלת על מקום, והתשובה היא עיר.', 'When שואלת על זמן, והתשובה היא יום. Who שואלת על אדם.']],
+  [15, ['f_en_future'], 'השלימו: I ___ going ___ visit my grandma tomorrow.', fl('I ___ going ___ visit my grandma tomorrow.', ['am', 'to'], ['is', 'will']), 'am · to', ['עם I כותבים am going.', 'אחרי going באה to, ורק אחריה הפועל.']],
+  [15, ['f_en_must'], "מיינו: must או mustn't?", srt(['You must', "You mustn't"], [['do your homework', 0], ['cross on a red light', 1], ['wear a seat belt', 0], ['shout in the library', 1]]), "must: homework, seat belt. mustn't: red light, shout.", ["must אומר חובה, ו-mustn't אומר אסור.", 'שיעורי בית וחגורת בטיחות הם חובה. לחצות באדום ולצעוק בספרייה אסור.']],
+  [20, ['f_en_write'], 'השלימו: I was hungry, ___ I ate a sandwich. I did not eat the cake ___ I do not like chocolate.', fl('I was hungry, ___ I ate a sandwich. I did not eat the cake ___ I do not like chocolate.', ['so', 'because'], ['but']), 'so · because', ['הייתי רעב, ולכן אכלתי: זו תוצאה, so.', 'לא אכלתי את העוגה כי אני לא אוהב שוקולד: זו סיבה, because.']],
+]);
+
+/* ---------- דף סיכום ---------- */
+const e = (s) => enWrap(s);
+SHEETS.en = `<div class="sh-intro"><b>📄 דף סיכום · אנגלית כיתות ג׳–ו׳.</b> הכללים החשובים לפי כיתות.</div>` + [
+  box('c', 'כיתה ג׳ · מילים ראשונות', e('<ul><li>26 אותיות. אותיות הניקוד: a, e, i, o, u.</li><li>Hello, Good morning, Goodbye. What is your name? My name is...</li><li>How are you? I am fine. How old are you? I am nine.</li><li>one, two, three ... ten. 13–19 נגמרים ב-teen.</li><li>I like pizza. I do not like eggs. Do you like milk?</li></ul>')),
+  box('d', 'כיתה ד׳ · משפטים ראשונים', e('<ul><li><b>be:</b> I am · he / she / it is · you / we / they are.</li><li><b>have:</b> I / you / we / they have · he / she / it has.</li><li><b>a / an:</b> an לפני a, e, i, o, u.</li><li><b>רבים:</b> cats, boxes, babies. מיוחדים: children, men, feet, teeth.</li><li><b>can:</b> I can swim. She can not fly. Can you jump?</li><li>my, your, his, her. התואר לפני השם: a red hat.</li><li>on Sunday. It is sunny.</li></ul>')),
+  box('e', 'כיתה ה׳ · זמני ההווה', e('<ul><li><b>Present Simple</b> (כל יום): I play · he plays. שלילה: do not / does not play.</li><li><b>Present Progressive</b> (עכשיו): am / is / are + ing. running, writing.</li><li>There is a book. There are two books.</li><li><b>זמן:</b> at seven · in the morning · on Monday · at night.</li><li><b>השוואה:</b> big, bigger, the biggest · good, better, the best · more beautiful.</li><li>some במשפט חיובי, any בשלילה ובשאלה. How many apples? How much water?</li></ul>')),
+  box('f', 'כיתה ו׳ · עבר ועתיד', e('<ul><li><b>Past Simple:</b> played, visited. לא רגילים: went, ate, saw, had, came.</li><li>שלילה ושאלה בעבר: did not go. Did you go?</li><li><b>Wh:</b> What מה · Where איפה · When מתי · Who מי · Why למה · How איך.</li><li><b>עתיד:</b> will + פועל · am / is / are going to + פועל.</li><li>must חייבים · must not אסור · do not have to לא חייבים · should כדאי.</li><li>and ו · but אבל · because כי · so ולכן.</li><li>אות גדולה: תחילת משפט, שמות, ימים, חודשים, I.</li></ul>')),
+].join('');
 })();
 
 </script>
@@ -3751,6 +4453,297 @@ U('f_sci_cells', 'התא: אבן הבניין של החיים 🔬', 'בסוף �
   ], [
     SQ('סדרו מהקטן לגדול.', ['תא, רקמה, איבר, מערכת, גוף', 'רקמה, תא, מערכת, איבר, גוף'], 0, 'תא, רקמה, איבר, מערכת, גוף.', 'מה סדר רמות הארגון.', 'הרבה תאים דומים = רקמה. כמה רקמות יחד = איבר. כמה איברים שעובדים יחד = מערכת.', 'לשים רקמה לפני תא. התא הוא היחידה הקטנה ביותר.', ord(['תא', 'רקמה', 'איבר', 'מערכת', 'גוף'], 'הקישו מהקטן לגדול.')),
     SQ('הקיבה היא דוגמה ל...', ['תא', 'איבר', 'מערכת'], 1, 'הקיבה היא איבר במערכת העיכול.', 'לאיזו רמת ארגון שייכת הקיבה.', 'הקיבה בנויה מכמה רקמות (שריר, רירית) ועושה תפקיד מסוים. זה איבר. המערכת היא כל מערכת העיכול.', 'לבלבל בין איבר למערכת. מערכת היא קבוצת איברים.'),
+  ]),
+]);
+})();
+
+</script>
+<script>
+/* ---- s_sci2.js ---- */
+/* ===== מדע וטכנולוגיה, כיתות א׳–ו׳: עוד 13 שיעורים (תוכנית הלימודים במדע וטכנולוגיה לבית הספר היסודי) ===== */
+(() => {
+const U = (id, title, lead, sections) => SU(id, title, lead, sections);
+const { ord, srt, mt, pk, fl } = PL;
+
+/* ---------- כיתה א׳ ---------- */
+U('a_sci_animals', 'בעלי חיים סביבנו 🐾', 'בסוף השיעור תדעו במה מכוסה הגוף של בעלי חיים, איך הם זזים ואיפה הם גרים.', [
+  SS('cover', 'פרווה, נוצות וקשקשים', 4, [
+    ['idea', 'לכל חיה יש כיסוי גוף', '<p>🐶 לכלב יש <b>פרווה</b>. 🐦 לציפור יש <b>נוצות</b>. 🐟 לדג יש <b>קשקשים</b>. 🐢 לצב יש <b>שריון</b>.</p><p>הכיסוי שומר על הגוף: מחמם, מגן ועוזר לזוז.</p>'],
+  ], [
+    PQ('חברו כל חיה לכיסוי הגוף שלה.', mt([['🐱 חתול', 'פרווה'], ['🦆 ברווז', 'נוצות'], ['🐠 דג', 'קשקשים'], ['🐢 צב', 'שריון']]), 'פרווה לחתול, נוצות לברווז, קשקשים לדג, שריון לצב.', 'במה מכוסה הגוף של כל חיה.', 'חושבים איך מרגישים כשמלטפים: חתול רך ושעיר, וזו פרווה. לברווז יש נוצות כמו לכל ציפור. דג חלקלק ומכוסה קשקשים, ולצב יש בית קשה על הגב.', 'לחשוב שלברווז יש פרווה כי הוא רך. כל הציפורים מכוסות נוצות.'),
+    SQ('למה לדוב קוטב יש פרווה עבה?', ['כדי שיהיה לו חם בקור', 'כדי שיוכל לעוף', 'כדי שיהיה יפה'], 0, 'פרווה עבה שומרת על חום הגוף.', 'במה עוזרת הפרווה לדוב שחי בקרח.', 'דוב קוטב חי במקום קר מאוד. פרווה עבה היא כמו מעיל: היא לא נותנת לחום הגוף לברוח.', 'לבחור "כדי שיוכל לעוף". דובים לא עפים, ורק כנפיים עוזרות לעוף.', null, pcs(['🐻‍❄️', 'דוב קוטב'], ['❄️', 'קר מאוד'])),
+  ]),
+  SS('move', 'הולכים, עפים ושוחים', 4, [
+    ['idea', 'איבר לכל תנועה', '<p><b>רגליים</b> להליכה ולריצה. <b>כנפיים</b> לתעופה. <b>סנפירים</b> לשחייה. נחש <b>זוחל</b> בלי רגליים בכלל.</p>'],
+  ], [
+    PQ('מיינו: איך החיה זזה?', srt(['🪽 עפה', '🌊 שוחה'], [['🦅 נשר', 0], ['🐬 דולפין', 1], ['🦋 פרפר', 0], ['🐟 דג', 1], ['🐝 דבורה', 0]]), 'נשר, פרפר ודבורה עפים. דולפין ודג שוחים.', 'אילו חיות עפות ואילו שוחות.', 'שואלים על כל חיה: יש לה כנפיים? אם כן, היא עפה. יש לה סנפירים והיא חיה במים? אז היא שוחה.', 'לשים דולפין עם העפות כי הוא קופץ מעל המים. הוא שוחה בעזרת סנפירים.'),
+    SQ('איזה איבר עוזר לדג לשחות?', ['כנפיים', 'סנפירים', 'רגליים'], 1, 'סנפירים דוחפים את הדג במים.', 'באיזה איבר הדג משתמש כדי לזוז במים.', 'לדג אין רגליים ואין כנפיים. יש לו סנפירים וזנב, והוא מנענע אותם כדי לדחוף את המים ולהתקדם.', 'לבחור כנפיים. כנפיים דוחפות אוויר, וסנפירים דוחפים מים.', null, pcs(['🐟', ''])),
+  ]),
+  SS('home', 'איפה גרים', 4, [
+    ['def', 'בית גידול', '<p>המקום שבו חיה גרה, מוצאת אוכל ומגדלת גורים נקרא <b>בית גידול</b>: ים, יער, מדבר, שדה.</p>'],
+  ], [
+    PQ('חברו כל חיה לבית הגידול שלה.', mt([['🐪 גמל', 'מדבר'], ['🐙 תמנון', 'ים'], ['🐒 קוף', 'יער'], ['🐧 פינגווין', 'קרח']]), 'גמל במדבר, תמנון בים, קוף ביער, פינגווין בקרח.', 'איפה חיה כל חיה.', 'גמל מסתדר בלי מים הרבה זמן, אז הוא מתאים למדבר. תמנון חי רק במים. קוף מטפס על עצים ביער, ופינגווין חי במקום קר.', 'לשים פינגווין ביער. פינגווינים חיים באזורים קרים ליד הים.'),
+    SQ('מה יקרה לדג אם נוציא אותו מהמים לזמן רב?', ['הוא ילמד ללכת', 'הוא לא יוכל לנשום', 'שום דבר'], 1, 'דג נושם רק במים, בעזרת זימים.', 'למה דג חייב לחיות במים.', 'דג נושם בעזרת זימים, והם עובדים רק במים. מחוץ למים הוא לא מצליח לקבל חמצן. לכן בית הגידול שלו הוא המים.', 'לחשוב שכל חיה יכולה לחיות בכל מקום. כל חיה מתאימה לבית הגידול שלה.'),
+  ]),
+]);
+
+U('a_sci_body', 'הגוף שלי ובריאות 🧼', 'בסוף השיעור תכירו את חלקי הגוף ותדעו מה עוזר לגוף להיות בריא: אוכל, שינה, תנועה וניקיון.', [
+  SS('parts', 'חלקי הגוף', 4, [
+    ['def', 'מה יש בגוף', '<p>ראש, גוף, שתי ידיים ושתי רגליים. בתוך הגוף יש <b>עצמות</b> שמחזיקות אותנו, <b>שרירים</b> שמזיזים אותנו ו<b>לב</b> שפועם.</p>'],
+  ], [
+    PQ('חברו כל חלק למה שהוא עושה.', mt([['🦴 עצמות', 'מחזיקות את הגוף'], ['💪 שרירים', 'מזיזים את הגוף'], ['🫀 לב', 'מזרים דם'], ['🦷 שיניים', 'לועסות אוכל']]), 'עצמות מחזיקות, שרירים מזיזים, הלב מזרים דם, השיניים לועסות.', 'מה התפקיד של כל חלק בגוף.', 'בלי עצמות היינו רכים כמו ג׳לי, אז הן מחזיקות. כשמרימים יד, השריר מתכווץ ומזיז. הלב פועם כל הזמן ודוחף את הדם. בשיניים לועסים.', 'להחליף בין עצמות לשרירים. העצם קשה ולא זזה לבד, והשריר הוא זה שמושך אותה.'),
+    SQ('שמים יד על החזה אחרי ריצה. מה מרגישים?', ['את הלב פועם מהר', 'את העצמות זזות', 'כלום'], 0, 'אחרי ריצה הלב פועם מהר יותר.', 'מה קורה ללב אחרי מאמץ.', 'כשרצים, השרירים צריכים יותר חמצן ואוכל. הלב עובד מהר יותר כדי לשלוח אליהם דם, ואפשר להרגיש את זה ביד.', 'לחשוב שהלב פועם רק לפעמים. הוא פועם כל הזמן, גם בשינה.', null, pcs(['🏃', 'ריצה'], ['🫀', '?'])),
+  ]),
+  SS('clean', 'שומרים על ניקיון', 4, [
+    ['idea', 'חיידקים קטנים מאוד', '<p>על הידיים יש חיידקים קטנטנים שלא רואים. חלק מהם גורמים למחלות.</p><p>🧼 רוחצים ידיים במים ובסבון לפני האוכל ואחרי השירותים. 🪥 מצחצחים שיניים בבוקר ובערב.</p>'],
+  ], [
+    PQ('הקישו על כל הזמנים שבהם חשוב לרחוץ ידיים.', pk(['לפני האוכל', 'אחרי השירותים', 'אחרי משחק בחול', 'אחרי שינה בלילה', 'אחרי שליטפנו חיה'], [0, 1, 2, 4]), 'לפני האוכל, אחרי השירותים, אחרי חול ואחרי ליטוף חיה.', 'מתי הידיים מתלכלכות בחיידקים.', 'שואלים: האם הידיים נגעו במשהו מלוכלך, או שהן עומדות לגעת באוכל? חול, שירותים וחיות מלכלכים. לפני האוכל רוחצים כדי שהחיידקים לא ייכנסו לפה. בשינה הידיים לא נגעו בכלום.', 'לחשוב שידיים שנראות נקיות הן נקיות. את החיידקים לא רואים.'),
+    SQ('כמה פעמים ביום כדאי לצחצח שיניים?', ['פעם בשבוע', 'פעמיים ביום', 'רק כשכואב'], 1, 'בבוקר ובערב.', 'כל כמה זמן מצחצחים שיניים.', 'אחרי כל אוכל נשארים על השיניים שאריות, וחיידקים אוכלים אותן ועושים חורים. צחצוח בבוקר ובערב מנקה אותן.', 'לחכות עד שכואב. כשכואב, החור כבר שם.', null, pcs(['🪥', ''], ['☀️', 'בוקר'], ['🌙', 'ערב'])),
+  ]),
+  SS('healthy', 'אוכל, שינה ותנועה', 4, [
+    ['idea', 'שלושה דברים שהגוף צריך', '<p>🥦 <b>אוכל מגוון:</b> ירקות, פירות, לחם, ביצים, חלב. 😴 <b>שינה:</b> ילדים צריכים לישון הרבה כדי לגדול. ⚽ <b>תנועה:</b> לשחק ולרוץ כל יום.</p>'],
+  ], [
+    PQ('מיינו: אוכלים כל יום, או רק לפעמים?', srt(['כל יום 👍', 'רק לפעמים'], [['🥒 מלפפון', 0], ['🍬 סוכריות', 1], ['🍎 תפוח', 0], ['🥤 משקה מתוק', 1], ['🥚 ביצה', 0], ['🍟 צ׳יפס', 1]]), 'ירקות, פירות וביצים כל יום. ממתקים רק לפעמים.', 'אילו מאכלים טובים לגוף כל יום.', 'ירקות, פירות וביצים נותנים לגוף את מה שהוא צריך כדי לגדול. בסוכריות, במשקה מתוק ובצ׳יפס יש הרבה סוכר או שמן, ולכן אוכלים אותם רק לפעמים.', 'לחשוב שמשקה מתוק הוא כמו מים. יש בו הרבה סוכר.'),
+    SQ('למה חשוב לישון בלילה?', ['כי בשינה הגוף נח וגדל', 'כי אין מה לעשות', 'כי חושך מפחיד'], 0, 'בשינה הגוף נח, גדל ואוסף כוח.', 'מה השינה נותנת לגוף.', 'ביום הגוף והמוח עובדים קשה. בלילה הם נחים, הגוף גדל, והמוח מסדר את מה שלמדנו. בלי שינה קשה להתרכז.', 'לחשוב ששינה היא בזבוז זמן. הגוף עובד גם אז.'),
+  ]),
+]);
+
+/* ---------- כיתה ב׳ ---------- */
+U('b_sci_life', 'מחזור חיים: מביצה לפרפר 🦋', 'בסוף השיעור תדעו איך צמח גדל מזרע, ואיך בעלי חיים משתנים מהלידה ועד שהם בוגרים.', [
+  SS('plant', 'מזרע לצמח', 4, [
+    ['idea', 'ארבעה שלבים', '<p>🌰 זרע → 🌱 נבט → 🌿 צמח צעיר → 🌻 צמח בוגר עם פרחים וזרעים חדשים. ואז הכול מתחיל מחדש.</p><p>כדי לנבוט הזרע צריך <b>מים</b>, <b>אוויר</b> וחום מתאים.</p>'],
+  ], [
+    PQ('סדרו את שלבי הגדילה של צמח.', ord(['🌰 זרע', '🌱 נבט', '🌿 צמח צעיר', '🌻 צמח עם פרח']), 'זרע, נבט, צמח צעיר, צמח פורח.', 'מה הסדר של שלבי הגדילה.', 'הכול מתחיל בזרע. כשהוא מקבל מים הוא נובט ויוצא ממנו נבט קטן. הנבט גדל לצמח צעיר, ובסוף הצמח פורח.', 'לשים את הפרח לפני הצמח הצעיר. פרחים מופיעים רק בצמח שכבר גדל.'),
+    SQ('שמנו זרע בצמר גפן יבש לגמרי. מה יקרה?', ['הוא ינבוט מהר', 'הוא לא ינבוט', 'הוא יהפוך לפרח'], 1, 'בלי מים הזרע לא נובט.', 'מה חסר לזרע כדי לנבוט.', 'זרע צריך מים, אוויר וחום. צמר גפן יבש נותן אוויר אבל לא מים, ולכן הזרע נשאר כמו שהוא. אם נרטיב אותו, הוא ינבוט.', 'לחשוב שזרע צריך אדמה. הוא נובט גם בצמר גפן, כל עוד הוא רטוב.', null, pcs(['🌰', 'זרע'], ['💧', 'אין מים'])),
+  ]),
+  SS('butterfly', 'ביצה, זחל, גולם, פרפר', 4, [
+    ['idea', 'גלגול', '<p>הפרפר משנה צורה ארבע פעמים: 🥚 ביצה → 🐛 זחל (אוכל עלים וגדל) → גולם (נח בתוך מעטפת) → 🦋 פרפר.</p><p>לשינוי גדול כזה קוראים <b>גלגול</b>.</p>'],
+  ], [
+    PQ('סדרו את מחזור החיים של הפרפר.', ord(['🥚 ביצה', '🐛 זחל', '🛌 גולם', '🦋 פרפר']), 'ביצה, זחל, גולם, פרפר.', 'מה הסדר של שלבי החיים של הפרפר.', 'הפרפר מטיל ביצה. מהביצה בוקע זחל רעב שאוכל וגדל. הזחל נעשה גולם, ובתוך הגולם הוא משתנה לפרפר.', 'להחליף בין זחל לגולם. הזחל זז ואוכל, והגולם לא זז.'),
+    SQ('באיזה שלב הפרפר אוכל הכי הרבה עלים?', ['ביצה', 'זחל', 'גולם'], 1, 'הזחל אוכל וגדל.', 'איזה שלב במחזור החיים הוא שלב האכילה.', 'הביצה לא אוכלת. הגולם סגור במעטפת ולא אוכל. רק הזחל זוחל על העלים, אוכל כל היום וגדל מהר.', 'לבחור גולם. הגולם לא זז ולא אוכל.', null, pcs(['🐛', ''], ['🍃', ''])),
+  ]),
+  SS('grow', 'גורים והוריהם', 4, [
+    ['idea', 'נולדים או בוקעים', '<p>🐶 כלבה, 🐄 פרה ו🐱 חתולה <b>ממליטות</b> גורים ומיניקות אותם בחלב.</p><p>🐔 תרנגולת, 🐢 צב ו🐟 דג <b>מטילים ביצים</b>, והצאצאים בוקעים מהן.</p>'],
+  ], [
+    PQ('מיינו: ממליטה גורים או מטילה ביצים?', srt(['ממליטה גורים', 'מטילה ביצים'], [['🐱 חתולה', 0], ['🐔 תרנגולת', 1], ['🐄 פרה', 0], ['🐢 צבה', 1], ['🐕 כלבה', 0], ['🦆 ברווזה', 1]]), 'חתולה, פרה וכלבה ממליטות. תרנגולת, צבה וברווזה מטילות.', 'אילו חיות ממליטות ואילו מטילות ביצים.', 'חיות עם פרווה שמיניקות בחלב ממליטות גורים. עופות וצבים מטילים ביצים.', 'לחשוב שכל חיה קטנה בוקעת מביצה. גור חתולים נולד מהבטן של אמו.'),
+    SQ('במה גור כלבים דומה להוריו?', ['הוא נראה כמו כלב קטן', 'הוא נראה כמו זחל', 'הוא לא דומה בכלל'], 0, 'גור דומה להוריו, רק קטן יותר.', 'האם גור של יונק עובר גלגול.', 'גור כלבים נולד עם ארבע רגליים, זנב ופרווה, ממש כמו הוריו, רק קטן. הוא גדל בלי לשנות צורה. אצל הפרפר זה אחרת: הזחל לא דומה לפרפר.', 'לחשוב שכל בעלי החיים עוברים גלגול כמו הפרפר.'),
+  ]),
+]);
+
+U('b_sci_light', 'אור וצל 🔦', 'בסוף השיעור תדעו מאיפה מגיע אור, איך נוצר צל ולמה הצל משתנה במשך היום.', [
+  SS('source', 'מקורות אור', 4, [
+    ['def', 'מי מאיר', '<p><b>מקור אור</b> הוא דבר שמפיץ אור בעצמו: ☀️ השמש, 🔦 פנס, 🕯️ נר, 💡 נורה.</p><p>🌙 הירח <b>לא</b> מקור אור. הוא רק מחזיר את אור השמש.</p>'],
+  ], [
+    PQ('הקישו על כל מקורות האור.', pk(['☀️ שמש', '🪞 מראה', '🕯️ נר', '🌙 ירח', '🔦 פנס'], [0, 2, 4]), 'שמש, נר ופנס.', 'אילו דברים מפיצים אור בעצמם.', 'שואלים: האם הוא מאיר גם בחדר חשוך לגמרי? שמש, נר ופנס מאירים בעצמם. מראה וירח רק מחזירים אור שמגיע ממקום אחר.', 'לבחור בירח כי הוא מאיר בלילה. האור שלו מגיע מהשמש.'),
+    SQ('למה לא רואים כלום בחדר חשוך לגמרי?', ['כי העיניים עייפות', 'כי אין אור שנכנס לעיניים', 'כי החפצים נעלמים'], 1, 'כדי לראות צריך אור.', 'מה צריך כדי לראות.', 'אנחנו רואים חפץ כשאור פוגע בו וחוזר ממנו אל העיניים. בלי אור שום דבר לא מגיע לעיניים, והחפצים נשארים במקום אבל אי אפשר לראות אותם.', 'לחשוב שהעיניים שולחות אור. הן רק קולטות אותו.'),
+  ]),
+  SS('shadow', 'איך נוצר צל', 4, [
+    ['idea', 'אור שנחסם', '<p>אור מתקדם בקו ישר. כשחפץ <b>אטום</b> עומד בדרכו, האור לא עובר, ומאחורי החפץ נוצר <b>צל</b>.</p><p>שקוף (זכוכית): האור עובר. אטום (עץ, קרטון): האור נחסם.</p>'],
+  ], [
+    PQ('מיינו: האור עובר דרכו, או שנוצר צל כהה?', srt(['האור עובר (שקוף)', 'נוצר צל (אטום)'], [['חלון זכוכית', 0], ['ספר', 1], ['שקית ניילון שקופה', 0], ['קיר', 1], ['כף עץ', 1]]), 'זכוכית וניילון שקוף מעבירים אור. ספר, קיר ועץ חוסמים.', 'אילו חומרים חוסמים אור.', 'בודקים: האם אפשר לראות דרכו? דרך חלון ושקית שקופה רואים, אז האור עובר. דרך ספר, קיר וכף עץ לא רואים, אז הם חוסמים ויוצרים צל.', 'לחשוב שלכל חפץ יש אותו צל. חפץ שקוף כמעט לא יוצר צל.'),
+    SQ('איפה יהיה הצל של ילד שהשמש מאירה עליו מימין?', ['מימין לו', 'משמאל לו', 'מעליו'], 1, 'הצל נוצר בצד שרחוק מהאור.', 'באיזה צד נוצר הצל.', 'האור מגיע מימין ופוגע בילד. הילד חוסם אותו, ולכן המקום החשוך נמצא בצד השני, משמאל.', 'לחשוב שהצל פונה אל השמש. הוא תמיד בצד ההפוך.', null, pcs(['☀️', 'מימין'], ['🧍', ''], ['❓', 'הצל', 1])),
+  ]),
+  SS('day', 'הצל במשך היום', 4, [
+    ['idea', 'ארוך בבוקר, קצר בצהריים', '<p>בבוקר ובערב השמש נמוכה, והצל <b>ארוך</b>. בצהריים השמש גבוהה, והצל <b>קצר</b>.</p>'],
+  ], [
+    SQ('מתי הצל שלכם הכי קצר?', ['בבוקר', 'בצהריים', 'לפני השקיעה'], 1, 'בצהריים השמש הכי גבוהה.', 'באיזו שעה ביום הצל קצר ביותר.', 'ככל שהשמש גבוהה יותר בשמיים, האור יורד כמעט ישר מלמעלה והצל קצר. בצהריים השמש בנקודה הכי גבוהה שלה.', 'לחשוב שהצל קצר בבוקר כי "היום רק התחיל". בבוקר השמש נמוכה והצל ארוך.'),
+    PQ('השלימו: כשהשמש ___ בשמיים הצל ארוך, וכשהיא ___ הצל קצר.', fl('כשהשמש ___ בשמיים הצל ארוך, וכשהיא ___ הצל קצר.', ['נמוכה', 'גבוהה'], ['חמה']), 'נמוכה: צל ארוך. גבוהה: צל קצר.', 'מה הקשר בין גובה השמש לאורך הצל.', 'מדמיינים פנס: כשמאירים על עיפרון מהצד (נמוך), הצל נמרח רחוק. כשמאירים מלמעלה (גבוה), הצל קטן ונשאר ליד העיפרון.', 'להפוך את הסדר. שמש נמוכה נותנת צל ארוך.'),
+  ]),
+]);
+
+/* ---------- כיתה ג׳ ---------- */
+U('c_sci_animals', 'ממיינים בעלי חיים 🦎', 'בסוף השיעור תדעו מה ההבדל בין חולייתנים לחסרי חוליות, ותכירו את חמש המחלקות של החולייתנים.', [
+  SS('spine', 'עם עמוד שדרה ובלי', 4, [
+    ['def', 'שתי קבוצות גדולות', '<p><b>חולייתנים:</b> יש להם עמוד שדרה ושלד פנימי. למשל כלב, דג, ציפור, צפרדע.</p><p><b>חסרי חוליות:</b> אין להם עמוד שדרה. למשל חרקים, עכבישים, חלזונות, תולעים, מדוזות.</p>'],
+  ], [
+    PQ('מיינו: חולייתן או חסר חוליות?', srt(['חולייתן', 'חסר חוליות'], [['🐕 כלב', 0], ['🐜 נמלה', 1], ['🐟 דג', 0], ['🐌 חילזון', 1], ['🦅 נשר', 0], ['🪼 מדוזה', 1]]), 'כלב, דג ונשר חולייתנים. נמלה, חילזון ומדוזה חסרי חוליות.', 'לאילו חיות יש עמוד שדרה.', 'שואלים: האם יש לחיה עצמות ועמוד שדרה בגב? לכלב, לדג ולנשר יש. לנמלה יש שלד חיצוני קשה, לחילזון יש קונכייה ולמדוזה גוף רך, ולאף אחד מהם אין עצמות בפנים.', 'לחשוב שחילזון הוא חולייתן כי יש לו קונכייה קשה. קונכייה אינה עמוד שדרה.'),
+    SQ('לאיזו קבוצה שייכים רוב בעלי החיים בעולם?', ['חולייתנים', 'חסרי חוליות', 'שתיהן שוות'], 1, 'רוב בעלי החיים הם חסרי חוליות, בעיקר חרקים.', 'איזו קבוצה גדולה יותר.', 'יש בעולם המון מינים של חרקים, עכבישים, תולעים ורכיכות. מספר המינים שלהם גדול בהרבה ממספר מיני החולייתנים.', 'לבחור חולייתנים כי אותם מכירים יותר.'),
+  ]),
+  SS('five', 'חמש מחלקות', 5, [
+    ['def', 'החולייתנים', '<ul><li><b>יונקים:</b> פרווה או שיער, ממליטים ומיניקים. 🐄</li><li><b>עופות:</b> נוצות, מקור, מטילים ביצים קשות. 🐦</li><li><b>זוחלים:</b> קשקשים יבשים, רובם מטילים ביצים ביבשה. 🦎</li><li><b>דו-חיים:</b> עור לח, מתחילים את חייהם במים. 🐸</li><li><b>דגים:</b> קשקשים, סנפירים וזימים. 🐟</li></ul>'],
+  ], [
+    PQ('חברו כל חיה למחלקה שלה.', mt([['🐄 פרה', 'יונקים'], ['🦉 ינשוף', 'עופות'], ['🐍 נחש', 'זוחלים'], ['🐸 צפרדע', 'דו-חיים'], ['🦈 כריש', 'דגים']]), 'פרה יונק, ינשוף עוף, נחש זוחל, צפרדע דו-חי, כריש דג.', 'לאיזו מחלקה שייכת כל חיה.', 'פרה מיניקה עגל, אז יונק. לינשוף יש נוצות, אז עוף. לנחש קשקשים יבשים, אז זוחל. צפרדע מתחילה כראשן במים, אז דו-חי. לכריש יש זימים וסנפירים, אז דג.', 'לשים צפרדע עם הזוחלים. העור שלה לח וחלק, ואין לה קשקשים.'),
+    SQ('הדולפין חי בים. לאיזו מחלקה הוא שייך?', ['דגים', 'יונקים', 'דו-חיים'], 1, 'הדולפין ממליט ומיניק, ונושם אוויר בריאות.', 'לאיזו מחלקה שייך הדולפין.', 'לא קובעים לפי המקום שבו החיה חיה, אלא לפי הגוף שלה. הדולפין נושם אוויר בריאות, ממליט גור ומיניק אותו בחלב. אלה סימנים של יונק.', 'לבחור דגים כי הוא חי בים ויש לו סנפירים. לדג יש זימים, ולדולפין ריאות.', null, pcs(['🐬', 'דולפין'], ['🍼', 'מיניק'])),
+  ]),
+  SS('fit', 'התאמה לסביבה', 4, [
+    ['idea', 'הגוף מתאים למקום', '<p>לגמל יש דבשת עם שומן וריסים ארוכים נגד חול. לברווז יש קרומי שחייה בין האצבעות. לזיקית יש צבעים שמסווים אותה.</p><p>תכונה שעוזרת לחיה לשרוד בסביבה שלה נקראת <b>התאמה</b>.</p>'],
+  ], [
+    PQ('חברו כל התאמה למה שהיא עוזרת.', mt([['קרומי שחייה', 'לשחות'], ['צבעי הסוואה', 'להסתתר'], ['פרווה עבה', 'לשמור על חום'], ['מקור חד ומעוקל', 'לקרוע בשר']]), 'כל תכונה עוזרת לדבר אחר.', 'במה עוזרת כל התאמה.', 'קרום בין האצבעות פועל כמו משוט. צבע שדומה לסביבה מסתיר מטורפים. פרווה עבה היא מעיל. מקור חד כמו של נשר קורע את הטרף.', 'לחשוב שהחיה בוחרת את התכונות שלה. היא נולדת איתן.'),
+    SQ('למה לארנבת שלג יש פרווה לבנה בחורף?', ['כדי שיראו אותה מרחוק', 'כדי להסוות אותה בשלג', 'כי קר לה'], 1, 'לבן על לבן: קשה לטורף לראות אותה.', 'במה עוזר הצבע הלבן.', 'בחורף הכול מכוסה שלג לבן. ארנבת לבנה כמעט לא נראית על השלג, והטורפים מתקשים למצוא אותה. זו הסוואה.', 'לחשוב שהצבע מחמם. מה שמחמם הוא עובי הפרווה, לא הצבע.', null, pcs(['🐇', 'לבנה'], ['❄️', 'שלג'])),
+  ]),
+]);
+
+U('c_sci_force', 'כוחות, חיכוך ומגנטים 🧲', 'בסוף השיעור תדעו מהו כוח, מה עושה החיכוך, ומה מגנט מושך.', [
+  SS('push', 'דחיפה ומשיכה', 4, [
+    ['def', 'מהו כוח', '<p><b>כוח</b> הוא דחיפה או משיכה. כוח יכול להזיז חפץ, לעצור אותו, לשנות את הכיוון שלו או לשנות את הצורה שלו.</p><p><b>כוח הכובד</b> מושך כל דבר כלפי מטה, אל כדור הארץ.</p>'],
+  ], [
+    PQ('מיינו: דחיפה או משיכה?', srt(['דחיפה', 'משיכה'], [['בועטים בכדור', 0], ['פותחים מגירה', 1], ['גוררים מזוודה', 1], ['דוחפים עגלת קניות', 0], ['מותחים גומייה', 1]]), 'בעיטה ודחיפת עגלה הן דחיפה. מגירה, מזוודה וגומייה הן משיכה.', 'אילו פעולות הן דחיפה ואילו משיכה.', 'בדחיפה מרחיקים את החפץ מאיתנו. במשיכה מקרבים אותו אלינו. בעיטה מרחיקה את הכדור. מגירה, מזוודה וגומייה מושכים אלינו.', 'לחשוב שכוח קיים רק כשהחפץ זז. גם כשדוחפים קיר ושום דבר לא זז, מפעילים כוח.'),
+    SQ('תפוח ניתק מהעץ. לאן הוא ינוע, ולמה?', ['למטה, בגלל כוח הכובד', 'למעלה, בגלל הרוח', 'הוא יישאר באוויר'], 0, 'כוח הכובד מושך אותו אל האדמה.', 'איזה כוח פועל על התפוח.', 'כדור הארץ מושך אליו כל חפץ. כל עוד התפוח מחובר, הענף מחזיק אותו. ברגע שהוא ניתק, רק כוח הכובד פועל עליו, והוא נופל.', 'לחשוב שחפצים נופלים "סתם". יש כוח שמושך אותם.', null, pcs(['🌳', ''], ['🍎', '⬇️'])),
+  ]),
+  SS('friction', 'חיכוך', 4, [
+    ['def', 'הכוח שמאט', '<p><b>חיכוך</b> הוא כוח שנוצר כששני משטחים מתחככים זה בזה. הוא מאט תנועה.</p><p>על משטח מחוספס (שטיח, חול) החיכוך גדול. על משטח חלק (קרח, רצפה רטובה) החיכוך קטן.</p>'],
+  ], [
+    SQ('על איזה משטח כדור יתגלגל הכי רחוק?', ['שטיח עבה', 'רצפה חלקה', 'חול'], 1, 'על משטח חלק החיכוך קטן.', 'איפה החיכוך הכי קטן.', 'חיכוך עוצר את הכדור. בשטיח ובחול יש הרבה חיכוך, והכדור נעצר מהר. על רצפה חלקה החיכוך קטן, והכדור ממשיך להתגלגל.', 'לחשוב שהכדור נעצר "כי נגמר לו הכוח". מה שעוצר אותו הוא החיכוך.'),
+    PQ('מיינו: כאן חיכוך עוזר לנו, או מפריע?', srt(['עוזר', 'מפריע'], [['סוליות נעליים על המדרכה', 0], ['ציר דלת שחורק', 1], ['בלמים של אופניים', 0], ['מגלשה מחוספסת', 1]]), 'נעליים ובלמים צריכים חיכוך. ציר ומגלשה עדיף שיהיו חלקים.', 'מתי רוצים חיכוך ומתי לא.', 'כדי ללכת בלי להחליק ולעצור אופניים צריך חיכוך. כדי שדלת תיפתח בקלות ושנגלוש מהר, רוצים כמה שפחות חיכוך, ולכן משמנים ומחליקים.', 'לחשוב שחיכוך תמיד מפריע. בלי חיכוך לא היינו מצליחים ללכת.'),
+  ]),
+  SS('magnet', 'מגנטים', 4, [
+    ['def', 'מה מגנט מושך', '<p>מגנט מושך חפצים שעשויים מ<b>ברזל</b> (וגם מניקל ומקובלט). הוא לא מושך עץ, פלסטיק, זכוכית, נייר או אלומיניום.</p><p>לכל מגנט שני קטבים: צפוני ודרומי. קטבים שונים <b>נמשכים</b>, קטבים זהים <b>נדחים</b>.</p>'],
+  ], [
+    PQ('הקישו על כל מה שמגנט ימשוך.', pk(['מסמר ברזל', 'מחק', 'סיכת ביטחון מפלדה', 'כפית פלסטיק', 'מטבע נחושת', 'אטב נייר מפלדה'], [0, 2, 5]), 'מסמר ברזל, סיכה מפלדה ואטב מפלדה.', 'אילו חפצים מכילים ברזל.', 'מגנט מושך ברזל, וגם פלדה, שעשויה בעיקר מברזל. מחק ופלסטיק אינם מתכת. נחושת היא מתכת, אבל מגנט לא מושך אותה.', 'לחשוב שמגנט מושך כל מתכת. הוא לא מושך נחושת, אלומיניום או זהב.'),
+    SQ('מקרבים קוטב צפוני של מגנט לקוטב צפוני של מגנט אחר. מה יקרה?', ['הם יימשכו', 'הם יידחו', 'לא יקרה כלום'], 1, 'קטבים זהים נדחים.', 'מה קורה בין שני קטבים זהים.', 'הכלל: שונים נמשכים, זהים נדחים. צפוני מול צפוני הם זהים, ולכן המגנטים דוחפים זה את זה.', 'לחשוב שמגנטים תמיד נמשכים זה לזה.', null, SV.magnets(false)),
+  ]),
+]);
+
+/* ---------- כיתה ד׳ ---------- */
+U('d_sci_mix', 'תערובות, תמיסות והפרדה 🧪', 'בסוף השיעור תדעו מהי תערובת ומהי תמיסה, ואיך מפרידים חומרים בסינון, באידוי ובמגנט.', [
+  SS('mix', 'תערובת ותמיסה', 5, [
+    ['def', 'מערבבים', '<p><b>תערובת:</b> כמה חומרים יחד, וכל אחד שומר על התכונות שלו. למשל סלט, חול ואבנים.</p><p><b>תמיסה:</b> תערובת שבה חומר אחד <b>נמס</b> בנוזל ולא רואים אותו יותר. למשל מלח במים, סוכר בתה.</p>'],
+    ['tip', '', '<p>החומר שנמס לא נעלם. אפשר לטעום את המלח, ואפשר להחזיר אותו באידוי.</p>'],
+  ], [
+    PQ('מיינו: נמס במים, או לא נמס?', srt(['נמס במים', 'לא נמס'], [['מלח', 0], ['חול', 1], ['סוכר', 0], ['שמן', 1], ['אבקת מיץ', 0], ['חצץ', 1]]), 'מלח, סוכר ואבקת מיץ נמסים. חול, שמן וחצץ לא.', 'אילו חומרים נמסים במים.', 'מדמיינים שמערבבים כל חומר בכוס מים. מלח, סוכר ואבקת מיץ "נעלמים" והמים נשארים צלולים או צבעוניים. חול וחצץ שוקעים, ושמן צף מלמעלה.', 'לחשוב ששמן נמס כי הוא נוזל. שמן ומים לא מתערבבים.'),
+    SQ('המסנו כפית מלח בכוס מים. מה קרה למלח?', ['הוא נעלם לגמרי', 'הוא התפזר במים לחלקיקים קטנים מאוד', 'הוא הפך למים'], 1, 'המלח עדיין שם, רק בחלקיקים שאי אפשר לראות.', 'לאן הלך המלח.', 'המים פירקו את גרגרי המלח לחלקיקים זעירים שמתפזרים בין חלקיקי המים. ההוכחה: המים מלוחים, ואם נאדה אותם יישאר מלח בתחתית.', 'לחשוב שחומר שלא רואים כבר לא קיים.'),
+  ]),
+  SS('sep', 'שיטות הפרדה', 5, [
+    ['recipe', 'לכל תערובת שיטה', '<ul><li><b>ברירה ביד</b> או <b>ניפוי</b> בנפה: לחלקים בגדלים שונים.</li><li><b>סינון</b> בנייר סינון: מפריד מוצק שלא נמס מנוזל.</li><li><b>אידוי:</b> מחממים, המים מתאדים, והחומר שנמס נשאר.</li><li><b>מגנט:</b> מוציא ברזל מתוך תערובת.</li></ul>'],
+  ], [
+    PQ('חברו כל תערובת לשיטה שמפרידה אותה.', mt([['חול ומים', 'סינון'], ['מלח שנמס במים', 'אידוי'], ['מסמרי ברזל וחול', 'מגנט'], ['אורז ואפונה', 'ברירה ביד']]), 'סינון, אידוי, מגנט, ברירה.', 'איזו שיטה מתאימה לכל תערובת.', 'חול לא נמס, אז נייר סינון עוצר אותו והמים עוברים. מלח נמס ועובר דרך הנייר, אז מאדים את המים. ברזל נמשך למגנט. אורז ואפונה שונים בגודל ובצבע, אז בוררים ביד.', 'לנסות לסנן מי מלח. המלח הנמס עובר דרך הנייר יחד עם המים.'),
+    PQ('איך מפרידים תערובת של חול, מלח ומים? סדרו את השלבים.', ord(['מסננים: החול נשאר בנייר', 'מי המלח עוברים לכלי', 'מאדים את המים', 'בכלי נשאר מלח'], 'הקישו על השלבים לפי הסדר.'), 'קודם סינון ואחר כך אידוי.', 'מה סדר הפעולות בהפרדה של שלושה חומרים.', 'מתחילים במה שקל: החול לא נמס, אז סינון מוציא אותו. מה שעבר הוא מים עם מלח. עכשיו מאדים את המים, והמלח נשאר.', 'לאדות קודם. אז החול והמלח יישארו יחד ויהיה קשה להפריד אותם.'),
+  ]),
+  SS('change', 'שינוי הפיך ובלתי הפיך', 4, [
+    ['def', 'אפשר לחזור אחורה?', '<p><b>שינוי הפיך:</b> אפשר לחזור למצב הקודם. קרח שנמס וקופא שוב, מלח שנמס במים.</p><p><b>שינוי בלתי הפיך:</b> נוצר חומר חדש ואי אפשר לחזור. נייר שנשרף, ביצה שבושלה, עוגה שנאפתה.</p>'],
+  ], [
+    PQ('מיינו: הפיך או בלתי הפיך?', srt(['הפיך', 'בלתי הפיך'], [['שוקולד נמס', 0], ['גפרור נשרף', 1], ['מים קופאים', 0], ['ביצה מטוגנת', 1], ['ברזל מחליד', 1]]), 'התכה וקיפאון הפיכים. שרפה, טיגון וחלודה לא.', 'אילו שינויים אפשר לבטל.', 'שוקולד שנמס אפשר לקרר ולקבל שוב שוקולד מוצק. קרח אפשר להמיס. אבל אפר לא חוזר להיות גפרור, ביצה מטוגנת לא חוזרת להיות נוזלית, וחלודה היא חומר חדש.', 'לחשוב שחלודה היא רק לכלוך. זה חומר חדש שנוצר מהברזל.'),
+    SQ('איזה מהשינויים יוצר חומר חדש?', ['קריעת נייר', 'שרפת נייר', 'קיפול נייר'], 1, 'בשרפה הנייר הופך לאפר ולעשן.', 'באיזה שינוי נוצר חומר אחר.', 'נייר קרוע או מקופל הוא עדיין נייר, רק בצורה אחרת. בשרפה הנייר הופך לאפר, לעשן ולגזים. אלה חומרים חדשים, ואי אפשר להחזיר מהם נייר.', 'לחשוב שכל שינוי בצורה יוצר חומר חדש.'),
+  ]),
+]);
+
+U('d_sci_earth', 'סלעים, קרקע ומשאבי טבע 🪨', 'בסוף השיעור תדעו ממה עשויה הקרקע, מהם משאבי טבע ולמה חשוב למחזר ולחסוך.', [
+  SS('soil', 'סלע וקרקע', 4, [
+    ['idea', 'מסלע לקרקע', '<p>רוח, מים ושינויי חום שוברים סלעים לאט לאט לחתיכות קטנות. לתהליך הזה קוראים <b>בליה</b>.</p><p><b>קרקע</b> עשויה מפירורי סלע, משאריות של צמחים ובעלי חיים (רקבובית), ממים ומאוויר.</p>'],
+  ], [
+    PQ('הקישו על כל מה שיש בקרקע.', pk(['פירורי סלע', 'רקבובית', 'אוויר', 'פלסטיק', 'מים'], [0, 1, 2, 4]), 'פירורי סלע, רקבובית, אוויר ומים.', 'מהם מרכיבי הקרקע.', 'קרקע טבעית בנויה מארבעה דברים: פירורי סלע, רקבובית, אוויר ומים. פלסטיק אינו חלק טבעי של הקרקע. הוא פסולת.', 'לשכוח את האוויר. בין גרגרי הקרקע יש רווחים עם אוויר, והשורשים והתולעים צריכים אותו.'),
+    SQ('איזו קרקע תחזיק הכי הרבה מים לצמחים?', ['חול גס', 'קרקע עם הרבה רקבובית', 'חצץ'], 1, 'רקבובית סופגת מים כמו ספוג.', 'איזו קרקע טובה לגידול צמחים.', 'בחול ובחצץ הרווחים גדולים והמים בורחים מהר למטה. רקבובית סופגת מים ושומרת אותם, וגם נותנת לצמח חומרי הזנה.', 'לחשוב שכל הקרקעות אותו דבר.'),
+  ]),
+  SS('resources', 'משאבי טבע', 4, [
+    ['def', 'מה לוקחים מהטבע', '<p><b>משאב טבע</b> הוא דבר מהטבע שהאדם משתמש בו: מים, אוויר, קרקע, עצים, מתכות, נפט.</p><p><b>מתחדש:</b> חוזר ונוצר בזמן קצר (שמש, רוח, עצים). <b>מתכלה:</b> נגמר, ולא נוצר מחדש בימי חיינו (נפט, פחם, מתכות).</p>'],
+  ], [
+    PQ('מיינו: מתחדש או מתכלה?', srt(['מתחדש', 'מתכלה'], [['אור השמש', 0], ['נפט', 1], ['רוח', 0], ['פחם', 1], ['עצים', 0], ['ברזל', 1]]), 'שמש, רוח ועצים מתחדשים. נפט, פחם וברזל מתכלים.', 'אילו משאבים נגמרים ואילו מתחדשים.', 'השמש מאירה כל יום והרוח נושבת שוב ושוב. עצים אפשר לשתול מחדש. נפט ופחם נוצרו במשך מיליוני שנים, וברזל כורים מהאדמה: מה שהוצאנו לא חוזר.', 'לחשוב שעצים מתכלים. אם שותלים במקומם, הם מתחדשים.'),
+    SQ('למה חשוב לחסוך במים בישראל?', ['כי מים יקרים בחנות', 'כי יורד מעט גשם והמים מוגבלים', 'כי מים מלכלכים'], 1, 'ישראל היא ארץ עם מעט גשם.', 'למה מים הם משאב שצריך לשמור עליו.', 'בישראל יורד גשם רק בחורף, ובחלק מהשנים יורד מעט. מי השתייה מגיעים מגשם וממתקני התפלה, וההתפלה צורכת הרבה אנרגיה.', 'לחשוב שמים לא נגמרים כי יש ים. מי ים מלוחים ואי אפשר לשתות אותם בלי התפלה.'),
+  ]),
+  SS('recycle', 'פסולת ומיחזור', 4, [
+    ['idea', 'שלוש דרכים', '<p><b>להפחית:</b> לקנות ולזרוק פחות. <b>להשתמש שוב:</b> בקבוק רב-פעמי, תיק בד. <b>למחזר:</b> להפוך פסולת לחומר גלם חדש.</p><p>בישראל: 🟦 פח כחול לנייר, 🟧 כתום לאריזות, 🟪 סגול לזכוכית, 🟫 חום לפסולת אורגנית.</p>'],
+  ], [
+    PQ('חברו כל פסולת לפח שלה.', mt([['עיתון ישן', 'פח כחול'], ['בקבוק שמפו מפלסטיק', 'פח כתום'], ['צנצנת זכוכית', 'פח סגול'], ['קליפות ירקות', 'פח חום']]), 'נייר לכחול, אריזות לכתום, זכוכית לסגול, אורגני לחום.', 'לאיזה פח הולכת כל פסולת.', 'עיתון הוא נייר, והנייר הולך לכחול. בקבוק שמפו הוא אריזת פלסטיק, אז כתום. צנצנת היא זכוכית, אז סגול. קליפות הן שאריות מזון, אז חום.', 'לזרוק בקבוק פלסטיק לפח הכחול. הכחול מיועד לנייר בלבד.'),
+    SQ('מה הכי טוב לסביבה?', ['למחזר בקבוק חד-פעמי', 'להשתמש בבקבוק רב-פעמי', 'לזרוק את הבקבוק לפח רגיל'], 1, 'עדיף לא לייצר פסולת מלכתחילה.', 'איזו פעולה חוסכת הכי הרבה משאבים.', 'הסדר הוא: קודם להפחית, אחר כך להשתמש שוב, ורק בסוף למחזר. בקבוק רב-פעמי חוסך ייצור של מאות בקבוקים, וגם מיחזור צורך אנרגיה.', 'לחשוב שמיחזור הוא הפתרון הטוב ביותר. הוא טוב, אבל שימוש חוזר טוב ממנו.'),
+  ]),
+]);
+
+/* ---------- כיתה ה׳ ---------- */
+U('e_sci_energy', 'אנרגיה: צורות והמרות ⚡', 'בסוף השיעור תכירו צורות של אנרגיה, תדעו שאנרגיה עוברת מצורה לצורה, ותבחינו בין מקורות מתחדשים למתכלים.', [
+  SS('forms', 'צורות של אנרגיה', 5, [
+    ['def', 'אנרגיה נמצאת בכל מקום', '<p><b>אנרגיה</b> היא היכולת לגרום לשינוי: להזיז, לחמם, להאיר.</p><ul><li>אנרגיית <b>תנועה</b>: מכונית נוסעת.</li><li>אנרגיית <b>חום</b>: תנור.</li><li>אנרגיית <b>אור</b>: שמש, נורה.</li><li>אנרגיה <b>חשמלית</b>: בשקע ובסוללה.</li><li>אנרגיה <b>כימית</b>: אגורה במזון, בדלק ובסוללות.</li><li>אנרגיית <b>קול</b>: רמקול.</li></ul>'],
+  ], [
+    PQ('חברו כל דוגמה לצורת האנרגיה העיקרית שלה.', mt([['🍞 פרוסת לחם', 'כימית'], ['🚴 רוכב בתנועה', 'תנועה'], ['🔥 מדורה', 'חום ואור'], ['🔌 שקע בקיר', 'חשמלית']]), 'מזון: כימית. רוכב: תנועה. מדורה: חום ואור. שקע: חשמלית.', 'איזו צורת אנרגיה יש בכל דוגמה.', 'במזון האנרגיה אגורה בחומר עצמו, וזו אנרגיה כימית. רוכב שזז נושא אנרגיית תנועה. מדורה מחממת ומאירה. מהשקע מגיעה אנרגיה חשמלית.', 'לחשוב שבלחם אין אנרגיה כי הוא לא זז ולא חם. האנרגיה אגורה בו ומשתחררת בגוף.'),
+    SQ('מאיפה הגוף שלנו מקבל אנרגיה?', ['מהשינה', 'מהמזון', 'מהאוויר בלבד'], 1, 'במזון אגורה אנרגיה כימית.', 'מה מקור האנרגיה של הגוף.', 'במזון אגורה אנרגיה כימית. בגוף היא משתחררת והופכת לאנרגיית תנועה (שרירים) ולחום (חום הגוף). השינה רק מאפשרת לגוף לנוח.', 'לבחור שינה. אחרי שינה מרגישים רעננים, אבל האנרגיה עצמה מגיעה מהאוכל.'),
+  ]),
+  SS('convert', 'המרות אנרגיה', 5, [
+    ['thm', 'אנרגיה לא נעלמת', '<p>אנרגיה לא נוצרת ולא נעלמת. היא רק <b>מומרת</b> מצורה לצורה.</p><p>נורה: חשמלית → אור וחום. מאוורר: חשמלית → תנועה. תא סולארי: אור → חשמלית.</p>'],
+  ], [
+    PQ('סדרו את שרשרת ההמרות בפנס: מה הופך למה?', ord(['אנרגיה כימית בסוללה', 'אנרגיה חשמלית בחוטים', 'אור וחום בנורה'], 'הקישו לפי הסדר שבו האנרגיה עוברת.'), 'כימית, חשמלית, אור.', 'מה סדר המרות האנרגיה בפנס.', 'בסוללה יש חומרים שאוגרים אנרגיה כימית. כשסוגרים את המעגל היא הופכת לחשמלית וזורמת בחוטים. בנורה החשמלית הופכת לאור, וגם למעט חום.', 'להתחיל מהנורה. הנורה היא סוף הדרך. המקור הוא הסוללה.', SV.circuit(true)),
+    SQ('במה מומרת האנרגיה החשמלית במיקסר?', ['בעיקר בתנועה', 'בעיקר באור', 'היא נעלמת'], 0, 'המנוע מסובב את הלהבים.', 'לאיזו צורה הופכת האנרגיה החשמלית.', 'המיקסר מחובר לחשמל, ומה שהוא עושה הוא לסובב. כלומר אנרגיה חשמלית הופכת לאנרגיית תנועה. חלק קטן הופך גם לקול ולחום.', 'לחשוב שהאנרגיה "נגמרת". היא תמיד הופכת למשהו אחר.'),
+  ]),
+  SS('sources', 'מקורות אנרגיה', 5, [
+    ['def', 'מתחדשים ומתכלים', '<p><b>מתכלים (דלקי מחצב):</b> פחם, נפט, גז טבעי. הם נגמרים, ושרפתם פולטת מזהמים וגזי חממה.</p><p><b>מתחדשים:</b> שמש, רוח, מים זורמים. הם לא נגמרים וכמעט לא מזהמים.</p>'],
+  ], [
+    PQ('מיינו את מקורות האנרגיה.', srt(['מתחדש', 'מתכלה'], [['☀️ שמש', 0], ['⛽ נפט', 1], ['🌬️ רוח', 0], ['🪨 פחם', 1], ['💧 מים זורמים', 0], ['🔥 גז טבעי', 1]]), 'שמש, רוח ומים מתחדשים. נפט, פחם וגז מתכלים.', 'אילו מקורות אנרגיה לא נגמרים.', 'שמש, רוח ומים זורמים ממשיכים להגיע כל הזמן. נפט, פחם וגז נוצרו מתחת לאדמה במשך מיליוני שנים, ומה ששורפים לא חוזר.', 'לחשוב שגז טבעי מתחדש כי קוראים לו "טבעי". גם הוא דלק מחצב שנגמר.'),
+    SQ('למה מתקינים בישראל הרבה דודי שמש?', ['כי יש הרבה ימי שמש', 'כי הם זולים מכל דבר', 'כי אין חשמל'], 0, 'בישראל יש שמש רוב ימות השנה.', 'למה אנרגיית שמש מתאימה לישראל.', 'דוד שמש מחמם מים בעזרת קרינת השמש, בלי חשמל ובלי דלק. בישראל יש שמש כמעט כל השנה, ולכן המקור הזה זמין וחוסך הרבה חשמל.', 'לחשוב שדוד שמש מייצר חשמל. הוא מחמם מים ישירות. תאים סולאריים הם אלה שמייצרים חשמל.', null, pcs(['☀️', ''], ['🚿', 'מים חמים'])),
+  ]),
+]);
+
+U('e_sci_repro', 'רבייה בצמחים: מפרח לפרי 🌸', 'בסוף השיעור תכירו את חלקי הפרח, תדעו מהי האבקה ואיך זרעים מופצים.', [
+  SS('flower', 'חלקי הפרח', 5, [
+    ['def', 'מה יש בפרח', '<ul><li><b>עלי כותרת:</b> צבעוניים, מושכים חרקים.</li><li><b>אבקנים:</b> האיבר הזכרי, מייצרים גרגרי אבקה.</li><li><b>עלי:</b> האיבר הנקבי. בתחתיתו השחלה, ובה הביציות.</li><li><b>עלי גביע:</b> ירוקים, מגינים על הניצן.</li></ul>'],
+  ], [
+    PQ('חברו כל חלק בפרח לתפקיד שלו.', mt([['עלי כותרת', 'מושכים מאביקים'], ['אבקנים', 'מייצרים אבקה'], ['עלי', 'מכיל את הביציות'], ['עלי גביע', 'מגינים על הניצן']]), 'כותרת מושכת, אבקנים מייצרים אבקה, העלי מכיל ביציות, הגביע מגן.', 'מה התפקיד של כל חלק בפרח.', 'מה שצבעוני מושך: עלי הכותרת. האבקנים מייצרים אבקה, והשם רומז על כך. העלי הוא החלק הנקבי, ובו הביציות. הגביע הירוק עוטף את הניצן.', 'להחליף בין אבקנים לעלי. אבקנים זכריים, העלי נקבי.'),
+    SQ('למה לפרחים רבים יש צבעים עזים וריח?', ['כדי למשוך חרקים מאביקים', 'כדי שבני אדם יקטפו אותם', 'כדי להבריח ציפורים'], 0, 'הצבע והריח מושכים מאביקים.', 'מה התועלת של צבע וריח לצמח.', 'הצמח לא יכול לזוז, אז הוא צריך שמישהו יעביר את האבקה שלו. הצבע והריח הם "שלט פרסומת" לדבורים ולפרפרים: בואו, יש כאן צוף.', 'לחשוב שהפרחים יפים בשבילנו. היופי משרת את הצמח.'),
+  ]),
+  SS('pollen', 'האבקה והפריה', 5, [
+    ['def', 'שני שלבים', '<p><b>האבקה:</b> העברת גרגרי אבקה מהאבקנים אל העלי. מעבירים אותם חרקים, רוח, ציפורים או מים.</p><p><b>הפריה:</b> גרגר אבקה מתאחד עם ביצית. מהביצית המופרית מתפתח <b>זרע</b>, ומהשחלה מתפתח <b>פרי</b>.</p>'],
+  ], [
+    PQ('סדרו את התהליך מפרח לפרי.', ord(['דבורה אוספת צוף ונדבקת אליה אבקה', 'האבקה מגיעה לעלי של פרח אחר', 'גרגר אבקה מפרה ביצית', 'השחלה מתפתחת לפרי עם זרעים']), 'האבקה, הפריה, פרי.', 'מה סדר השלבים ביצירת פרי.', 'קודם האבקה נדבקת לדבורה. הדבורה עפה לפרח אחר והאבקה מגיעה לעלי: זו האבקה. אחר כך גרגר אבקה מתאחד עם ביצית: זו הפריה. רק אז נוצרים זרע ופרי.', 'לבלבל בין האבקה להפריה. האבקה היא העברת האבקה, והפריה היא האיחוד עם הביצית.'),
+    SQ('מה יקרה לעץ תפוחים אם לא יגיעו אליו דבורים?', ['יהיו יותר תפוחים', 'כמעט לא יהיו תפוחים', 'לא ישתנה כלום'], 1, 'בלי האבקה אין הפריה ואין פרי.', 'למה דבורים חשובות לעצי פרי.', 'פרחי התפוח מואבקים בעיקר על ידי דבורים. בלי דבורים האבקה לא מגיעה לעלי, אין הפריה, והפרחים נובלים בלי להפוך לפרי.', 'לחשוב שפרי גדל מעצמו מהפרח. הוא צריך הפריה.', null, pcs(['🐝', ''], ['🌸', ''], ['🍎', '?'])),
+  ]),
+  SS('seeds', 'הפצת זרעים', 4, [
+    ['idea', 'להתרחק מצמח האם', '<p>זרעים צריכים להתרחק, כדי שלא יתחרו בצמח האם על אור ומים.</p><ul><li><b>רוח:</b> זרעים קלים עם "מצנח" או כנף (סביון).</li><li><b>בעלי חיים:</b> אוכלים פרי ומפרישים את הזרעים, או נושאים זרעים קוצניים בפרווה.</li><li><b>מים:</b> פרי שצף (קוקוס).</li><li><b>הפצה עצמית:</b> תרמיל שמתפוצץ.</li></ul>'],
+  ], [
+    PQ('חברו כל זרע לדרך ההפצה שלו.', mt([['סביון עם ציצית', 'רוח'], ['דובדבן עסיסי', 'בעלי חיים אוכלים'], ['אגוז קוקוס', 'מים'], ['פרי קוצני שנדבק', 'פרוות בעלי חיים']]), 'ציצית לרוח, פרי עסיסי לאכילה, קוקוס למים, קוצים לפרווה.', 'איך מופץ כל זרע.', 'מסתכלים על המבנה: ציצית קלה נישאת ברוח. פרי מתוק נאכל, והזרע יוצא במקום אחר. קוקוס חלול וצף. קוצים נתפסים בפרווה.', 'לחשוב שהמבנה של הזרע מקרי. הוא מתאים בדיוק לדרך ההפצה.'),
+    SQ('למה חשוב לצמח שהזרעים שלו יתפזרו רחוק?', ['כדי שלא יתחרו בו על אור, מים ומקום', 'כי הזרעים לא אוהבים אותו', 'כדי שיהיה להם קר'], 0, 'פחות תחרות, יותר סיכוי לגדול.', 'מה היתרון של הפצה למרחק.', 'אם כל הזרעים ינבטו מתחת לצמח האם, הם יתחרו בו ואחד בשני על אותם מים, אור ומינרלים. במקום חדש יש לנבט סיכוי טוב יותר.', 'לחשוב שעדיף לנבט לגדול ליד "אמא". בצמחים קרבה פירושה תחרות.'),
+  ]),
+]);
+
+/* ---------- כיתה ו׳ ---------- */
+U('f_sci_micro', 'חיידקים, נגיפים וחיסונים 🦠', 'בסוף השיעור תדעו מהם מיקרואורגניזמים, במה הם מועילים ובמה מזיקים, ואיך הגוף והחיסון מגינים עלינו.', [
+  SS('who', 'יצורים שלא רואים', 5, [
+    ['def', 'מיקרואורגניזמים', '<p>יצורים זעירים שרואים רק במיקרוסקופ: <b>חיידקים</b>, <b>פטריות</b> חד-תאיות (שמרים) ואחרים.</p><p><b>נגיף</b> (וירוס) קטן עוד יותר, ואינו תא. הוא מתרבה רק בתוך תא של יצור אחר.</p>'],
+    ['tip', 'רובם לא מזיקים', '<p>חיידקים מועילים: הופכים חלב ליוגורט, מפרקים פסולת בטבע, ועוזרים לעיכול במעיים שלנו. שמרים מתפיחים בצק.</p>'],
+  ], [
+    PQ('מיינו: כאן המיקרואורגניזמים מועילים או מזיקים?', srt(['מועילים', 'מזיקים'], [['הכנת יוגורט', 0], ['דלקת גרון', 1], ['התפחת בצק', 0], ['עובש על לחם', 1], ['פירוק עלים בקרקע', 0]]), 'יוגורט, בצק ופירוק הם תועלת. דלקת ועובש הם נזק.', 'מתי מיקרואורגניזמים עוזרים לנו.', 'ביוגורט ובבצק אנחנו משתמשים בהם בכוונה. בטבע הם מפרקים עלים ומחזירים חומרים לקרקע. דלקת גרון היא מחלה, ועובש מקלקל את האוכל.', 'לחשוב שכל החיידקים מזיקים. רובם אינם מזיקים, וחלקם חיוניים.'),
+    SQ('מה ההבדל העיקרי בין חיידק לנגיף?', ['חיידק הוא תא חי, ונגיף מתרבה רק בתוך תא אחר', 'נגיף גדול מחיידק', 'אין הבדל'], 0, 'נגיף אינו תא וזקוק לתא מארח.', 'במה נגיף שונה מחיידק.', 'חיידק הוא תא שלם: הוא ניזון ומתרבה בעצמו. נגיף קטן ממנו בהרבה ואינו תא. כדי להתרבות הוא חייב לחדור לתא חי ולהשתמש בו.', 'לחשוב שאנטיביוטיקה פועלת נגד נגיפים. היא פועלת רק נגד חיידקים.'),
+  ]),
+  SS('defend', 'איך הגוף מתגונן', 5, [
+    ['idea', 'שלושה קווי הגנה', '<ol><li><b>מחסומים:</b> עור, ריר באף, דמעות, חומצה בקיבה.</li><li><b>תאי דם לבנים:</b> בולעים פולשים.</li><li><b>נוגדנים:</b> חומרים שהגוף מייצר נגד מחולל מחלה מסוים. הגוף גם זוכר אותו לפעם הבאה.</li></ol>'],
+  ], [
+    PQ('סדרו את מה שקורה כשחיידק נכנס דרך פצע.', ord(['החיידק עובר את העור דרך הפצע', 'תאי דם לבנים מגיעים ובולעים חיידקים', 'הגוף מייצר נוגדנים נגד החיידק', 'נשאר זיכרון חיסוני לפעם הבאה']), 'חדירה, תאים לבנים, נוגדנים, זיכרון.', 'מה סדר התגובה של מערכת החיסון.', 'העור הוא המחסום הראשון, ופצע פותח בו פתח. תאי הדם הלבנים מגיעים ראשונים. אחר כך מיוצרים נוגדנים שמתאימים בדיוק לחיידק הזה. בסוף נשאר זיכרון.', 'לחשוב שנוגדנים קיימים מראש נגד כל מחלה. הגוף מייצר אותם רק אחרי שפגש את המחולל, או אחרי חיסון.'),
+    SQ('למה חשוב לשטוף ולחטא פצע?', ['כי הפצע הוא פתח שדרכו חיידקים נכנסים', 'כדי שיכאב פחות', 'כדי שהעור יהיה יפה'], 0, 'עור שלם הוא מחסום, ופצע הוא פרצה.', 'למה מנקים פצע.', 'העור חוסם מיקרואורגניזמים. בפצע המחסום נפרץ. שטיפה וחיטוי מרחיקים חיידקים לפני שהם מתרבים וגורמים לזיהום.', 'לחשוב שפצע קטן לא צריך ניקוי. גם דרך שריטה קטנה חיידקים נכנסים.'),
+  ]),
+  SS('vaccine', 'חיסון', 5, [
+    ['def', 'אימון למערכת החיסון', '<p>ב<b>חיסון</b> מכניסים לגוף מחולל מחלה מוחלש או מומת, או חלק ממנו. הוא לא גורם למחלה, אבל הגוף לומד לזהות אותו ומייצר נוגדנים וזיכרון.</p><p>כשהמחולל האמיתי מגיע, הגוף מגיב מהר.</p>'],
+  ], [
+    SQ('למה מי שחוסן נגד חצבת בדרך כלל לא יחלה בה?', ['כי הגוף שלו כבר יודע לזהות את הנגיף ולהגיב מהר', 'כי החיסון הורג את כל הנגיפים בעולם', 'כי החיסון הוא תרופה'], 0, 'נשאר זיכרון חיסוני.', 'איך חיסון מגן.', 'בחיסון הגוף פגש גרסה לא מסוכנת של הנגיף ולמד לייצר נגדה נוגדנים. הזיכרון נשאר, ואם הנגיף האמיתי מגיע, הנוגדנים מיוצרים מיד.', 'לחשוב שחיסון הוא תרופה. תרופה נותנים לחולה, וחיסון נותנים לבריא כדי למנוע מחלה.'),
+    PQ('השלימו: חיסון נותנים לאדם ___ כדי ___ מחלה. אנטיביוטיקה פועלת נגד ___.', fl('חיסון נותנים לאדם ___ כדי ___ מחלה. אנטיביוטיקה פועלת נגד ___.', ['בריא', 'למנוע', 'חיידקים'], ['חולה', 'נגיפים']), 'בריא, למנוע, חיידקים.', 'מה ההבדל בין חיסון לאנטיביוטיקה.', 'חיסון הוא מניעה, ולכן נותנים אותו לפני המחלה, לאדם בריא. אנטיביוטיקה היא תרופה שהורגת חיידקים בלבד, ואינה משפיעה על נגיפים.', 'לבקש אנטיביוטיקה נגד שפעת. שפעת נגרמת מנגיף.'),
+  ]),
+]);
+
+U('f_sci_tech', 'מכונות פשוטות ותהליך התיכון 🛠️', 'בסוף השיעור תכירו את המנוף, המישור המשופע והגלגלת, ותדעו את שלבי תהליך התיכון שבו מהנדסים פותרים בעיות.', [
+  SS('lever', 'המנוף', 5, [
+    ['def', 'מוט ונקודת משען', '<p><b>מנוף</b> הוא מוט שמסתובב סביב <b>נקודת משען</b>. בצד אחד מפעילים כוח, ובצד השני נמצא המשא.</p><p>ככל שדוחפים <b>רחוק יותר</b> מנקודת המשען, צריך <b>פחות כוח</b>.</p>'],
+  ], [
+    SQ('באיזה מקום הכי קל לפתוח דלת?', ['קרוב לצירים', 'באמצע הדלת', 'בקצה, ליד הידית'], 2, 'רחוק מהציר צריך פחות כוח.', 'איפה כדאי לדחוף דלת.', 'הדלת היא מנוף, והצירים הם נקודת המשען. ככל שדוחפים רחוק יותר מהצירים, צריך פחות כוח. לכן הידית נמצאת בקצה.', 'לחשוב שהמקום לא משנה. נסו לדחוף דלת ליד הצירים: זה קשה מאוד.', null, SV.lever()),
+    PQ('הקישו על כל הכלים שהם מנופים.', pk(['נדנדה', 'מספריים', 'כדור', 'פותחן בקבוקים', 'חבל'], [0, 1, 3]), 'נדנדה, מספריים ופותחן.', 'באילו כלים יש מוט ונקודת משען.', 'מחפשים מוט קשיח שמסתובב סביב נקודה. בנדנדה נקודת המשען באמצע. במספריים היא הבורג. בפותחן היא שפת הפקק. לכדור ולחבל אין נקודת משען.', 'לחשוב שרק נדנדה היא מנוף. גם מספריים, צבת ומריצה הם מנופים.'),
+  ]),
+  SS('ramp', 'מישור משופע וגלגלת', 5, [
+    ['def', 'עוד שתי מכונות פשוטות', '<p><b>מישור משופע</b> (רמפה): מעלים משא בדרך ארוכה יותר, אבל בכוח קטן יותר.</p><p><b>גלגלת:</b> גלגל עם חבל. גלגלת קבועה משנה את <b>כיוון</b> הכוח: מושכים למטה, והמשא עולה.</p>'],
+    ['thm', 'אין מתנות חינם', '<p>מכונה פשוטה חוסכת כוח, אבל מאריכה את הדרך. העבודה הכוללת לא קטנה.</p>'],
+  ], [
+    SQ('צריך להעלות ארגז כבד למשאית. מה יקל הכי הרבה?', ['להרים אותו ישר למעלה', 'לדחוף אותו על רמפה ארוכה ומתונה', 'לדחוף אותו על רמפה קצרה ותלולה'], 1, 'רמפה ארוכה ומתונה דורשת הכי פחות כוח.', 'איזו דרך דורשת הכי פחות כוח.', 'ככל שהרמפה ארוכה ומתונה יותר, הכוח הדרוש קטן יותר. המחיר: צריך לדחוף לאורך דרך ארוכה יותר.', 'לחשוב שרמפה קצרה עדיפה כי הדרך קצרה. היא תלולה, ולכן דורשת הרבה כוח.'),
+    PQ('חברו כל מכונה פשוטה לדוגמה שלה.', mt([['מנוף', 'נדנדה'], ['מישור משופע', 'כבש לכיסא גלגלים'], ['גלגלת', 'תורן שמעלים בו דגל'], ['גלגל וציר', 'הגה של מכונית']]), 'נדנדה, כבש, תורן דגל, הגה.', 'איזו מכונה פשוטה פועלת בכל דוגמה.', 'נדנדה היא מוט על נקודת משען. כבש הוא רמפה, כלומר מישור משופע. בתורן מושכים חבל למטה והדגל עולה, וזו גלגלת. הגה הוא גלגל גדול שמסובב ציר.', 'להחליף בין גלגלת לגלגל וציר. בגלגלת יש חבל שעובר על הגלגל.'),
+  ]),
+  SS('design', 'תהליך התיכון', 5, [
+    ['recipe', 'כך עובדים מהנדסים', '<ol><li>מזהים <b>בעיה או צורך</b>.</li><li>קובעים <b>דרישות</b>: מה הפתרון חייב לעשות.</li><li>מעלים <b>רעיונות</b> ובוחרים אחד.</li><li><b>בונים</b> דגם.</li><li><b>בודקים</b> ומשפרים.</li></ol>'],
+  ], [
+    PQ('סדרו את שלבי תהליך התיכון.', ord(['מזהים בעיה', 'קובעים דרישות', 'מעלים רעיונות ובוחרים', 'בונים דגם', 'בודקים ומשפרים']), 'בעיה, דרישות, רעיונות, בנייה, בדיקה.', 'מה סדר השלבים בתהליך התיכון.', 'אי אפשר לפתור לפני שיודעים מה הבעיה. אחר כך מגדירים מה נחשב פתרון טוב (דרישות). רק אז חושבים על רעיונות, בונים ובודקים.', 'להתחיל מבנייה. בלי בעיה ודרישות לא יודעים מה לבנות.'),
+    SQ('בניתם גשר מקרטון, והוא קרס תחת המשקל. מה השלב הבא?', ['לוותר', 'לבדוק מה נכשל ולשפר את הדגם', 'לבנות בדיוק אותו גשר שוב'], 1, 'בדיקה ושיפור הם חלק מהתהליך.', 'מה עושים כשדגם נכשל.', 'כישלון של דגם הוא מידע. בודקים איפה הגשר נשבר ולמה, משנים את התכנון (למשל מוסיפים משולשים לחיזוק) ובודקים שוב.', 'לחשוב שדגם שנכשל אומר שהרעיון רע. כמעט כל מוצר עבר הרבה גרסאות.'),
+  ]),
+]);
+
+U('f_sci_env', 'האדם והסביבה 🌍', 'בסוף השיעור תדעו איך פעולות האדם משפיעות על הסביבה, מהו אפקט החממה, ומה אפשר לעשות.', [
+  SS('impact', 'איך אנחנו משפיעים', 5, [
+    ['idea', 'לכל פעולה יש מחיר', '<ul><li><b>זיהום אוויר:</b> ממכוניות, ממפעלים ומתחנות כוח.</li><li><b>זיהום מים וקרקע:</b> משפכים, מפסולת ומחומרי הדברה.</li><li><b>פגיעה בבתי גידול:</b> כריתת יערות, בנייה, ייבוש ביצות.</li><li><b>מינים פולשים:</b> מינים שהאדם הביא, והם דוחקים מינים מקומיים.</li></ul>'],
+  ], [
+    PQ('חברו כל פעולה לפגיעה שהיא גורמת.', mt([['נסיעה במכונית', 'זיהום אוויר'], ['שפכים שזורמים לנחל', 'זיהום מים'], ['כריתת יער', 'אובדן בית גידול'], ['שחרור חיית מחמד זרה לטבע', 'מין פולש']]), 'כל פעולה ופגיעתה.', 'איזו פגיעה גורמת כל פעולה.', 'מהמכונית יוצא עשן לאוויר. שפכים מלכלכים את המים. כשכורתים יער, בעלי החיים שגרו בו מאבדים את ביתם. חיה זרה שמשתחררת עלולה להתרבות ולפגוע במינים מקומיים.', 'לחשוב ששחרור חיה לטבע הוא תמיד מעשה טוב. מין זר עלול לדחוק מינים מקומיים.'),
+    SQ('המיינה היא ציפור שהובאה לישראל, התרבתה ודוחקת ציפורים מקומיות. מה היא?', ['מין מוגן', 'מין פולש', 'מין בסכנת הכחדה'], 1, 'מין זר שמתפשט ופוגע במקומיים.', 'איך קוראים למין זר שמזיק למינים המקומיים.', 'מין פולש הוא מין שהגיע בעזרת האדם לאזור שלא חי בו קודם, מתרבה מהר ופוגע במינים המקומיים. המיינה היא דוגמה מוכרת בישראל.', 'לבחור "בסכנת הכחדה". ההפך הוא הנכון: היא מתרבה מאוד.'),
+  ]),
+  SS('green', 'אפקט החממה', 5, [
+    ['def', 'שמיכה סביב כדור הארץ', '<p>גזים באוויר, כמו <b>פחמן דו-חמצני</b>, כולאים חלק מהחום ליד כדור הארץ. זה <b>אפקט החממה</b>, ובלעדיו היה כאן קפוא.</p><p>שרפת פחם, נפט וגז מוסיפה לאוויר הרבה פחמן דו-חמצני. ה"שמיכה" מתעבה, וכדור הארץ <b>מתחמם</b>.</p>'],
+  ], [
+    PQ('סדרו את שרשרת הסיבה והתוצאה.', ord(['שורפים דלקים בתחנות כוח ובמכוניות', 'נפלט פחמן דו-חמצני לאוויר', 'יותר חום נכלא ליד כדור הארץ', 'הטמפרטורה הממוצעת עולה'], 'הקישו מהסיבה הראשונה ועד התוצאה.'), 'שרפה, פליטה, כליאת חום, התחממות.', 'מה הסדר של התהליך שמוביל להתחממות.', 'הכול מתחיל בשרפה. בשרפה נפלט פחמן דו-חמצני. הגז הזה כולא חום. כשנכלא יותר חום, הטמפרטורה עולה.', 'לחשוב שאפקט החממה הוא רק רע. בלעדיו לא היו חיים. הבעיה היא שהוא התחזק.'),
+    SQ('איך עצים עוזרים נגד ההתחממות?', ['הם קולטים פחמן דו-חמצני מהאוויר', 'הם מקררים את האוויר ברוח', 'הם לא עוזרים'], 0, 'בפוטוסינתזה הצמח קולט פחמן דו-חמצני.', 'מה הקשר בין עצים לפחמן דו-חמצני.', 'בפוטוסינתזה צמחים קולטים פחמן דו-חמצני ומשתמשים בו לבניית החומר שלהם. יער גדול מוציא מהאוויר כמות גדולה של הגז. כשכורתים או שורפים יער, הגז חוזר לאוויר.', 'לחשוב שעצים רק "נותנים חמצן". התפקיד שלהם בקליטת פחמן דו-חמצני חשוב באותה מידה.'),
+  ]),
+  SS('act', 'מה אפשר לעשות', 4, [
+    ['idea', 'קיימות', '<p><b>קיימות</b> היא להשתמש במשאבים כך שיישארו גם לדורות הבאים.</p><p>חוסכים חשמל ומים, נוסעים בתחבורה ציבורית או באופניים, מפחיתים פסולת, ושומרים על שטחים טבעיים.</p>'],
+  ], [
+    PQ('הקישו על כל הפעולות שמפחיתות פליטת פחמן דו-חמצני.', pk(['לנסוע לבית הספר באופניים', 'להשאיר מזגן דולק בבית ריק', 'לכבות אור כשיוצאים מהחדר', 'לנסוע באוטובוס במקום במכונית פרטית', 'לזרוק אוכל טוב לפח'], [0, 2, 3]), 'אופניים, כיבוי אור ואוטובוס.', 'אילו פעולות חוסכות אנרגיה.', 'רוב החשמל והדלק מגיעים משרפה. אופניים לא שורפים דלק. כיבוי אור חוסך חשמל. באוטובוס אחד נוסעים הרבה אנשים במקום הרבה מכוניות. מזגן בבית ריק ואוכל שנזרק הם בזבוז.', 'לחשוב שפעולה של אדם אחד לא משנה. כשמיליונים עושים אותה, היא משנה מאוד.'),
+    SQ('מה פירוש "שימוש בר-קיימא" ביער?', ['לכרות את כל העצים עכשיו', 'לכרות מעט ולשתול במקומם, כדי שהיער יישאר', 'לא לגעת ביער לעולם'], 1, 'משתמשים בלי לכלות.', 'איך משתמשים במשאב בלי להרוס אותו.', 'קיימות אינה איסור להשתמש. היא שימוש בקצב שהטבע מסוגל לחדש. כורתים רק חלק מהעצים ושותלים חדשים, וכך היער נשאר גם לדורות הבאים.', 'לחשוב שקיימות פירושה לא להשתמש בכלל.'),
   ]),
 ]);
 })();
