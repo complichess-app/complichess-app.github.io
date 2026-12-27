@@ -938,9 +938,10 @@ details.sol.lock > summary::before { content: ""; }
 
 /* subjects on the home screen (a course whose course.js defines SUBJECTS) */
 .subjs { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 4px; }
-.subj { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 18px; border-radius: 16px; border: 2px solid var(--line, #DDD8F0); background: var(--card, #fff); color: inherit; font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+.subj { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 18px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; font-size: 1.05rem; cursor: pointer; }
+.dk .subj { background: #221D38; color: #F1EDFF; border-color: #3A3360; }
 .subj .se { font-size: 1.5rem; }
-.subj.on { border-color: var(--pri, #6C4DF6); background: var(--pri, #6C4DF6); color: #fff; }
+.subj.on, .dk .subj.on { border-color: #6C4DF6; background: #6C4DF6; color: #fff; }
 .subj-note { margin: 6px 0 0; color: var(--ink-2); font-size: .95rem; }
 bdi.en { font-family: "Rubik", "Varela Round", Arial, sans-serif; font-weight: 600; }
 
