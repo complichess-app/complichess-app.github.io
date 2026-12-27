@@ -443,7 +443,7 @@ function linksHTML(){
 // ---------- Complichess: ads, game settings, clans, players ----------
 const CG_PLACE={pregame:'לפני משחק',box:'בקוביית הפרסומת',both:'בשני המקומות'};
 const CG_LANG={'':'כל השפות',he:'עברית',en:'אנגלית',ar:'ערבית',ru:'רוסית',es:'ספרדית',fr:'צרפתית'};
-const CG_SET=[['ads_on','הפרסומות שלך פועלות','check'],['box_on','קוביית פרסומת במסך הבית','check'],['house_ads','כשאין פרסומת שלך: הודעה קצרה על Plus','check'],['ad_every','פרסומת לפני כל משחק מספר','num',1,50],['ad_skip','שניות עד "דלג"','num',0,30],['clans_on','קלאנים פתוחים','check'],['chat_on','צ׳אט הקלאנים פתוח','check']];
+const CG_SET=[['ads_on','הפרסומות שלך פועלות','check'],['box_on','קוביית פרסומת במסך הבית','check'],['house_ads','כשאין פרסומת שלך: הודעה קצרה על Plus','check'],['ad_every','פרסומת לפני כל משחק מספר','num',1,50],['ad_skip','שניות עד "דלג"','num',0,30],['clans_on','קלאנים פתוחים','check'],['chat_on','צ׳אט הקלאנים פתוח','check'],['rule_leap','חוק: קפיצת המלך','check'],['rule_pawn','חוק: המהלך הראשון הוא של רגלי','check'],['rule_shield','חוק: מגן הכתר','check'],['rule_ban','חוק: פסילה לפני המשחק','check'],['market_on','מחירים חיים ושוק הכלים','check']];
 async function loadCg(){
   try{
     const[o,a]=await Promise.all([sb.rpc('cg_admin_overview'),sb.from('cg_ads').select('*').order('created_at',{ascending:false})]);
