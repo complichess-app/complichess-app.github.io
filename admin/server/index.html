@@ -146,7 +146,7 @@ function draw(){
   if(on)body=`<div class="card stats"><div><b>${stats.search}</b><span class="mute">חיפושים</span></div><div><b>${stats.other}</b><span class="mute">השלמות</span></div><div><b>${stats.fail}</b><span class="mute">נכשלו</span></div></div>
     <div class="card row"><button class="ghost" id="stop">כיבוי השרת</button><a class="btn ghost" href="/admin/" target="_blank">דף הניהול</a><a class="btn ghost" href="/travel/" target="_blank">האתר ללקוחות</a></div>`;
   const lg=LOG.length?`<div class="card"><b>פעילות</b><div class="log">${LOG.map(l=>`<div>${esc(l)}</div>`).join('')}</div></div>`:'';
-  app.innerHTML=`<h1>שרת Bar Lvovski Travel</h1>${cloudHTML()}${head}${body}${lg}`;
+  app.innerHTML=`<h1>שרת Barusik Travel</h1>${cloudHTML()}${head}${body}${lg}`;
   const $=id=>document.getElementById(id);
   $('cld')&&($('cld').onclick=async()=>{$('cld').disabled=true;await cloudConnect()});$('clx')&&($('clx').onclick=cloudOff);$('cls')&&($('cls').onclick=async()=>{$('cls').disabled=true;await cloudSign()});
   const copy=async(text,el)=>{let ok=false;try{await navigator.clipboard.writeText(text);ok=true}catch{}el.textContent=ok?'✓ הועתק':'ההעתקה נחסמה, נסו שוב'};
