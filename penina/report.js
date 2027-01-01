@@ -30,6 +30,10 @@
     quiz: ['#5856D6', '<path d="M14 16h32a4 4 0 014 4v17a4 4 0 01-4 4H28l-9 8v-8h-5a4 4 0 01-4-4V20a4 4 0 014-4z" fill="#fff"/>'],
     trivia: ['#AF52DE', '<path d="M24 24a6.500 6.500 0 1110 5.500c-3 2-4 3.500-4 6.500" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><circle cx="30" cy="44" r="3" fill="#fff"/>'],
     tap: ['#FF2D55', '<circle cx="30" cy="30" r="17" fill="none" stroke="#fff" stroke-width="4"/><circle cx="30" cy="30" r="7" fill="#fff"/>'],
+    run: ['#1F62C4', '<path d="M10 47h40" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="37" cy="15" r="5" fill="#fff"/><path d="M33 23l-6 11 8 5-3 8M27 34l-5 6h-7M33 23l7 7 6-2M32 23l-9 1-3 6" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>'],
+    plan: ['#30A14E', '<circle cx="21" cy="21" r="8" fill="#fff"/><circle cx="40" cy="21" r="8" fill="#fff"/><circle cx="21" cy="40" r="8" fill="#fff"/><circle cx="40" cy="40" r="7" fill="none" stroke="#fff" stroke-width="2.5"/>'],
+    war: ['#30B050', '<path d="M0 0h60v25L0 35z" fill="#0A7AFF"/><path d="M0 35l60-10" stroke="#fff" stroke-width="3"/><circle cx="21" cy="17" r="8" fill="#fff"/><rect x="34" y="37" width="15" height="15" rx="4" fill="#fff"/>'],
+    cut: ['#C9104A', '<path d="M11 21h17l-5 19H11a4 4 0 01-4-4V25a4 4 0 014-4zM36 21h13a4 4 0 014 4v11a4 4 0 01-4 4H31z" fill="#fff"/><path d="M36 9L25 51" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5"/>'],
     dodge: ['#00A3A3', '<path d="M16 40l14-22 14 22z" fill="#fff"/>'], catch: ['#FF9500', '<path d="M13 28h34l-4 18H17z" fill="#fff"/><circle cx="30" cy="17" r="5" fill="#fff"/>'],
   };
   const icon = (k) => { const [c, p] = ICO[k] || ICO.quiz; return `<svg class="ico" viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="${c}"/>${p}</svg>`; };
