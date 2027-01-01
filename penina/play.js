@@ -298,11 +298,12 @@
       [sw('<path d="M14 0v7M26 0v7M2 27h36" stroke="var(--rp-3)" stroke-width="2"/><rect x="7" y="6" width="26" height="10" rx="3" fill="var(--rp-label)"/>'), t('rnHigh')],
       g.bus && [sw('<path d="M2 26h36" stroke="var(--rp-3)" stroke-width="2"/><rect x="4" y="8" width="32" height="15" rx="4" fill="#F2A900"/><path d="M8 12h24v5H8z" fill="#fff"/><circle cx="12" cy="24" r="3" fill="var(--rp-label)"/><circle cx="28" cy="24" r="3" fill="var(--rp-label)"/>'), t('rnBus')],
     ], [{ label: t('pStart'), go: () => race(m, g, pic, false) }]);
+    if (g.hud && g.hud.bus && g.bus) m.querySelectorAll('.rp-row b')[3].textContent = g.hud.bus;
     m._stop = () => {};
   }
   function race(m, g, pic, endless) {
     const D = (g.goal || 1000), things = arr(g.things), low = things.filter((o) => o.kind === 'low'), high = things.filter((o) => o.kind === 'high'), pick = things.filter((o) => o.kind === 'pick'), power = pick.filter((o) => o.charge), sweets = pick.filter((o) => !o.charge);
-    m.innerHTML = `<div class="pl-run"><div class="pl-hud"><div><small>${E(t('rnDist'))}</small><b class="n" data-d>0</b></div><div class="ctr ${endless ? 'hide' : ''}"><small>${E(t('rnLeaves'))}</small><b class="n" data-c></b></div><div class="end"><small>${E(t('rnBatt'))}</small><b class="n pl-batt"><u><i></i></u><span data-b></span></b></div></div><div class="pl-road ${endless ? 'hide' : ''}"><i></i></div><div class="pl-board"><canvas></canvas><div class="pl-say" aria-live="polite"></div></div></div>`;
+    m.innerHTML = `<div class="pl-run"><div class="pl-hud"><div><small>${E(t('rnDist'))}</small><b class="n" data-d>0</b></div><div class="ctr ${endless ? 'hide' : ''}"><small>${E(S(g.hud && g.hud.left) || t('rnLeaves'))}</small><b class="n" data-c></b></div><div class="end"><small>${E(S(g.hud && g.hud.meter) || t('rnBatt'))}</small><b class="n pl-batt"><u><i></i></u><span data-b></span></b></div></div><div class="pl-road ${endless ? 'hide' : ''}"><i></i></div><div class="pl-board"><canvas></canvas><div class="pl-say" aria-live="polite"></div></div></div>`;
     const bx = m.querySelector('.pl-board'), cv = bx.querySelector('canvas'), sayEl = m.querySelector('.pl-say'), road = m.querySelector('.pl-road i');
     const W = 400, bw = Math.min(bx.clientWidth || 358, 560), k = bw / W, H = Math.round(clampN((m.clientHeight - 104) / k, 380, 820)), GY = Math.round(H * 0.74), dpr = Math.min(3, devicePixelRatio || 1), rtl = isRtl(m), quiet = calm();
     cv.width = W * k * dpr; cv.height = H * k * dpr; cv.style.width = bw + 'px'; cv.style.height = H * k + 'px';
@@ -419,6 +420,14 @@
         c.fillStyle = '#1C1C1E'; for (const w of [-84, -52, 52, 84]) { c.beginPath(); c.arc(X + w, GY - 7, 8, 0, 7); c.fill(); }
       } c.restore();
     }
+    /* the other goal: a small room with one door, free or taken */
+    function room(x, open, taken) {
+      const X = sx(x); c.fillStyle = '#1F62C4'; box(c, X - 62, GY - 124, 124, 124, 10); c.fill(); c.fillStyle = '#F2F2F7'; box(c, X - 24, GY - 90, 48, 90, 4); c.fill();
+      if (!taken) { c.fillStyle = '#FFE9A8'; c.fillRect(X - 20, GY - 86, 40, 86); c.fillStyle = '#FFFFFF'; box(c, X - 9, GY - 40, 18, 18, 3); c.fill(); box(c, X - 13, GY - 24, 26, 12, 6); c.fill(); c.fillRect(X - 6, GY - 13, 12, 13); }
+      c.fillStyle = '#DCEBF5'; const w = taken ? 40 : 40 * (1 - open * 0.82); c.fillRect(X - 20, GY - 86, w, 86); c.fillStyle = '#1C1C1E'; if (w > 12) { c.beginPath(); c.arc(X - 20 + w - 7, GY - 42, 3, 0, 7); c.fill(); }
+      c.fillStyle = taken ? '#D70015' : '#248A3D'; box(c, X - 22, GY - 116, 44, 20, 5); c.fill(); c.fillStyle = '#fff'; c.font = `700 13px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S(taken ? g.goalTaken || '✕' : g.goalSign || 'WC'), X, GY - 105, 40);
+    }
+    const isRoom = g.goalArt === 'room';
     const tall = clampN((GY - 250) / 260, 0.5, 1.25), sky = Array.from({ length: 14 }, (_, i) => [i * 68, 40 + ((i * 53) % 88) * tall, 46 + ((i * 29) % 18)]), far = Array.from({ length: 12 }, (_, i) => [i * 80, (110 + ((i * 67) % 130)) * tall, 54 + ((i * 31) % 22)]);
     function draw() {
       c.setTransform(k * dpr, 0, 0, k * dpr, 0, 0); c.clearRect(0, 0, W, H); if (G.shake) c.translate(rnd(-4, 4) * G.shake * 3, rnd(-3, 3) * G.shake * 3);
@@ -429,14 +438,14 @@
       c.font = `600 13px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = K.ink2;
       for (let q = Math.floor((G.d - 120) / (50 * PXM)); q * 50 * PXM < G.d + W; q++) { const X = sx(RUNX + q * 50 * PXM - G.d); if (q > 0 && (endless || q * 50 <= D)) { c.fillText(t('gM', { n: (q * 50).toLocaleString() }), X, GY + 40); c.fillRect(X - 1, GY + 10, 2, 12); } }
       c.fillStyle = K.sep; for (let i = -1; i < 9; i++) { const X = i * 56 - (G.d % 56); c.fillRect(rtl ? W - X - 26 : X, GY + 66, 26, 3); }
-      const tr = D * PXM + 150; if (!endless && G.phase !== 'late' && G.d > tr - W - 200) { const wait = G.d >= tr - 1, T0 = G.phase === 'in' ? G.t : 0, at = G.inAt || (wait && (G.inAt = T0)), since = wait ? T0 - at : 0; G.aboard = wait; const go = Math.max(0, since - 1); train(RUNX + tr - G.d + go * go * 260, wait ? 1 - clampN(since * 2.4, 0, 1) : 1); }
-      if (G.phase === 'late') train(60 + Math.pow(Math.max(0, G.t), 2) * 150 + 90, 0);
+      const tr = D * PXM + 150; if (!endless && G.phase !== 'late' && G.d > tr - W - 200) { const wait = G.d >= tr - 1, T0 = G.phase === 'in' ? G.t : 0, at = G.inAt || (wait && (G.inAt = T0)), since = wait ? T0 - at : 0; G.aboard = wait; const go = Math.max(0, since - 1); if (isRoom) room(RUNX + tr - G.d, wait ? 1 - clampN((since - 0.25) * 2.4, 0, 1) : 1, wait && since > 0.7); else train(RUNX + tr - G.d + go * go * 260, wait ? 1 - clampN(since * 2.4, 0, 1) : 1); }
+      if (G.phase === 'late') isRoom ? room(280, 0, true) : train(60 + Math.pow(Math.max(0, G.t), 2) * 150 + 90, 0);
       for (const o of G.objs) {
         const x = RUNX + o.x - G.d; if (x < -120 || x > W + 120) continue;
         if (o.kind === 'bus') { bus(x, o.o); continue; }
         if (o.hit) c.globalAlpha = 0.35;
         if (o.kind === 'high') { const X = sx(x); c.strokeStyle = K.ink3; c.lineWidth = 1.5; c.beginPath(); c.moveTo(X - 24, 0); c.lineTo(X - 24, GY - 103); c.moveTo(X + 24, 0); c.lineTo(X + 24, GY - 103); c.stroke(); box(c, X - 37, GY - 104, 74, 34, 7); c.fillStyle = '#1C1C1E'; c.fill(); c.strokeStyle = K.sep; c.lineWidth = 1; c.stroke(); c.fillStyle = '#FFCC00'; c.font = `700 ${/\p{Extended_Pictographic}/u.test(o.o.e) ? 24 : 18}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(S(o.o.e), X, GY - 86, 66); }
-        else if (o.kind === 'pick') { const X = sx(x), y = GY - o.h0 - 16 - (quiet ? 0 : Math.sin(G.run * 0.4 + o.x) * 3); c.fillStyle = o.o.charge ? K.green : K.tint; c.beginPath(); c.arc(X, y, 18, 0, 7); c.fill(); c.fillStyle = K.card; c.beginPath(); c.arc(X, y, 15.5, 0, 7); c.fill(); if (o.o.charge) { c.fillStyle = K.green; c.beginPath(); c.moveTo(X + 3, y - 10); c.lineTo(X - 6, y + 2); c.lineTo(X - 0.5, y + 2); c.lineTo(X - 3, y + 10); c.lineTo(X + 6, y - 2); c.lineTo(X + 0.5, y - 2); c.closePath(); c.fill(); } else thing(c, S(o.o.e), X, y, 19, K); }
+        else if (o.kind === 'pick') { const X = sx(x), y = GY - o.h0 - 16 - (quiet ? 0 : Math.sin(G.run * 0.4 + o.x) * 3); c.fillStyle = o.o.charge ? K.green : K.tint; c.beginPath(); c.arc(X, y, 18, 0, 7); c.fill(); c.fillStyle = K.card; c.beginPath(); c.arc(X, y, 15.5, 0, 7); c.fill(); if (o.o.charge && !o.o.plain) { c.fillStyle = K.green; c.beginPath(); c.moveTo(X + 3, y - 10); c.lineTo(X - 6, y + 2); c.lineTo(X - 0.5, y + 2); c.lineTo(X - 3, y + 10); c.lineTo(X + 6, y - 2); c.lineTo(X + 0.5, y - 2); c.closePath(); c.fill(); } else thing(c, S(o.o.e), X, y, 19, K); }
         else thing(c, S(o.o.e), sx(x), GY - 16, 36, K);
         c.globalAlpha = 1;
       }
