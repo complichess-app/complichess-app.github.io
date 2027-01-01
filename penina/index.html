@@ -330,7 +330,7 @@ function goBtn(){
   for(const x of['#sendBox','#sendLine'])$(x).classList.toggle('hide',!lacksChat());
   $('#sendLine').innerHTML=`${esc(t('sendLine'))} <a href="/${L}/terms/" target="_blank" style="color:inherit">${esc(t('termsL'))}</a>`;
   if(REQ?.status==='pending'&&!REQ.chat_at){b.textContent=t('sendBtn');m.textContent=t('needChat');return}
-  const price=REQ?.status==='pending'&&REQ.paid?null:payPrice();
+  const price=REQ?.status==='pending'?null:payPrice();
   if(price!==null){const bank=PAY&&PAY.mode==='manual';b.textContent=t(bank?'payBtnM':'payBtn',{p:price});m.textContent=t('payMsg');const s=document.querySelector('[data-t=askSub]');if(s)s.textContent=t(bank?'paySubM':'paySub');return}
   if(REQ?.status==='pending'){b.textContent=t('recheck');m.textContent=t('pending');pollReq=setInterval(async()=>{if(document.hidden)return;await loadReq();if(REQ?.status!=='pending'){goBtn();if(window.PList)PList.load()}},20000);return}
   b.textContent=t('request');if(REQ?.status==='declined')m.textContent=t('declined');
@@ -351,7 +351,7 @@ async function go(){
   if(getJob())return runJob(getJob());
   if(READY)return PHome.openMine(READY,$('#goBtn'));
   if(REQ?.status!=='approved'){
-    let id=REQ?.status==='pending'?REQ.id:null;const price=id&&REQ.paid?null:payPrice();
+    let id=REQ?.status==='pending'?REQ.id:null;const price=id&&(REQ.paid||REQ.chat_at)?null:payPrice();
     if(lacksChat()){
       if(!FULL){$('#local').classList.add('hide');$('#start').classList.remove('hide');$('#readMsg').textContent=t('pickAgain');scrollTo(0,0);return}
       if(!id){const r=await sb.rpc('pn_request',{p_msgs:STATS.total,p_people:STATS.people.length,p_lang:L,p_mb:STATS.sizeMb||0});
@@ -443,7 +443,7 @@ async function share(){
 <script src="extra.js?v=13"></script>
 <script src="play.js?v=2"></script>
 <script src="report.js?v=3"></script>
-<script src="home.js?v=5"></script>
+<script src="home.js?v=6"></script>
 <script>
 // Opening Penina never opens a report by itself: the chat in progress and the last report wait on the home page
 try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv&&sv.stats&&sv.excerpt&&!sv.report&&Date.now()-sv.at<14*864e5){STATS=sv.stats;EXCERPT=sv.excerpt;idb('readonly',s=>s.get('full')).then(v=>{if(!FULL&&v)FULL=v}).catch(()=>{})}}catch{}
