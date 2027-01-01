@@ -164,7 +164,7 @@
   /* ---------- excerpt for the writer: whole conversations spread across the history, private details masked ---------- */
   const mask = (s) => s.replace(/\b[\w.+-]+@[\w-]+\.[\w.]+\b/g, '[email]').replace(/https?:\/\/\S+/g, '[link]').replace(/(\+?\d[\d\s-]{7,}\d)/g, '[phone]').replace(/\b\d{9}\b/g, '[id]');
   /* the whole chat when it fits; otherwise whole days (the busiest first, then spread evenly), never cut mid-conversation */
-  function excerpt(msgs, budget = 330000) {
+  function excerpt(msgs, budget = 330000, cut = 500, newest = false) {
     const useful = msgs.filter((m) => !m.deleted);
     const pad = (n) => String(n).padStart(2, '0');
     const lines = []; let prevMedia = null;
@@ -172,11 +172,12 @@
       if (m.media && prevMedia === m.who) continue; // a run of pictures from one person is one line
       prevMedia = m.media ? m.who : null;
       const d = new Date(m.t), day = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-      const body = m.media ? '[media]' : mask(m.text).replace(/\n+/g, ' / ').slice(0, 500);
+      const body = m.media ? '[media]' : mask(m.text).replace(/\n+/g, ' / ').slice(0, cut);
       lines.push({ day, s: `${day} ${pad(d.getHours())}:${pad(d.getMinutes())} | ${m.who}: ${body}` });
     }
     const total = lines.reduce((n, l) => n + l.s.length + 1, 0);
     if (total <= budget) return lines.map((l) => l.s).join('\n');
+    if (newest) { let left = budget, i = lines.length; while (i > 0 && left > lines[i - 1].s.length + 1) left -= lines[--i].s.length + 1; return lines.slice(i).map((l) => l.s).join('\n'); }
     const days = new Map();
     for (const l of lines) { if (!days.has(l.day)) days.set(l.day, { size: 0, n: 0, rows: [] }); const g = days.get(l.day); g.rows.push(l.s); g.size += l.s.length + 1; g.n++; }
     const order = [...days.keys()], keep = new Set(); let used = 0;
@@ -191,11 +192,14 @@
     return out.join('\n').slice(0, budget);
   }
 
+  /* the whole chat as it goes to Bar: the same lines with the same masking, nothing skipped (past 11 million characters, the oldest go) */
+  const full = (msgs) => excerpt(msgs, 11e6, 4000, true);
+
   /* the whole job in one call: read, parse, count. Runs in a worker when it can, so a long chat never freezes the page */
   async function analyze(file) {
     const msgs = parse(await readFile(file));
     if (!msgs.length) throw new Error('bad');
-    return msgs.length < 50 ? { n: msgs.length } : { n: msgs.length, stats: stats(msgs), excerpt: excerpt(msgs) };
+    return msgs.length < 50 ? { n: msgs.length } : { n: msgs.length, stats: stats(msgs), excerpt: excerpt(msgs), full: full(msgs) };
   }
   const SRC = typeof document !== 'undefined' && document.currentScript ? document.currentScript.src : null;
   function open(file) {

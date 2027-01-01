@@ -194,11 +194,12 @@
   const isPlaceholder = (n) => n.startsWith(t('nmP') + ' ') && /\d+$/.test(n);
   function renameAll(map) {
     for (const p of STATS.people) if (map[p.name]) p.name = map[p.name];
-    EXCERPT = EXCERPT.split('\n').map((ln) => {
+    const lines = (txt) => txt.split('\n').map((ln) => {
       const m = ln.match(/^\d{4}-\d\d-\d\d \d\d:\d\d \| /); if (!m) return ln;
       const k = ln.indexOf(': ', m[0].length); if (k < 0) return ln;
       const who = ln.slice(m[0].length, k); return map[who] ? m[0] + map[who] + ln.slice(k) : ln;
     }).join('\n');
+    EXCERPT = lines(EXCERPT); if (FULL) { FULL = lines(FULL); keepFull(); }
     if (REPORT === null) saveLocal();
   }
   window.PNames = {
@@ -247,24 +248,24 @@
       if (!sb || !USER) { box.innerHTML = ''; return; }
       let rows = [], ok = true;
       try {
-        const q = await sb.from('pn_requests').select('id,status,created_at,done_at,headline:report->>headline').eq('uid', USER.id).order('created_at', { ascending: false }).limit(40);
+        const q = await sb.from('pn_requests').select('id,status,created_at,done_at,chat_at,headline:report->>headline').eq('uid', USER.id).order('created_at', { ascending: false }).limit(40);
         if (q.error) ok = false; rows = q.data || [];
       } catch { ok = false; }
       const done = rows.filter((r) => r.headline), open = rows.filter((r) => !r.headline);
       let html = `<div class="mhead"><h2>${E(t('tabMine'))}</h2><button class="go" type="button" data-new style="padding:0 22px;height:48px;font-size:16px">＋ ${E(t('tabNew'))}</button></div>`;
       // the chat that is waiting on this device
-      const hv = here();
+      const hv = READY ? null : here();
       if (hv) {
         const st = REQ && REQ.status;
-        const s = localStorage.getItem('penina.job') ? tag(t('stWriting'), 'amber') : st === 'approved' ? tag(t('stApproved'), 'mint') : st === 'pending' ? tag(t('stPending'), 'amber') : st === 'declined' ? tag(t('stDeclined'), 'muted') : tag(t('stLocal'), 'muted');
+        const s = localStorage.getItem('penina.job') ? tag(t('stWriting'), 'amber') : st === 'approved' ? tag(t('stApproved'), 'mint') : st === 'pending' ? tag(t(REQ.chat_at ? 'stPending' : 'stNoChat'), 'amber') : st === 'declined' ? tag(t('stDeclined'), 'muted') : tag(t('stLocal'), 'muted');
         html += `<div class="mrow here"><span class="dot" style="background:hsl(${hue(chatName(hv.stats))} 70% 72%)">${E(initial(chatName(hv.stats)))}</span><div class="mtx"><b>${E(chatName(hv.stats))}</b><span>${E(t('onDevice'))} · ${Number(hv.stats.total || 0).toLocaleString()} ${E(t('msgs'))}</span>${s}</div><button class="go" type="button" data-here style="height:46px;padding:0 20px;font-size:16px">${E(t('cont'))}</button></div>`;
       }
       // a request with no chat left on this device: the customer uploads it again
       const mine = hv && REQ ? REQ.id : null;
       for (const r of open) {
         if (r.id === mine) continue;
-        const s = r.status === 'approved' ? tag(t('stApprovedUp'), 'mint') : r.status === 'pending' ? tag(t('stPending'), 'amber') : r.status === 'declined' ? tag(t('stDeclined'), 'muted') : tag(r.status, 'muted');
-        html += `<div class="mrow"><span class="dot" style="background:var(--plum-2)">?</span><div class="mtx"><b>${E(t('reqFrom', { d: day(r.created_at) }))}</b>${s}</div>${r.status === 'approved' ? `<button class="btn2" type="button" data-new>${E(t('upload'))}</button>` : ''}</div>`;
+        const s = r.status === 'approved' ? tag(t('stApprovedUp'), 'mint') : r.status === 'pending' ? tag(t(r.chat_at ? 'stPending' : 'stNoChat'), 'amber') : r.status === 'declined' ? tag(t('stDeclined'), 'muted') : tag(r.status, 'muted');
+        html += `<div class="mrow"><span class="dot" style="background:var(--plum-2)">?</span><div class="mtx"><b>${E(t('reqFrom', { d: day(r.created_at) }))}</b>${s}</div>${r.status === 'approved' || (r.status === 'pending' && !r.chat_at) ? `<button class="btn2" type="button" data-new>${E(t('upload'))}</button>` : ''}</div>`;
       }
       for (const r of done) {
         html += `<div class="mrow"><span class="dot" style="background:hsl(${hue(r.headline)} 70% 72%)">${E(initial(r.headline))}</span><div class="mtx"><b>${E(r.headline)}</b><span>${E(day(r.done_at || r.created_at))}</span></div><div class="mbt"><button class="go" type="button" data-open="${E(r.id)}" style="height:46px;padding:0 20px;font-size:16px">${E(t('myOpen'))}</button><button class="btn2" type="button" data-send="${E(r.id)}" style="height:46px">${E(t('mySend'))}</button></div></div>`;
