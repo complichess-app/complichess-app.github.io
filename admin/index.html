@@ -330,7 +330,7 @@ function peninaHTML(){
   <p class="mute small" style="margin-bottom:10px">הדוחות נכתבים בשיחה עם Claude, לא דרך ה־API, אז הם לא עולים מהקרדיט. הלקוח שולח את הצ׳אט יחד עם הבקשה: שולחים אותו מכאן ל־Claude, ומצרפים לכאן את קובץ הדוח שחוזר. הצ׳אט נמחק לבד 30 יום אחרי שהדוח מוכן, ומיד אם דוחים.</p>
   ${PNR.length?`<div class="panel rows">${PNR.map(r=>{const v=PN_ST[r.status]||[r.status,'m'];return`<div class="rowx"><small>${d(r.created_at)}</small><b dir="ltr">${esc(r.email)}</b><span>${n(r.msgs)} הודעות${Number(r.mb)?' · '+Number(r.mb).toLocaleString(undefined,{maximumFractionDigits:1})+' MB':''} · ${n(r.people)} משתתפים · ${PN_LANG[r.lang]||esc(r.lang)}</span>${r.paid?'<span class="pill y">שולם</span>':''}<span class="sp"></span>
     ${r.status==='pending'?`<span class="pill ${r.chat_at?'y':'m'}">${r.chat_at?'הצ׳אט הגיע':'מחכים לצ׳אט'}</span>`:`<span class="pill ${v[1]}">${v[0]}</span>${r.cost_usd!=null?` <span class="mute small">${(PN_MODEL[r.model]||[r.model])[0]}${pnCost(r)}</span>`:''}`}
-    ${r.chat_at?`<button data-a="pnsend" data-id="${esc(r.id)}">שליחה ל־Claude</button><button class="ghost" data-a="pnchat" data-id="${esc(r.id)}">קריאת הצ׳אט</button>`:''}${r.status==='pending'?`<button class="ghost" data-a="pnattach" data-id="${esc(r.id)}">צירוף דוח</button><button class="ghost" data-a="pn" data-id="${esc(r.id)}">דחייה</button>`:''}${r.has_report?`<button class="ghost" data-a="pnopen" data-id="${esc(r.id)}">פתיחת הדוח</button>`:''}
+    ${r.chat_at?`<button data-a="pnsend" data-id="${esc(r.id)}">שליחה ל־Claude</button><button class="ghost" data-a="pnchat" data-id="${esc(r.id)}">קריאת הצ׳אט</button>`:''}${r.status==='pending'?`<button class="ghost" data-a="pnattach" data-id="${esc(r.id)}">צירוף דוח</button><button class="ghost" data-a="pn" data-id="${esc(r.id)}">דחייה</button>`:''}${r.has_report?`<button class="ghost" data-a="pnopen" data-id="${esc(r.id)}">פתיחת הדוח</button><button class="ghost" data-a="pnattach" data-id="${esc(r.id)}">החלפת הדוח</button>`:''}
     ${r.chat_note?`<p class="small" style="flex-basis:100%;margin:4px 0 0;white-space:pre-wrap"><b>הלקוח כתב:</b> ${esc(r.chat_note)}</p>`:''}</div>`}).join('')}</div>`:'<p class="mute panel">עוד אין בקשות.</p>'}</section>`;
 }
 function payHTML(){
@@ -659,7 +659,7 @@ const ACT={
   pnattach:el=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';
     i.onchange=async()=>{const f=i.files[0];if(!f)return;let j;try{j=JSON.parse(await f.text())}catch{}
       if(!j||typeof j!=='object'||!j.headline){toast('זה לא קובץ דוח של פנינה',5000);return}
-      const r=PNR.find(x=>x.id===el.dataset.id);if(!confirm(`לצרף את "${j.headline}" לבקשה של ${r.email}? הלקוח יראה את הדוח מיד.`))return;
+      const r=PNR.find(x=>x.id===el.dataset.id);if(!confirm(r.has_report?`להחליף את הדוח של ${r.email} ב"${j.headline}"? הקישור נשאר אותו קישור.`:`לצרף את "${j.headline}" לבקשה של ${r.email}? הלקוח יראה את הדוח מיד.`))return;
       if(await after(()=>sb.rpc('pn_admin_set_report',{p_id:r.id,p_report:j}),'הדוח צורף ומחכה ללקוח')){await loadPenina();draw()}};i.click()},
   pnopen:async el=>{el.disabled=true;const{data,error}=await sb.rpc('pn_admin_share',{p_id:el.dataset.id});el.disabled=false;if(error||!data){toast('שגיאה: '+(error?error.message:'אין דוח'),5000);return}window.open('/penina/?r='+data,'_blank')},
   paycheck:async el=>{el.disabled=true;try{PAY.check=await callFn('pay',{mode:'check'})}catch{toast('הפונקציה לא ענתה',4000)}draw()},

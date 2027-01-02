@@ -74,11 +74,13 @@
     const b = s.bd.querySelector('.rp-btn2'); if (b) b.onclick = () => { s.d.close(); fn(); };
   }
   const quote = (q, who) => (q ? `<blockquote class="rp-q">${E(q)}${who ? `<cite>${E(who)}</cite>` : ''}</blockquote>` : '');
+  /* real lines of the group, as they stood in the chat */
+  const talk = (c) => (arr(c).length ? `<div class="rp-chat">${arr(c).map((q, i, a) => `<div>${i && a[i - 1].who === q.who ? '' : `<small>${E(q.who)}</small>`}<p dir="auto">${E(q.text)}</p></div>`).join('')}</div>` : '');
   const VIEW = {
-    people: (p) => `<div class="ctr">${face(p.name, 'xl')}<h3>${E(p.name)}</h3><p class="eye">${E(p.role)}</p></div><p>${E(p.roast)}</p><p>${E(p.kind)}</p>${p.fun_fact ? `<h4>${E(t('rOnce'))}</h4><div class="rp-list"><div class="rp-row static"><span class="tx"><b>${E(p.fun_fact)}</b></span></div></div>` : ''}${arr(p.signature).length ? `<h4>${E(t('rSaid'))}</h4><div class="rp-list">${arr(p.signature).map((s) => `<div class="rp-row static"><span class="tx"><b dir="auto">${E(s)}</b></span></div>`).join('')}</div>` : ''}`,
-    sagas: (s) => `<h3>${E(s.title)}</h3><p class="eye">${E(s.period)}</p><ol class="rp-tl">${arr(s.chapters).map((c) => `<li><small>${E(c.when)}</small>${E(c.text)}</li>`).join('')}</ol>${s.quote ? quote(s.quote.text, s.quote.who) : ''}${s.ending ? `<p class="end">${E(s.ending)}</p>` : ''}`,
-    cases: (c) => `<h3>${E(c.title)}</h3><p class="eye">${E([c.when, c.who].filter(Boolean).join(' · '))}</p><p>${E(c.story)}</p>${quote(c.quote, c.quote_by)}<p class="end">${E(c.punchline)}</p>`,
-    jokes: (j) => `<h3>${E(j.title)}</h3><p class="eye">${E(j.who)}</p><p>${E(j.explain)}</p>${quote(j.quote)}`,
+    people: (p) => `<div class="ctr">${face(p.name, 'xl')}<h3>${E(p.name)}</h3><p class="eye">${E(p.role)}</p></div>${paras(p.roast)}${paras(p.kind)}${arr(p.more).map((m) => `<h4 class="rp-more-h">${E(m.title)}</h4>${paras(m.text)}${talk(m.chat)}`).join('')}${p.fun_fact ? `<h4>${E(t('rOnce'))}</h4><div class="rp-list"><div class="rp-row static"><span class="tx"><b>${E(p.fun_fact)}</b></span></div></div>` : ''}${arr(p.signature).length ? `<h4>${E(t('rSaid'))}</h4><div class="rp-list">${arr(p.signature).map((s) => `<div class="rp-row static"><span class="tx"><b dir="auto">${E(s)}</b></span></div>`).join('')}</div>` : ''}`,
+    sagas: (s) => `<h3>${E(s.title)}</h3><p class="eye">${E(s.period)}</p><ol class="rp-tl">${arr(s.chapters).map((c) => `<li><small>${E(c.when)}</small>${paras(c.text)}${talk(c.chat)}</li>`).join('')}</ol>${s.quote ? quote(s.quote.text, s.quote.who) : ''}${s.ending ? `<p class="end">${E(s.ending)}</p>` : ''}`,
+    cases: (c) => `<h3>${E(c.title)}</h3><p class="eye">${E([c.when, c.who].filter(Boolean).join(' · '))}</p>${paras(c.story)}${talk(c.chat)}${quote(c.quote, c.quote_by)}<p class="end">${E(c.punchline)}</p>`,
+    jokes: (j) => `<h3>${E(j.title)}</h3><p class="eye">${E(j.who)}</p>${paras(j.explain)}${talk(j.chat)}${quote(j.quote)}`,
   };
   function open(r, k, i) {
     const list = arr(r[k]);
